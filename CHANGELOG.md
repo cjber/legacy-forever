@@ -10,6 +10,12 @@ Each version's entry is also its release notes on GitHub, CurseForge and Wago. O
 verbatim rather than rewritten as the addon moves. API changes other addons' authors need go under an
 optional `### For addon authors` subsection after a version's player bullets.
 
+## [2.5.21] - 2026-11-30
+
+### Changed
+
+- The completion toast for a finished zone appears only once per character, thanks to BryBryONLINE for the report.
+
 ## [2.5.20] - 2026-11-29
 
 <!-- forever-core-sync -->
