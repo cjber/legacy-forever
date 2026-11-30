@@ -49,6 +49,7 @@ local continents = { 10, 10, 20, 20, 30, 30, 30, 30, 30 }
 -- Steps done by achievement: the wing is 900, zone 5's Legacy objective 901.
 local explored, stepsDone, taxis = {}, { [900] = false, [901] = false }, {}
 local now = 100
+local playerGUID = "Player-1"
 local live, printed, questReads = {}, {}, {}
 local currentZone = 1
 local completed = { [501] = true }
@@ -121,6 +122,9 @@ end
 GetTime = function()
 	return now
 end
+UnitGUID = function()
+	return playerGUID
+end
 C_Map = {
 	GetMapInfo = function()
 		return { name = "Elwynn Forest" }
@@ -156,6 +160,11 @@ for _, file in ipairs({
 	"Core/ZoneCompletion.lua",
 }) do
 	assert(loadfile(file))("LegacyForever", ns)
+end
+local announced = {}
+ns.SavedTable = function(key)
+	assert(key == "announced")
+	return announced
 end
 local Zones, Saved = ns.ZoneCompletion, ns.Saved
 check(#live == 1, "one listener on the game's progress")
@@ -409,5 +418,27 @@ Progress()
 check(Zones.Result(4).complete and #news == 3, "a zone completed by ticking Quests is not news once they load")
 Progress()
 check(#news == 3, "nor at the next check")
+
+-- Zone 9 toasted once above. On a fresh login its quests are still loading through the quiet window.
+ns.Data = { completion = { [9] = data.completion[9] } }
+local function Login(guid)
+	playerGUID = guid
+	live = {}
+	news = {}
+	questsCold = true
+	assert(loadfile("Core/ZoneCompletion.lua"))("LegacyForever", ns)
+	ns.ZoneCompletion.OnComplete(function(uiMapID)
+		news[#news + 1] = uiMapID
+	end)
+	Progress()
+	now = now + 11
+	questsCold = false
+	Progress()
+end
+
+Login("Player-1")
+check(#news == 0, "late completion is not news again for the same character")
+Login("Player-2")
+check(#news == 1 and news[1] == 9, "late completion is still news for a different character")
 
 print(("zone_completion_spec: %d checks passed"):format(checks))

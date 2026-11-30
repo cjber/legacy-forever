@@ -62,6 +62,7 @@ Credit for the reports, translations and requests behind the addon.
 | cotijelucie | Show where to discover areas | Discord; #459 |
 | cotijelucie | Map markers drawn above the area shading | Discord; #464 |
 | Lûca | Undiscovered areas shaded above Leatrix Maps' unexplored tint | Discord; #470 |
+| BryBryONLINE | Zone complete toast shown once, not at every login | CurseForge; #689 |
 
 ## Inspired by
 

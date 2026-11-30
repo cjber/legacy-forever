@@ -284,7 +284,7 @@ end
 ---@type (fun(uiMapID: number))[]
 local completeListeners = {}
 
--- Called with a zone that has just reached 100% of what the player counts, once per zone per session, and
+-- Called with a zone that has just reached 100% of what the player counts, once per zone per character, and
 -- only when that is news (see CheckNews).
 ---@param callback fun(uiMapID: number)
 function ZoneCompletion.OnComplete(callback)
@@ -297,8 +297,6 @@ end
 local QUIET_SECONDS = 10
 ---@type number?
 local quietUntil
----@type LegacySet
-local rewarded = {}
 
 -- The reward follows "What counts", as the percentage does, so 100% on screen is what earns it.
 -- This runs for every zone on every progress change, the first just after entering the world. A cold index
@@ -327,9 +325,16 @@ local function CheckNews(silent)
 	end
 	quietUntil = quietUntil or GetTime() + QUIET_SECONDS
 	local quiet = silent or GetTime() < quietUntil
+	local guid = UnitGUID("player")
+	if not guid then
+		return
+	end
+	local announced = ns.SavedTable("announced")
+	announced[guid] = announced[guid] or {}
+	local completed = announced[guid]
 	for uiMapID in pairs(ns.Data.completion) do
-		if not rewarded[uiMapID] and IsComplete(uiMapID) then
-			rewarded[uiMapID] = true
+		if not completed[uiMapID] and IsComplete(uiMapID) then
+			completed[uiMapID] = true
 			-- Someone who has switched zone completion off entirely doesn't want its toasts.
 			if not quiet and (ZoneCompletion.IsShown("map") or ZoneCompletion.IsShown("tracker")) then
 				for _, callback in ipairs(completeListeners) do

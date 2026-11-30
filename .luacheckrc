@@ -82,7 +82,7 @@ files["tests/api_spec.lua"] = {
 for _, name in ipairs({ "UnitGUID", "time" }) do
 	files["tests/api_spec.lua"].globals[#files["tests/api_spec.lua"].globals + 1] = name
 end
-files["tests/zone_completion_spec.lua"] = { globals = { "C_Map", "ForeverCore", "GetTime", "geterrorhandler", "seterrorhandler", "strtrim" } }
+files["tests/zone_completion_spec.lua"] = { globals = { "C_Map", "ForeverCore", "GetTime", "UnitGUID", "geterrorhandler", "seterrorhandler", "strtrim" } }
 files["tests/completion_art_spec.lua"] = {
 	globals = {
 		"AlertFrame", "C_Map", "CreateFrame", "DUNGEONS", "EventUtil", "ForeverCore", "GRAY_FONT_COLOR", "GREEN_FONT_COLOR",
