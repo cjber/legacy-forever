@@ -19,7 +19,7 @@ ns.Credits = {
 		{ name = "cotijelucie", what = "Show where to discover areas" },
 		{ name = "cotijelucie", what = "Map markers drawn above the area shading" },
 		{ name = "Lûca", what = "Undiscovered areas shaded above Leatrix Maps' unexplored tint" },
-		{ name = "BryBryONLINE", what = "Zone complete toast shown once, not at every login" },
+		{ name = "BryBry Online", what = "Zone complete toast shown once, not at every login" },
 	},
 	inspired = {
 		{
