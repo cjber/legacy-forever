@@ -91,12 +91,13 @@ local function Root()
 	return root
 end
 
--- A table of the addon's own data in the saved variables. Its owner (the tracked list, the flight path
--- records) reads and writes it; callers look it up each time rather than holding on to it.
+-- A table of the addon's own data in the saved variables. Its owner (the tracked list, flight path records,
+-- or completed zones) reads and writes it; callers look it up each time rather than holding on to it.
 ---@overload fun(key: 'tracked'): LegacyTrackingKey[]
 ---@overload fun(key: 'flightPaths'): table<string, LegacyFlightRecord>
----@param key 'tracked'|'flightPaths'
----@return LegacyTrackingKey[]|table<string, LegacyFlightRecord>
+---@overload fun(key: 'announced'): table<string, LegacySet>
+---@param key 'tracked'|'flightPaths'|'announced'
+---@return LegacyTrackingKey[]|table<string, LegacyFlightRecord>|table<string, LegacySet>
 function ns.SavedTable(key)
 	local root = Root()
 	root[key] = root[key] or {}

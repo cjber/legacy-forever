@@ -94,7 +94,7 @@ With Shortest Path Forever, clicking a dungeon or raid pin plans the trip there.
 
 <!-- forever-credits:start -->
 
-Thanks to cotijelucie, overspark, Lûca, kowakowa93, Brainc3ll, Bigabyte, Mouchoir, DanielVafidis, TheCheat54, KeijinDE and everyone who reported a bug or asked for a feature.
+Thanks to cotijelucie, overspark, Lûca, kowakowa93, Brainc3ll, Bigabyte, Mouchoir, DanielVafidis, TheCheat54, KeijinDE, BryBryONLINE and everyone who reported a bug or asked for a feature.
 
 <!-- forever-credits:end -->
 

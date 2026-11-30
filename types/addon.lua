@@ -191,6 +191,7 @@
 ---@field tracked? LegacyTrackingKey[]
 ---@field zoneCompletion? LegacySettings
 ---@field flightPaths? table<string, LegacyFlightRecord>
+---@field announced? table<string, LegacySet> completed zone map IDs by player GUID
 ---@field showTracker? boolean
 ---@field showAreas? boolean
 ---@field showEntrances? boolean
