@@ -50,7 +50,7 @@ jobs:
           path: forever-core
           persist-credentials: false
       # Every version lives in tools/toolchain.json; the action installs and verifies each pin from it.
-      - uses: cjber/forever-core/.github/actions/toolchain@3776350a0b7bd71448ac7a8db8bf58d60303b4d3 # main
+      - uses: cjber/forever-core/.github/actions/toolchain@ec8beb20795fc968a2f5cb2a6ecb6645a10b23e4 # main
         id: toolchain
         with:
           tools: lua stylua
@@ -95,7 +95,7 @@ jobs:
           persist-credentials: false
       # tools/check_locales.py parses each translation with LuaJIT, and tools/typecheck.sh needs LuaLS.
       # Every version lives in tools/toolchain.json; the action installs and verifies each pin from it.
-      - uses: cjber/forever-core/.github/actions/toolchain@3776350a0b7bd71448ac7a8db8bf58d60303b4d3 # main
+      - uses: cjber/forever-core/.github/actions/toolchain@ec8beb20795fc968a2f5cb2a6ecb6645a10b23e4 # main
         with:
           tools: lua luals
       - name: Install terrain-mask test dependencies
@@ -179,7 +179,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: cjber/forever-core/.github/actions/toolchain@3776350a0b7bd71448ac7a8db8bf58d60303b4d3 # main
+      - uses: cjber/forever-core/.github/actions/toolchain@ec8beb20795fc968a2f5cb2a6ecb6645a10b23e4 # main
         with:
           tools: gitleaks
       - run: gitleaks git --redact --no-banner .
@@ -214,7 +214,7 @@ jobs:
       # Every version lives in tools/toolchain.json; the action installs and verifies each pin from it.
       # `lua` installs luajit, lua5.1 and luac5.1: check_package.py parses the packaged files with luac5.1 and
       # runs the specs under luajit.
-      - uses: cjber/forever-core/.github/actions/toolchain@3776350a0b7bd71448ac7a8db8bf58d60303b4d3 # main
+      - uses: cjber/forever-core/.github/actions/toolchain@ec8beb20795fc968a2f5cb2a6ecb6645a10b23e4 # main
         with:
           tools: lua
       # .pkgmeta's manual changelog, which the release fills with the version's entry.
