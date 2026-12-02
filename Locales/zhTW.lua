@@ -4,7 +4,7 @@ if GetLocale() ~= "zhTW" then
 	return
 end
 local L = ns.L
-L["Clicking a large outlined area no longer freezes the game."] = "點擊大型輪廓區域不再導致遊戲凍結。" -- mt
+L["The Legacy map menu opens with a controller."] = "傳承地圖選單可以用控制器開啟了。" -- mt
 
 L["%d Legacy objective left"] = "剩餘%d個傳承目標"
 L["%d Legacy objectives left"] = "剩餘%d個傳承目標"

@@ -10,6 +10,12 @@ Each version's entry is also its release notes on GitHub, CurseForge and Wago. O
 verbatim rather than rewritten as the addon moves. API changes other addons' authors need go under an
 optional `### For addon authors` subsection after a version's player bullets.
 
+## [2.5.22] - 2026-12-02
+
+### Fixed
+
+- **The Legacy map menu opens with a controller.** With the gamepad interface on, the map button now opens the full menu instead of telling you to use a mouse and keyboard. The Legacy panel entry stays greyed under the gamepad interface, with a tooltip pointing to the game's own Legacy button, because opening the panel from an addon is blocked there.
+
 ## [2.5.21] - 2026-11-30
 
 ### Changed

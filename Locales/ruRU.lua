@@ -4,8 +4,8 @@ if GetLocale() ~= "ruRU" then
 	return
 end
 local L = ns.L
-L["Clicking a large outlined area no longer freezes the game."] =
-	"Щелчок по большой обведенной области больше не подвешивает игру." -- mt
+L["The Legacy map menu opens with a controller."] =
+	"Меню старинных систем на карте открывается с геймпада." -- mt
 
 L["%d Legacy objective left"] = "Осталось целей старинных испытаний: %d"
 L["%d Legacy objectives left"] = "Осталось целей старинных испытаний: %d"
