@@ -10,6 +10,12 @@ Each version's entry is also its release notes on GitHub, CurseForge and Wago. O
 verbatim rather than rewritten as the addon moves. API changes other addons' authors need go under an
 optional `### For addon authors` subsection after a version's player bullets.
 
+## [2.5.23] - 2026-12-02
+
+### Changed
+
+- The zone completion bar on the map is drawn with the game's own stat-bar art.
+
 ## [2.5.22] - 2026-12-02
 
 ### Fixed
