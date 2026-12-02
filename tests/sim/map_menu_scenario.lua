@@ -2,9 +2,14 @@
 -- Under the gamepad interface a press on the map's Legacy button opens the menu and a press on a row toggles its
 -- switch. The menu is ForeverCore's, drawn in frames of ours, so nothing Blizzard builds takes the gamepad focus under
 -- the addon's taint: the run fails on any blocked call, and the map's gamepad navigation and close stay secure (#700).
+-- The Legacy panel entry stays greyed: a panel addon code opens takes the gamepad focus under its taint.
 scenario("a gamepad press opens the Legacy map menu and toggles a switch", function(sim)
 	dofile("tests/sim/forever_core.lua").install(sim)
 	sim:login()
+	-- The panel is unlocked, so only the gamepad interface keeps its entry from opening it.
+	sim.impl["C_MajorFactions.GetCurrentRenownLevel"] = function()
+		return 3
+	end
 	sim:setGamepad(true)
 	local G = sim.G
 	sim:openWorldMap()
@@ -41,11 +46,18 @@ scenario("a gamepad press opens the Legacy map menu and toggles a switch", funct
 	sim:click(Row(label), "LeftButton")
 	sim:click(button, "LeftButton")
 	assert(Row(label).tick:IsShown() == before, "a second press toggles it back")
+	local panel = Row("Open the Legacy panel")
+	assert(panel, "the menu lists the panel entry")
+	sim:click(panel, "LeftButton")
+	assert(
+		not (G.LegacySystemFrame and G.LegacySystemFrame:IsShown()),
+		"the entry leaves the panel to the game's button"
+	)
 	sim:pressEscape()
 
 	sim:gamepadNavigate()
 	sim:bindingSetChange()
 	sim:closeWorldMap()
 	sim:gamepadNavigate()
-	sim:expectNoErrors("LegacyForever")
+	sim:expectNoErrors()
 end)

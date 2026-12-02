@@ -140,13 +140,28 @@ function Live.PanelLocked()
 	return C_MajorFactions.GetCurrentRenownLevel(Constants.LegacyConsts.LEGACY_REWARD_TRACK_FACTION_ID) <= 0
 end
 
--- A menu entry that opens the panel: greyed out with the game's own reason while it is locked.
----@param button ForeverMenuDescription|ElementMenuDescriptionProxy
-function Live.LockPanelEntry(button)
+-- Why addon code cannot open the panel now, or nil when it can: while it is locked, the game's own reason. With the
+-- gamepad interface on, Blizzard's gamepad frame manager takes the panel into its focus in the same call, under the
+-- taint of the addon click that opened it, and its protected SetPreferredGamepadInteractTarget is then refused
+-- (#700); the game's own Legacy button opens it cleanly.
+---@return string?
+local function PanelRefusal()
 	if Live.PanelLocked() then
+		return LEGACY_MICRO_BUTTON_LOCKED_TOOLTIP
+	end
+	if InputUtil and InputUtil.IsGamepadUIEnabled and InputUtil.IsGamepadUIEnabled() then
+		return ns.L["With the gamepad interface on, open the panel from the game's own Legacy button."]
+	end
+end
+
+-- A menu entry that opens the panel: greyed out with the reason while addon code cannot open it.
+---@param button ForeverMenuDescription
+function Live.LockPanelEntry(button)
+	local reason = PanelRefusal()
+	if reason then
 		button:SetEnabled(false)
 		button:SetTooltip(function(tooltip)
-			GameTooltip_AddErrorLine(tooltip, LEGACY_MICRO_BUTTON_LOCKED_TOOLTIP)
+			GameTooltip_AddErrorLine(tooltip, reason)
 		end)
 	end
 end
@@ -156,8 +171,9 @@ end
 ---@return boolean opened
 ---@return string? reason
 function Live.ShowInLegacyPanel(achievementID)
-	if Live.PanelLocked() then
-		return false, LEGACY_MICRO_BUTTON_LOCKED_TOOLTIP
+	local reason = PanelRefusal()
+	if reason then
+		return false, reason
 	end
 	if not (LegacySystemFrame and LegacySystemFrame:IsShown()) then
 		ToggleLegacySystemUI()

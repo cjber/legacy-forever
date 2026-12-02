@@ -84,6 +84,8 @@ L["Open a flight master on this continent to check these."] =
 	"이 대륙의 비행 조련사와 대화하면 확인할 수 있습니다."
 L["Open in the Legacy panel"] = "유산 정보창에서 열기"
 L["Open the Legacy panel"] = "유산 정보창 열기"
+L["With the gamepad interface on, open the panel from the game's own Legacy button."] =
+	"게임패드 인터페이스를 사용할 때는 게임의 유산 버튼으로 정보창을 여세요."
 L["Open the map"] = "지도 열기"
 L["Part of %s"] = "%s의 일부"
 L["Part of %s: %s for exploring every zone"] = "%s의 일부: 모든 지역 탐험 시 %s"

@@ -78,6 +78,8 @@ L["Open a flight master on this continent to check these."] =
 	"Parlez à un maître de vol sur ce continent pour les vérifier."
 L["Open in the Legacy panel"] = "Ouvrir dans le panneau Héritage"
 L["Open the Legacy panel"] = "Ouvrir le panneau Héritage"
+L["With the gamepad interface on, open the panel from the game's own Legacy button."] =
+	"Avec l'interface manette, ouvrez le panneau depuis le bouton Héritage du jeu."
 L["Open the map"] = "Ouvrir la carte"
 L["Part of %s"] = "Fait partie de %s"
 L["Part of %s: %s for exploring every zone"] = "Fait partie de %s : %s pour avoir exploré chaque zone"

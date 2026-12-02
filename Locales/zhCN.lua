@@ -74,6 +74,8 @@ L["Open a flight master on this continent to check these."] =
 	"与此大陆上的飞行管理员对话以检查这些路线。"
 L["Open in the Legacy panel"] = "在传承面板中打开"
 L["Open the Legacy panel"] = "打开传承面板"
+L["With the gamepad interface on, open the panel from the game's own Legacy button."] =
+	"启用手柄界面时，请通过游戏自带的传承按钮打开面板。"
 L["Open the map"] = "打开地图"
 L["Part of %s"] = "%s的一部分"
 L["Part of %s: %s for exploring every zone"] = "%s的一部分：探索所有地区可获得%s"

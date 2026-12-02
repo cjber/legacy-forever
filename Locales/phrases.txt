@@ -111,6 +111,8 @@ L["Waiting for Questie and your quest log."] = "Waiting for Questie and your que
 L["Waiting for Questie to finish loading."] = "Waiting for Questie to finish loading."
 L["What counts"] = "What counts"
 L["What's new after an update"] = "What's new after an update"
+L["With the gamepad interface on, open the panel from the game's own Legacy button."] =
+	"With the gamepad interface on, open the panel from the game's own Legacy button."
 L["World map"] = "World map"
 L["Zone complete"] = "Zone complete"
 L["Zone completion"] = "Zone completion"

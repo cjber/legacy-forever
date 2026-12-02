@@ -7,6 +7,8 @@ ns.L = setmetatable({}, {
 		return key
 	end,
 })
+ns.L["With the gamepad interface on, open the panel from the game's own Legacy button."] =
+	"With the gamepad interface on, open the panel from the game's own Legacy button."
 ns.L["Stop tracking all"] = "Stop tracking all"
 ns.L["Show where to discover areas"] = "Show where to discover areas"
 ns.L["%d yards away"] = "%d yards away"
