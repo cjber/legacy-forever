@@ -4,8 +4,7 @@ if GetLocale() ~= "esES" then
 	return
 end
 local L = ns.L
-L["Clicking a large outlined area no longer freezes the game."] =
-	"Hacer clic en una zona delimitada grande ya no congela el juego." -- mt
+L["The Legacy map menu opens with a controller."] = "El menú de legado del mapa se abre con un mando." -- mt
 
 L["%d Legacy objective left"] = "Queda %d objetivo de legado"
 L["%d Legacy objectives left"] = "Quedan %d objetivos de legado"
