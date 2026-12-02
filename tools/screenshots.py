@@ -628,9 +628,16 @@ def completion_corner(ui, canvas, rects, art, zone, result, name, pins, collapse
     canvas.draw(shade, x - 48, y - 22, width + 48 + 64, height + 44, (1, 1, 1, 0.6))
     canvas.text(x, y, title, title_font)
     bar_y = y + title_font.height + 4
-    canvas.fill(x, bar_y, width, 2, (0, 0, 0, 0.45))
+    canvas.draw(ui.atlas("common-stat-bar-BG"), x - 2, bar_y - 1, width + 4, 6)
     color = "GREEN_FONT_COLOR" if result["complete"] else "NORMAL_FONT_COLOR"
-    canvas.fill(x, bar_y, (width * (result["percent"] or 0)) / 100, 2, ui.global_color(color))
+    canvas.draw(
+        ui.atlas("common-stat-bar-white"),
+        x,
+        bar_y,
+        (width * (result["percent"] or 0)) / 100,
+        4,
+        ui.global_color(color),
+    )
     if not collapsed:
         canvas.text(x, y + title_font.height + 12, counts, counts_font)
 
@@ -640,7 +647,7 @@ def corner_size(ui, canvas, result, name, collapsed):
     title_font, counts_font = FONTS["GameFontNormalLarge"], FONTS["GameFontHighlight"]
     title = f"{name}  {result['percent']}%"
     width = max(canvas.text_width(title, title_font), 140)
-    height = title_font.height + 4 + 2
+    height = title_font.height + 4 + 4
     if not collapsed:
         width = max(width, canvas.text_width(counts_text(ui, result, 16), counts_font))
         height += 6 + counts_font.height

@@ -1,7 +1,7 @@
 -- Run from the repository root: luajit tests/completion_art_spec.lua
 -- UI/Completion.lua draws the zone's completion in the objective tracker with the tracker's own progress bar
 -- (ObjectiveTrackerProgressBarTemplate's caps, fill, blue and centred percent) and one family of world map icons.
--- The world map corner keeps its thin progress bar, and the continent badges keep their tooltip.
+-- The world map corner draws its progress with the client's stat-bar art, and the continent badges keep their tooltip.
 local checks = 0
 local function check(condition, label)
 	checks = checks + 1
@@ -402,14 +402,12 @@ end
 LegacyForeverZoneOverlayMixin.OnLoad(overlay)
 local cornerBar = overlay.Progress
 check(cornerBar.kind == "StatusBar", "the corner holds a progress bar")
-check(cornerBar.height == 2, "the bar is the original 2-unit line")
-check(cornerBar.statusBarTexture == "Interface\\Buttons\\WHITE8X8", "the line fills with the flat white texture")
+check(cornerBar.height == 4, "the bar is the stat bar's 4-unit height")
+check(cornerBar.statusBarTexture == "common-stat-bar-white", "the bar fills with the client's stat-bar art")
 check(cornerBar.low == 0 and cornerBar.high == 100, "the line counts percent")
-local backing = cornerBar.textures[1]
-check(
-	backing.allPoints and backing.color[1] == 0 and backing.color[2] == 0 and backing.color[4] == 0.45,
-	"a 45% black backing sits under the line"
-)
+local trough = cornerBar.textures[1]
+check(trough.atlas == "common-stat-bar-BG", "the client's stat-bar trough sits behind the fill")
+check(trough.points[1][1] == "TOPLEFT" and trough.points[2][1] == "BOTTOMRIGHT", "the trough rims the bar")
 check(
 	cornerBar.points[1][1] == "TOPLEFT" and cornerBar.points[1][2] == overlay.Title and cornerBar.points[1][5] == -4,
 	"the line sits 4 under the title"
@@ -422,7 +420,7 @@ check(overlay.Title.text == "Ashenvale  47%", "the title names the zone and its 
 check(cornerBar.value == 47, "the line fills to the percent")
 check(cornerBar.color[1] == 1 and cornerBar.color[2] == 0.82, "an unfinished zone keeps the gold")
 check(overlay.Counts.text:find("3/4", 1, true), "the counts row reads under the line")
-check(overlay.width == 140 and overlay.height == 17 + 4 + 2 + 6 + 12, "the corner sizes to its text")
+check(overlay.width == 140 and overlay.height == 17 + 4 + 4 + 6 + 12, "the corner sizes to its text")
 check(
 	overlay.points[1][1] == "TOPLEFT"
 		and overlay.points[1][2] == container
@@ -435,7 +433,7 @@ check(overlay.shown, "the corner shows with a zone to draw")
 
 LegacyForeverZoneOverlayMixin.OnClick(overlay)
 check(saved.mapCollapsed == true and overlay.Counts.shown == false, "a click collapses it and keeps the counts hidden")
-check(overlay.height == 17 + 4 + 2, "collapsed, the corner is its title and line")
+check(overlay.height == 17 + 4 + 4, "collapsed, the corner is its title and line")
 check(cornerBar.value == 47, "the line stays filled when collapsed")
 check(tooltip.owner == overlay and tooltip.shown, "its hover shows the tooltip")
 LegacyForeverZoneOverlayMixin.OnClick(overlay)
@@ -463,7 +461,7 @@ end
 local source = Read("UI/Completion.lua")
 check(source:find("LegacyForeverZoneOverlayMixin", 1, true) ~= nil, "the corner overlay is back")
 check(source:find("mapCollapsed", 1, true) ~= nil, "its collapse state is back")
-check(source:find("WHITE8X8", 1, true) ~= nil, "the corner's line is the hand-made bar again")
+check(source:find("common-stat-bar-white", 1, true) ~= nil, "the corner bar is the client stat-bar art")
 local xml = Read("UI/Completion.xml")
 check(xml:find("media\\Shade", 1, true) ~= nil, "the corner's XML paints the shade")
 check(xml:find('alpha="0.6"', 1, true) ~= nil, "the shade keeps its 0.6 alpha")
