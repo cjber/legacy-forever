@@ -602,11 +602,24 @@ function Completion.AccountQuestsStatusText()
 	return L["Count quests completed by any character. The quests counted still match this character's race and class."]
 end
 
----@param root SharedMenuDescriptionProxy
+-- One surface's switch.
+---@param menu ForeverMenuDescription
+---@param text string
+---@param surface "tracker"|"map"
+---@return ForeverMenuDescription
+local function AddSurface(menu, text, surface)
+	return menu:CreateCheckbox(text, function()
+		return IsShown(surface)
+	end, function()
+		Toggle(surface)
+	end)
+end
+
+---@param root ForeverMenuDescription
 function Completion.AddMenu(root)
 	root:CreateTitle(L["Zone completion"])
-	root:CreateCheckbox(L["In the objective tracker"], IsShown, Toggle, "tracker")
-	local map = root:CreateCheckbox(L["On the world map"], IsShown, Toggle, "map")
+	AddSurface(root, L["In the objective tracker"], "tracker")
+	local map = AddSurface(root, L["On the world map"], "map")
 	map:SetTooltip(function(tooltip)
 		GameTooltip_SetTitle(tooltip, L["On the world map"])
 		GameTooltip_AddNormalLine(
@@ -616,12 +629,11 @@ function Completion.AddMenu(root)
 	end)
 	local counts = root:CreateButton(L["What counts"])
 	for _, key in ipairs(ns.Model.COMPLETION_CATEGORIES) do -- menu-scroll-ok: COMPLETION_CATEGORIES is seven fixed kinds
-		local box = counts:CreateCheckbox(
-			("%s %s"):format(Completion.Icon(key, 14), LABELS[key]),
-			IsCounted,
-			ToggleCounted,
-			key
-		)
+		local box = counts:CreateCheckbox(("%s %s"):format(Completion.Icon(key, 14), LABELS[key]), function()
+			return IsCounted(key)
+		end, function()
+			ToggleCounted(key)
+		end)
 		if key == "quests" then
 			box:SetEnabled(Completion.QuestsUsable)
 			box:SetTooltip(QuestsTooltip)

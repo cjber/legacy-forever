@@ -162,9 +162,17 @@ local function AddZoneTooltip(tooltip, zone)
 	GameTooltip_AddInstructionLine(tooltip, L["Click the zone to see where."])
 end
 
+-- A checkbox for one of the addon's switches.
+---@param root ForeverMenuDescription
+---@param text string
 ---@param key LegacySwitchKey
-local function ToggleSetting(key)
-	ns.Saved.Set(key, not ns.Saved.Get(key))
+---@return ForeverMenuDescription
+local function AddSwitch(root, text, key)
+	return root:CreateCheckbox(text, function()
+		return ns.Saved.Get(key)
+	end, function()
+		ns.Saved.Set(key, not ns.Saved.Get(key))
+	end)
 end
 
 --[[ Button: sits in the map's top-right button column and lists this map's objectives ]]
@@ -188,28 +196,32 @@ end
 
 -- Each entry wears the icon it has on the map: the Legacy pin, or for exploration the
 -- compass of the undiscovered-area shading (as under "What counts").
----@param root SharedMenuDescriptionProxy
+---@param root ForeverMenuDescription
 ---@param group LegacyGroup
 local function AddGroup(root, group)
 	local icon = ns.Completion.Icon(ns.MapContents.IsExploration(group) and "areas" or "legacy", 14)
 	local name = ("%s %s"):format(icon, ns.Live.Name(group.achievement))
-	local button = root:CreateCheckbox(
-		ChallengeText(name, #group.objectives),
-		ns.Tracker.IsTracked,
-		ns.Tracker.Toggle,
-		ns.Model.ZoneKey(group)
-	)
+	local key = ns.Model.ZoneKey(group)
+	local button = root:CreateCheckbox(ChallengeText(name, #group.objectives), function()
+		return ns.Tracker.IsTracked(key)
+	end, function()
+		ns.Tracker.Toggle(key)
+	end)
 	button:SetTooltip(function(tooltip)
 		AddGroupTooltip(tooltip, group)
 		GameTooltip_AddInstructionLine(tooltip, TRACK_HINT)
 	end)
 end
 
----@param menu SharedMenuDescriptionProxy
+---@param menu ForeverMenuDescription
 ---@param item LegacyUnlocated
 local function AddUnlocatedItem(menu, item)
 	local text = ChallengeText(ns.Live.Name(item.challenge), item.open)
-	local button = menu:CreateCheckbox(text, ns.Tracker.IsTracked, ns.Tracker.Toggle, item.challenge)
+	local button = menu:CreateCheckbox(text, function()
+		return ns.Tracker.IsTracked(item.challenge)
+	end, function()
+		ns.Tracker.Toggle(item.challenge)
+	end)
 	button:SetTooltip(function(tooltip)
 		GameTooltip_SetTitle(tooltip, ns.Live.Name(item.challenge))
 		GameTooltip_AddNormalLine(tooltip, L["Levels, skills, ranks and anything without a fixed place."])
@@ -235,7 +247,7 @@ end
 
 -- Grouped like the Legacy panel: the game's category, under its parent when it has
 -- one (Classes > Priest, PvP > Ranks), so no submenu runs off the screen.
----@param root SharedMenuDescriptionProxy
+---@param root ForeverMenuDescription
 local function AddUnlocated(root)
 	local unlocated = ns.Model.Unlocated(ns.Data, ns.Live.Visible(), ns.Live.Criteria)
 	if #unlocated == 0 then
@@ -272,10 +284,9 @@ local function AddUnlocated(root)
 	end
 end
 
----@param root SharedMenuDescriptionProxy
+---@param root ForeverMenuDescription
 ---@param uiMapID number?
 local function BuildMenu(root, uiMapID)
-	root:SetTag("MENU_LEGACY_HERE")
 	root:SetScrollMode(MENU_EXTENT)
 	local mapInfo = uiMapID and C_Map.GetMapInfo(uiMapID)
 	root:CreateTitle(mapInfo and mapInfo.name or ns.TITLE)
@@ -287,14 +298,13 @@ local function BuildMenu(root, uiMapID)
 		AddGroup(root, group)
 	end
 	root:CreateDivider()
-	root:CreateCheckbox(L["Show undiscovered areas"], ns.Saved.Get, ToggleSetting, "showAreas")
-	local outlines = root:CreateCheckbox(L["Show where to discover areas"], ns.Saved.Get, ToggleSetting, "showOutlines")
+	AddSwitch(root, L["Show undiscovered areas"], "showAreas")
+	local outlines = AddSwitch(root, L["Show where to discover areas"], "showOutlines")
 	outlines:SetTooltip(function(tooltip)
 		GameTooltip_SetTitle(tooltip, L["Show where to discover areas"])
 		GameTooltip_AddNormalLine(tooltip, OUTLINES_TOOLTIP)
 	end)
-	local entrances =
-		root:CreateCheckbox(L["Show dungeon and raid entrances"], ns.Saved.Get, ToggleSetting, "showEntrances")
+	local entrances = AddSwitch(root, L["Show dungeon and raid entrances"], "showEntrances")
 	entrances:SetTooltip(function(tooltip)
 		GameTooltip_SetTitle(tooltip, L["Show dungeon and raid entrances"])
 		GameTooltip_AddNormalLine(tooltip, ENTRANCES_TOOLTIP)
@@ -305,37 +315,26 @@ local function BuildMenu(root, uiMapID)
 	root:CreateDivider()
 	ns.Live.LockPanelEntry(root:CreateButton(L["Open the Legacy panel"], ToggleLegacySystemUI))
 	root:CreateDivider()
-	root:CreateCheckbox(L["What's new after an update"], ns.Saved.Get, ToggleSetting, "whatsNew")
+	AddSwitch(root, L["What's new after an update"], "whatsNew")
 end
 
----@class LegacyForeverMapButtonMixin : DropdownButton
+---@class LegacyForeverMapButtonMixin : Button
 ---@field GetParent fun(self: LegacyForeverMapButtonMixin): WorldMapFrame
 ---@field Count FontString
 ---@field Icon Texture
 ---@field count number
 LegacyForeverMapButtonMixin = {}
 
--- MapCanvas.FrameUnder makes the button with no parent, and SetupMenu builds the menu at once while it shows: the map
--- is not there yet. Opening the menu always builds it again (DropdownButtonMixin:OpenMenu), by then under the map.
-function LegacyForeverMapButtonMixin:OnLoad()
-	self:SetupMenu(function(_, root)
-		local map = self:GetParent()
-		if map then
-			BuildMenu(root, map:GetMapID())
-		end
+-- The menu is ForeverCore's own, drawn in frames of ours: a Blizzard menu opened from addon code takes the gamepad
+-- focus under our taint (#339), while a press on this button reaches every entry through the same click as a mouse.
+-- It is built afresh on each open, by when the button is under the map.
+function LegacyForeverMapButtonMixin:OpenMenu()
+	ForeverCore.ContextMenu(self, function(_, root)
+		BuildMenu(root, self:GetParent():GetMapID())
 	end)
-	-- Under the gamepad interface a menu opened from our own code takes the gamepad focus under our taint (see
-	-- ns.GamepadUI). Every switch in this menu is also on the addon's Settings page (UI/Settings.lua), so a gamepad
-	-- player loses nothing by a press showing a line instead.
-	local open = self.OpenMenu
-	self.OpenMenu = function(button)
-		if ns.GamepadUI() then
-			UIErrorsFrame:AddMessage(L["This menu needs mouse and keyboard."], 1, 1, 0)
-			return
-		end
-		return open(button)
-	end
 end
+
+LegacyForeverMapButtonMixin.OnClick = LegacyForeverMapButtonMixin.OpenMenu
 
 -- Below whichever other top-right buttons are actually showing there: rulesets disable Blizzard's
 -- (C_GameRules), layout addons move them, and this client keeps them unnamed, so the map's own list
@@ -872,7 +871,7 @@ local function Attach()
 	end
 
 	-- A button of our own in the map's top-right column; Refresh anchors it (see TopRightOffset).
-	local button = MapCanvas.FrameUnder("DropdownButton", map, "LegacyForeverMapButtonTemplate")
+	local button = MapCanvas.FrameUnder("Button", map, "LegacyForeverMapButtonTemplate")
 	---@cast button LegacyForeverMapButtonMixin
 	button:SetFrameStrata("HIGH")
 
@@ -892,9 +891,7 @@ local function Attach()
 	end)
 
 	function ns.OpenMapMenu()
-		if not button:IsMenuOpen() then
-			button:OpenMenu()
-		end
+		button:OpenMenu()
 	end
 
 	function ns.RefreshMap()

@@ -533,8 +533,8 @@ function root.CreateTitle() end
 function root.CreateButton()
 	return root
 end
-function root.CreateCheckbox(_, label, _, toggle, key)
-	toggles[key or label] = toggle
+function root.CreateCheckbox(_, label, _, toggle)
+	toggles[label] = toggle
 	return { SetEnabled = function() end, SetTooltip = function() end }
 end
 ns.Completion.AddMenu(root)
@@ -545,7 +545,7 @@ check(
 local unsubscribeFailing = API.Subscribe(function()
 	error("subscriber bug")
 end)
-toggles.areas("areas")
+toggles[ns.Completion.Icon("areas", 14) .. " " .. ns.L["Areas explored"]]()
 check(settings.count_areas == false and fired == 1, "a settings change queues a dispatch, not a call in the event")
 RunTimers()
 check(fired == 2 and #errors == 1, "every subscriber hears it, and an error does not stop the rest")
@@ -553,7 +553,7 @@ unsubscribe()
 unsubscribe()
 unsubscribeFailing()
 ns.Live.Invalidate()
-toggles.areas("areas")
+toggles[ns.Completion.Icon("areas", 14) .. " " .. ns.L["Areas explored"]]()
 RunTimers()
 check(fired == 2 and #errors == 1, "unsubscribing, even twice, stops the callbacks")
 local subscribed, subscribeError = pcall(API.Subscribe, "nope")
@@ -585,7 +585,7 @@ check(#bursts == 1 and bursts[1].targets == true, "the frame after the burst sen
 check(bursts[1].progress == true, "every notice names progress")
 check(bursts[1].summary == nil and bursts[1].zone == nil, "and not the channels that did not change")
 check(lateCalls == 0, "a subscriber added by the callback waits for the next burst")
-toggles.areas("areas")
+toggles[ns.Completion.Icon("areas", 14) .. " " .. ns.L["Areas explored"]]()
 RunTimers()
 check(bursts[#bursts].summary == true and bursts[#bursts].zone == nil, "the next burst names the summary")
 check(lateCalls == 1, "and reaches the subscriber added during the last one")

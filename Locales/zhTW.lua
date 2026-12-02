@@ -74,6 +74,8 @@ L["Open a flight master on this continent to check these."] =
 	"與此大陸上的飛行管理員對話以檢查這些路線。"
 L["Open in the Legacy panel"] = "在傳承面板中開啟"
 L["Open the Legacy panel"] = "開啟傳承面板"
+L["With the gamepad interface on, open the panel from the game's own Legacy button."] =
+	"啟用控制器介面時，請透過遊戲內建的傳承按鈕開啟面板。"
 L["Open the map"] = "開啟地圖"
 L["Part of %s"] = "%s的一部分"
 L["Part of %s: %s for exploring every zone"] = "%s的一部分：探索所有地區可獲得%s"
@@ -91,7 +93,6 @@ L["The zone you're in and what is left to do there. Challenges you track keep th
 	"你所在的地區以及那裡剩餘的事項。你追蹤的挑戰保留在各自的傳承區塊中。"
 L["The zone you're viewing in the map's corner, and a badge on each zone of a continent map."] =
 	"地圖角落顯示目前查看的地區，大陸地圖上的每個地區顯示一個徽章。"
-L["This menu needs mouse and keyboard."] = "此選單需要滑鼠和鍵盤。"
 L["This version of QuestieDB isn't supported."] = "不支援此版本的QuestieDB。"
 L["Turn this off to hide Legacy's pins on dungeon and raid entrances. The Legacy map menu still lists them."] =
 	"關閉後將隱藏傳承在地城和團隊副本入口上的標記。地圖的傳承選單仍會列出它們。"

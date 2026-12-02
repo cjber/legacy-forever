@@ -84,6 +84,8 @@ L["Open a flight master on this continent to check these."] =
 	"이 대륙의 비행 조련사와 대화하면 확인할 수 있습니다."
 L["Open in the Legacy panel"] = "유산 정보창에서 열기"
 L["Open the Legacy panel"] = "유산 정보창 열기"
+L["With the gamepad interface on, open the panel from the game's own Legacy button."] =
+	"게임패드 인터페이스를 사용할 때는 게임의 유산 버튼으로 정보창을 여세요."
 L["Open the map"] = "지도 열기"
 L["Part of %s"] = "%s의 일부"
 L["Part of %s: %s for exploring every zone"] = "%s의 일부: 모든 지역 탐험 시 %s"
@@ -102,7 +104,6 @@ L["The zone you're in and what is left to do there. Challenges you track keep th
 	"현재 지역과 그곳에서 남은 할 일. 추적 중인 도전은 별도의 유산 항목에 남습니다."
 L["The zone you're viewing in the map's corner, and a badge on each zone of a continent map."] =
 	"지도 모서리에 보고 있는 지역을, 대륙 지도에는 각 지역에 배지를 표시합니다."
-L["This menu needs mouse and keyboard."] = "이 메뉴는 마우스와 키보드가 필요합니다."
 L["This version of QuestieDB isn't supported."] = "이 버전의 QuestieDB는 지원하지 않습니다."
 L["Turn this off to hide Legacy's pins on dungeon and raid entrances. The Legacy map menu still lists them."] =
 	"던전과 공격대 입구에 표시되는 유산 핀을 숨기려면 끄세요. 지도의 유산 메뉴에는 계속 표시됩니다."

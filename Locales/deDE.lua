@@ -77,6 +77,8 @@ L["Open a flight master on this continent to check these."] =
 	"Sprecht mit einem Flugmeister dieses Kontinents, um sie zu prüfen."
 L["Open in the Legacy panel"] = "Im Vermächtnisfenster öffnen"
 L["Open the Legacy panel"] = "Vermächtnisfenster öffnen"
+L["With the gamepad interface on, open the panel from the game's own Legacy button."] =
+	"Mit der Gamepad-Oberfläche öffnest du das Fenster über die Vermächtnis-Schaltfläche des Spiels."
 L["Open the map"] = "Karte öffnen"
 L["Part of %s"] = "Teil von %s"
 L["Part of %s: %s for exploring every zone"] = "Teil von %s: %s für das Erkunden aller Zonen"
@@ -95,7 +97,6 @@ L["The zone you're in and what is left to do there. Challenges you track keep th
 	"Eure aktuelle Zone und was dort noch zu tun ist. Verfolgte Herausforderungen behalten ihren eigenen Vermächtnisbereich."
 L["The zone you're viewing in the map's corner, and a badge on each zone of a continent map."] =
 	"Die angezeigte Zone in der Kartenecke und eine Plakette auf jeder Zone einer Kontinentkarte."
-L["This menu needs mouse and keyboard."] = "Dieses Menü braucht Maus und Tastatur."
 L["This version of QuestieDB isn't supported."] = "Diese Version von QuestieDB wird nicht unterstützt."
 L["Turn this off to hide Legacy's pins on dungeon and raid entrances. The Legacy map menu still lists them."] =
 	"Schaltet dies aus, um die Legacy-Markierungen an Dungeon- und Schlachtzugseingängen auszublenden. Das Vermächtnismenü der Karte listet sie weiterhin auf."
