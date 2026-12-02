@@ -51,8 +51,9 @@ end
 
 local function Frame(kind, name, parent)
 	local frame = { kind = kind, name = name, parent = parent, textures = {}, points = {} }
-	function frame:CreateTexture()
+	function frame:CreateTexture(_, layer)
 		local texture = Texture()
+		texture.layer = layer
 		self.textures[#self.textures + 1] = texture
 		return texture
 	end
@@ -407,7 +408,16 @@ check(cornerBar.statusBarTexture == "common-stat-bar-white", "the bar fills with
 check(cornerBar.low == 0 and cornerBar.high == 100, "the line counts percent")
 local trough = cornerBar.textures[1]
 check(trough.atlas == "common-stat-bar-BG", "the client's stat-bar trough sits behind the fill")
-check(trough.points[1][1] == "TOPLEFT" and trough.points[2][1] == "BOTTOMRIGHT", "the trough rims the bar")
+check(trough.layer == "BACKGROUND", "the trough draws under the fill")
+check(
+	trough.points[1][1] == "TOPLEFT"
+		and trough.points[1][2] == -2
+		and trough.points[1][3] == 1
+		and trough.points[2][1] == "BOTTOMRIGHT"
+		and trough.points[2][2] == 2
+		and trough.points[2][3] == -1,
+	"the trough rims the bar by 2 at the sides and 1 above and below, as the gallery mock draws it"
+)
 check(
 	cornerBar.points[1][1] == "TOPLEFT" and cornerBar.points[1][2] == overlay.Title and cornerBar.points[1][5] == -4,
 	"the line sits 4 under the title"
