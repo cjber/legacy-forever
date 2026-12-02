@@ -112,9 +112,6 @@ local ns = {
 	Art = {
 		Fit = function() end,
 	},
-	GamepadUI = function()
-		return false
-	end,
 	Live = {
 		Name = function()
 			return "Defender of Elwynn"
@@ -674,7 +671,63 @@ check(tooltip.owner == Pins()[1], "the map cursor never takes away a pin the mou
 Kit.mouseOver = nil
 Pins()[1]:Run("OnLeave")
 
+C_Map.GetMapInfo = C_Map.GetMapInfo or function()
+	return { name = "Elwynn Forest" }
+end
+ns.Live.LockPanelEntry = function() end
+ns.Model = ns.Model or {}
+ns.Model.Unlocated = function()
+	return {}
+end
+ns.Live.Visible = function()
+	return {}
+end
+ns.Completion.AddMenu = function() end
+-- ForeverCore draws the menu; the spec reads the description the button builds.
+local menu
+local Description = {}
+Description.__index = Description
+function Description:CreateButton(text, action)
+	local entry = setmetatable({ text = text, onClick = action, entries = {} }, Description)
+	self.entries[#self.entries + 1] = entry
+	return entry
+end
+Description.CreateTitle = Description.CreateButton
+function Description.CreateDivider() end
+function Description:CreateCheckbox(text, selected, action)
+	local entry = self:CreateButton(text, action)
+	entry.kind, entry.isSelected = "checkbox", selected
+	return entry
+end
+function Description.SetTooltip() end
+function Description.SetEnabled() end
+function Description.SetScrollMode() end
+ForeverCore.ContextMenu = function(owner, generate)
+	menu = setmetatable({ owner = owner, entries = {} }, Description)
+	generate(owner, menu)
+end
 ns.OpenMapMenu()
-check(button.opened, "/lf opens the map button's menu")
+check(menu and menu.owner == button, "/lf opens the map button's menu on ForeverCore's context menu")
+local function Entry(entries, text)
+	for _, entry in ipairs(entries) do
+		if entry.text == text then
+			return entry
+		end
+	end
+end
+local areas = Entry(menu.entries, ns.L["Show undiscovered areas"])
+check(
+	areas and areas.kind == "checkbox" and areas.isSelected(),
+	"the menu lists the areas switch, read from the saved set"
+)
+menu = nil
+button:Run("OnClick")
+check(menu and Entry(menu.entries, ns.L["What's new after an update"]), "a click on the button opens the same menu")
+local saved = {}
+ns.Saved.Set = function(key, value)
+	saved[key] = value
+end
+Entry(menu.entries, ns.L["What's new after an update"]).onClick()
+check(saved.whatsNew == false, "a switch row toggles its saved setting")
 
 print(("legacy_map_spec: %d checks passed"):format(checks))

@@ -107,7 +107,6 @@ L["The zone you're in and what is left to do there. Challenges you track keep th
 	"Текущая зона и что в ней осталось сделать. Отслеживаемые испытания остаются в своем разделе."
 L["The zone you're viewing in the map's corner, and a badge on each zone of a continent map."] =
 	"Просматриваемая зона в углу карты и значок на каждой зоне карты континента."
-L["This menu needs mouse and keyboard."] = "Для этого меню нужны мышь и клавиатура."
 L["This version of QuestieDB isn't supported."] = "Эта версия QuestieDB не поддерживается."
 L["Turn this off to hide Legacy's pins on dungeon and raid entrances. The Legacy map menu still lists them."] =
 	"Отключите, чтобы скрыть метки наследия у входов в подземелья и рейды. Меню старинных испытаний на карте по-прежнему их показывает."

@@ -34,7 +34,6 @@ end
 ---@field RefreshMap fun()
 ---@field HoldMapPins fun(owner: string, held: boolean)
 ---@field OpenMapMenu fun()
----@field GamepadUI fun(): boolean whether the gamepad interface is on
 ---@field Navigate fun(uiMapID: number, x: number, y: number, title: string): boolean
 ---@field NavigateOutline fun(uiMapID: number, area: LegacyOutlineArea, x: number, y: number)
 ---@field NavigateHint fun(): string
@@ -78,17 +77,6 @@ ns.WHATS_NEW = L["Clicking a large outlined area no longer freezes the game."]
 ---@param msg string
 function ns.Print(msg)
 	DEFAULT_CHAT_FRAME:AddMessage("|cff33ff99" .. ns.TITLE .. "|r " .. msg)
-end
-
--- With the gamepad interface on, Blizzard's gamepad frame manager takes every Blizzard menu that shows into its focus
--- in the same call, writing its state under the taint of whoever opened the menu. The next secure reader then has its
--- protected SetPreferredGamepadInteractTarget call refused and blames Legacy Forever. ForeverCore's own context menu
--- draws in frames of its own and is safe; the map button's stock dropdown is not, so under the gamepad interface it
--- shows a line instead of opening (#339).
----@return boolean
-function ns.GamepadUI()
-	local enabled = InputUtil and InputUtil.IsGamepadUIEnabled
-	return enabled ~= nil and enabled() == true
 end
 
 -- /lf audit: the same lines /lf report shows (Core/Report.lua), in chat.

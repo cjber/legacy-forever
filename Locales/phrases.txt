@@ -100,7 +100,6 @@ L["The zone you're in and what is left to do there. Challenges you track keep th
 	"The zone you're in and what is left to do there. Challenges you track keep their own Legacy section."
 L["The zone you're viewing in the map's corner, and a badge on each zone of a continent map."] =
 	"The zone you're viewing in the map's corner, and a badge on each zone of a continent map."
-L["This menu needs mouse and keyboard."] = "This menu needs mouse and keyboard."
 L["This version of QuestieDB isn't supported."] = "This version of QuestieDB isn't supported."
 L["Tracked Legacy challenges"] = "Tracked Legacy challenges"
 L["Turn it back on in Settings > AddOns > Legacy Forever > Objective tracker."] =

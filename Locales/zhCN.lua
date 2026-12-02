@@ -91,7 +91,6 @@ L["The zone you're in and what is left to do there. Challenges you track keep th
 	"你所在的地区以及那里剩余的事项。你追踪的挑战保留在各自的传承区块中。"
 L["The zone you're viewing in the map's corner, and a badge on each zone of a continent map."] =
 	"地图角落显示当前查看的地区，大陆地图上的每个地区显示一个徽章。"
-L["This menu needs mouse and keyboard."] = "此菜单需要鼠标和键盘。"
 L["This version of QuestieDB isn't supported."] = "不支持此版本的QuestieDB。"
 L["Turn this off to hide Legacy's pins on dungeon and raid entrances. The Legacy map menu still lists them."] =
 	"关闭后将隐藏传承在地下城和团队副本入口上的标记。地图的传承菜单仍会列出它们。"

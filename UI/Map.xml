@@ -20,12 +20,8 @@
 	</Frame>
 
 	<!-- The Legacy shield in the map's top-right button column, with its count inside. -->
-	<DropdownButton name="LegacyForeverMapButtonTemplate" frameStrata="HIGH" mixin="LegacyForeverMapButtonMixin" virtual="true">
+	<Button name="LegacyForeverMapButtonTemplate" frameStrata="HIGH" mixin="LegacyForeverMapButtonMixin" virtual="true">
 		<Size x="32" y="44"/>
-		<KeyValues>
-			<KeyValue key="menuPoint" type="string" value="TOPRIGHT"/>
-			<KeyValue key="menuRelativePoint" type="string" value="BOTTOMRIGHT"/>
-		</KeyValues>
 		<Layers>
 			<Layer level="ARTWORK">
 				<!-- art-ok: 30 by 44 is the 50 by 73 shield's own shape, within half a percent -->
@@ -54,11 +50,11 @@
 			</Layer>
 		</Layers>
 		<Scripts>
-			<OnLoad method="OnLoad"/>
+			<OnClick method="OnClick"/>
 			<OnShow method="OnShow"/>
 			<OnHide method="OnHide"/>
 			<OnEnter method="OnEnter"/>
 			<OnLeave method="OnLeave"/>
 		</Scripts>
-	</DropdownButton>
+	</Button>
 </Ui>

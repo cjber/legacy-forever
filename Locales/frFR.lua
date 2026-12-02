@@ -96,7 +96,6 @@ L["The zone you're in and what is left to do there. Challenges you track keep th
 	"La zone où vous vous trouvez et ce qui reste à y faire. Les défis que vous suivez gardent leur propre section Héritage."
 L["The zone you're viewing in the map's corner, and a badge on each zone of a continent map."] =
 	"La zone que vous consultez dans le coin de la carte, et un badge sur chaque zone d'une carte de continent."
-L["This menu needs mouse and keyboard."] = "Ce menu nécessite une souris et un clavier."
 L["This version of QuestieDB isn't supported."] = "Cette version de QuestieDB n'est pas prise en charge."
 L["Turn this off to hide Legacy's pins on dungeon and raid entrances. The Legacy map menu still lists them."] =
 	"Désactivez ceci pour masquer les marqueurs Héritage sur les entrées de donjons et de raids. Le menu de la carte Héritage les liste toujours."
