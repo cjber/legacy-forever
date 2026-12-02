@@ -15,7 +15,7 @@
     },
     {
       "source": "UI/Completion.lua",
-      "sha256": "3fa0860341ecbbc05d534edec5d3e6010dd4c9c2d99a576e822f804c7e5411c1",
+      "sha256": "099874934c877038fbb0a91c1e5e522ecc6ac30e260be1d0fc6444b42f17a028",
       "review": "Read tracker LayoutContents, overlay creation and Refresh, LABELS and their Settings.lua callers, tooltip and menu builders, ContinentText and SetUpToast. Pinned client Blizzard_FrameXML/Mainline/AlertFrameSystems.xml CriteriaAlertFrameTemplate declares Unlocked with GameFontBlackTiny; its AlertFrameTemplate inheritance and queued alert setup introduce no Unlocked font override. SetUpToast sets Zone complete on Unlocked without a later font change. Name is a game zone name. Overlay Title and Counts use Completion.xml fonts but contain game names, percentages and numeric counts, not localized labels. Tracker text is also dynamic. LABELS flow to tooltips, menus and settings helper arguments and are excluded, as are status tooltips and chat output.",
       "bindings": [
         {

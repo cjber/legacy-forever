@@ -64,7 +64,8 @@ A change's player-facing notes go in `changes/<issue>.md`; only the release comm
 ## Standards
 
 - The world map corner's thin, full-width zone completion bar is an owner-approved exception to
-  the shared progress-bar styling. Preserve its art, dimensions and placement, including in suite-wide UI work.
+  the shared progress-bar styling: the client's stat-bar art (`common-stat-bar-white` over `common-stat-bar-BG`),
+  4 units high. Preserve its art, dimensions and placement, including in suite-wide UI work.
 
 - `wow-forever-addon`: https://github.com/cjber/forever-core/tree/main/.agents/skills/wow-forever-addon (the WFA-*
   requirements every WoW: Forever addon meets: UI look, assets, README and store page, CI and releases)
