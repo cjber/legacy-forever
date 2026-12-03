@@ -10,17 +10,12 @@ Each version's entry is also its release notes on GitHub, CurseForge and Wago. O
 verbatim rather than rewritten as the addon moves. API changes other addons' authors need go under an
 optional `### For addon authors` subsection after a version's player bullets.
 
-## [2.5.24] - 2026-12-03
-
-<!-- forever-core-sync -->
-
-- Ships with the same shared code as your other Forever addons, so they keep working together.
-
-## [2.5.23] - 2026-12-02
+## [2.5.23] - 2026-12-03
 
 ### Changed
 
 - The zone completion bar on the map is drawn with the game's own stat-bar art.
+- Ships with the same shared code as your other Forever addons, so they keep working together.
 
 ## [2.5.22] - 2026-12-02
 
