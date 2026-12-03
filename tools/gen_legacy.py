@@ -51,7 +51,7 @@ SCHEMAS = {
         "TextureHeight",
     ),
     "WorldMapOverlayTile": ("RowIndex", "ColIndex", "LayerIndex", "FileDataID", "WorldMapOverlayID"),
-    "AreaTable": ("ParentAreaID", "AreaName_lang"),
+    "AreaTable": ("ParentAreaID", "AreaName_lang", "ContinentID"),
     "UiMap": ("Type", "System", "Name_lang"),
     "TaxiNodes": ("Name_lang", "Flags", "CharacterBitNumber"),
     "Faction": ("Name_lang", "Description_lang", "ReputationIndex")
@@ -831,6 +831,14 @@ def reward_achievements(tables):
     return rewards
 
 
+def instance_areas(tables):
+    """Every area whose map is an instance (a dungeon, raid, battleground or other instanced map): quests filed
+    under one are an instance's, not the zone's, even where QuestieDB files the area under an outdoor zone (the City
+    of Dalaran in Alterac Mountains)."""
+    instanced = {key for key, row in tables["Map"].items() if row["InstanceType"]}
+    return sorted(key for key, row in tables["AreaTable"].items() if row["ContinentID"] in instanced)
+
+
 def generate(tables):
     graph = Achievements(tables)
     geography = Geography(tables)
@@ -902,7 +910,9 @@ def generate(tables):
     counts["curated compound refs"] = len(used_compounds)
     completion, unplaced = generate_completion(tables, geography, graph, completion_curated, compounds, zones, counts)
     match_explore_areas(zones, completion, counts)
-    return rewards, feeds, zones, completion, counts, unresolved, unplaced
+    areas = instance_areas(tables)
+    counts["instance areas"] = len(areas)
+    return rewards, feeds, zones, completion, areas, counts, unresolved, unplaced
 
 
 def main():
@@ -915,8 +925,8 @@ def main():
         name: db2(name, columns, BUILD, CACHE, refresh=args.refresh, offline=args.offline)
         for name, columns in SCHEMAS.items()
     }
-    rewards, feeds, zones, completion, counts, unresolved, unplaced = generate(tables)
-    output = render(BUILD, SOURCE_DATE, rewards, feeds, zones, completion)
+    rewards, feeds, zones, completion, areas, counts, unresolved, unplaced = generate(tables)
+    output = render(BUILD, SOURCE_DATE, rewards, feeds, zones, completion, areas)
     atomic_write(OUTPUT, output.encode("utf-8"))
     print(
         f"Build {BUILD} ({SOURCE_DATE}): {len(rewards)} rewards; {len(feeds)} supporting achievements; "

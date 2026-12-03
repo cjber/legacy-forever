@@ -149,7 +149,9 @@ local function Source(lib)
 	local zones = assert(lib.Support.Get("ZoneDB"), "QuestieDB has no zone data").private
 	local uiMaps = Merged(zones, "areaIdToUiMapId")
 	local parents = Merged(zones, "subZoneToParentZone")
-	local dungeons = {}
+	-- QuestieDB's instances, and every area the client places on an instanced map: QuestieDB files some
+	-- of those (the City of Dalaran) under the outdoor zone around their entrance.
+	local dungeons = setmetatable({}, { __index = ns.Data.instanceAreas })
 	for areaID, dungeon in pairs(Decode(zones.dungeons)) do
 		dungeons[areaID] = true
 		for _, alternative in ipairs(type(dungeon[2]) == "table" and dungeon[2] or {}) do
