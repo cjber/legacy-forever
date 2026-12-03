@@ -360,6 +360,22 @@ local QUEST_GATES = {
 -- replaces it. The quest counts as done once one of these is, as it can't be taken any more.
 local QUEST_CLOSERS = { "nextQuestInChain", "breadcrumbForQuestId", "availableUntilCompleted" }
 local REPEATABLE, DAILY = 1, 4096
+-- Quests QuestieDB files under a zone that belong under a quest sort, by that sort (a QuestSort ID,
+-- negated as QuestieDB stores sorts). Cloth donations are reputation turn-ins: QuestieDB sorts that kind
+-- under Reputation (the Commendation Signets) and the Classic factions' donations sit in their capitals,
+-- but the Skyborne factions' cloth quartermasters stand in Alterac Mountains and Mulgore, and QuestieDB
+-- files their donations under those zones. No QuestieDB field tells them apart, so they are listed here.
+local REPUTATION_SORT = -367
+local QUEST_SORTS = {
+	[99191] = REPUTATION_SORT, -- High Order: A Donation of Wool
+	[99192] = REPUTATION_SORT, -- Silk
+	[99193] = REPUTATION_SORT, -- Mageweave
+	[99194] = REPUTATION_SORT, -- Runecloth
+	[99196] = REPUTATION_SORT, -- Windshapers: A Donation of Wool
+	[99197] = REPUTATION_SORT, -- Silk
+	[99198] = REPUTATION_SORT, -- Mageweave
+	[99199] = REPUTATION_SORT, -- Runecloth
+}
 
 -- QuestieDB reads an unset number as 0 and an unset list as nil.
 ---@param value any
@@ -381,9 +397,10 @@ end
 -- Each zone's quests for this character, from QuestieDB: every quest the character's race
 -- and class could ever take there, whatever its level or what it has done, so a zone's total holds.
 -- Left out: repeatable and daily quests, quests filed under an instance or a sort (class, profession,
--- holiday) rather than a zone, quests Questie hides (never in the game, or a holiday's), quests with
--- no giver or object to start them, gated ones (QUEST_GATES), and quests after a choice this
--- character could make the other way. Mutually exclusive quests in a zone count once, done when any is.
+-- holiday, reputation: QUEST_SORTS) rather than a zone, quests Questie hides (never in the game, or
+-- a holiday's), quests with no giver or object to start them, gated ones (QUEST_GATES), and quests
+-- after a choice this character could make the other way. Mutually exclusive quests in a zone count
+-- once, done when any is.
 -- `yield` runs between quests, so a caller can build the index a slice a frame: it is a database-wide read.
 ---@param source LegacyQuestSource
 ---@param zones table<number, any>
@@ -462,7 +479,7 @@ function Model.QuestIndex(source, zones, yield)
 	---@param questID number
 	---@return number?
 	local function CountedIn(questID)
-		local zoneOrSort = source.get(questID, "zoneOrSort") or 0
+		local zoneOrSort = QUEST_SORTS[questID] or source.get(questID, "zoneOrSort") or 0
 		local uiMapID = zoneOrSort > 0 and source.zone(zoneOrSort)
 		if not uiMapID or not zones[uiMapID] then
 			return nil

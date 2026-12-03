@@ -9,7 +9,8 @@ local function equal(actual, expected, label)
 end
 
 -- Area 12 is uiMapID 1429 and 14 is 1411; subzone 87 sits in 12; 1581 is an instance with an
--- alternative area 10029; 555 has no map. Race and class masks are 2^(ID - 1).
+-- alternative area 10029; 555 has no map; 88 sits in 12 but on an instanced map. Race and class
+-- masks are 2^(ID - 1).
 local HUMAN, ORC, PALADIN, WARRIOR = 1, 2, 2, 1
 local quests = {
 	[1] = { name = "Wolves", zoneOrSort = 12, startedBy = { { 5 } } },
@@ -41,6 +42,10 @@ local quests = {
 	[27] = { name = "Instance wing", zoneOrSort = 10029, startedBy = { { 5 } } },
 	[28] = { name = "Alliance", zoneOrSort = 14, startedBy = { { 5 } }, requiredRaces = 77 },
 	[29] = { name = "Skyborne", zoneOrSort = 14, startedBy = { { 5 } }, requiredRaces = 2 ^ 32 },
+	-- An area on an instanced map that QuestieDB files under the outdoor zone (the City of Dalaran).
+	[30] = { name = "Instanced city", zoneOrSort = 88, startedBy = { { 5 } } },
+	-- A cloth donation QuestieDB files under the zone its quartermaster stands in.
+	[99191] = { name = "A Donation of Wool", zoneOrSort = 12, startedBy = { { 5 } } },
 }
 
 -- The character, as the client reports it.
@@ -67,7 +72,7 @@ local function FakeQuestieDB()
 		private = {
 			areaIdToUiMapId = "return { [12] = 1429, [555] = 0, [1581] = 2000 }",
 			areaIdToUiMapIdOverride = { [14] = 1411 },
-			subZoneToParentZone = "return { [87] = 12 }",
+			subZoneToParentZone = "return { [87] = 12, [88] = 12 }",
 			subZoneToParentZoneOverride = "return {}",
 			dungeons = { [1581] = { "The Deadmines", { 10029 }, 40 } },
 		},
@@ -144,7 +149,7 @@ local function Load()
 	-- A fresh file starts with none of an earlier load's timers pending.
 	timers = {}
 	local ns = {
-		Data = { completion = { [1429] = {}, [1411] = {} } },
+		Data = { completion = { [1429] = {}, [1411] = {} }, instanceAreas = { [88] = true } },
 		Live = {
 			Invalidate = function()
 				invalidated = invalidated + 1
@@ -196,6 +201,8 @@ equal(
 	"After A or B, After wolves, Breadcrumb, Either A, Map only, Paladin, Subzone, Wolves",
 	"Elwynn's quests for a Human Paladin"
 )
+equal(Names(elwynn):find("Donation", 1, true), nil, "a cloth donation is a reputation turn-in, not a zone quest")
+equal(Names(elwynn):find("Instanced city", 1, true), nil, "an instanced map's area counts in no zone")
 equal(Names(ns.Quests.Zone(1411)), "Alliance, Durotar", "another zone's quests, through an override")
 equal(#ns.Quests.Zone(1433), 0, "a zone with no quests")
 

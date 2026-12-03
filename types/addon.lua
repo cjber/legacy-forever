@@ -15,6 +15,7 @@
 ---@field feeds table<number, number[]>
 ---@field zones table<number, LegacyEntry[]>
 ---@field completion table<number, LegacyZone>
+---@field instanceAreas LegacySet
 
 ---@class LegacyEntry
 ---@field achievement number
