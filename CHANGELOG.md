@@ -14,7 +14,7 @@ optional `### For addon authors` subsection after a version's player bullets.
 
 ### Fixed
 
-- **Zone quests leave out cloth donations and Dalaran's quests.** The High Order and Windshapers cloth donations are reputation turn-ins, so they no longer count towards Alterac Mountains or Mulgore. Quests inside the City of Dalaran and other instanced areas count towards no zone, as dungeon quests already didn't, so Alterac Mountains no longer lists A Taste of Home or Unstable Magic.
+- Zone quests leave out cloth donations and Dalaran's quests. The High Order and Windshapers cloth donations are reputation turn-ins, so they no longer count towards Alterac Mountains or Mulgore. Quests inside the City of Dalaran and other instanced areas count towards no zone, as dungeon quests already didn't, so Alterac Mountains no longer lists A Taste of Home or Unstable Magic.
 
 ## [2.5.23] - 2026-12-03
 
