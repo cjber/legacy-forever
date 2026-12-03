@@ -201,7 +201,7 @@ equal(
 	"After A or B, After wolves, Breadcrumb, Either A, Map only, Paladin, Subzone, Wolves",
 	"Elwynn's quests for a Human Paladin"
 )
-equal(elwynn[1].name ~= "A Donation of Wool", true, "a cloth donation is a reputation turn-in, not a zone quest")
+equal(Names(elwynn):find("Donation", 1, true), nil, "a cloth donation is a reputation turn-in, not a zone quest")
 equal(Names(elwynn):find("Instanced city", 1, true), nil, "an instanced map's area counts in no zone")
 equal(Names(ns.Quests.Zone(1411)), "Alliance, Durotar", "another zone's quests, through an override")
 equal(#ns.Quests.Zone(1433), 0, "a zone with no quests")

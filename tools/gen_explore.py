@@ -578,7 +578,7 @@ def main():
         name: db2(name, columns, TERRAIN_BUILD, ROOT / "tools" / ".cache", offline=args.offline)
         for name, columns in legacy.SCHEMAS.items()
     }
-    _, _, _, completion, _, _, _ = legacy.generate(tables)
+    _, _, _, completion, *_ = legacy.generate(tables)
     source = Source(offline=args.offline)
     zones, counts = outlines(tables, completion, source, max(1, args.workers))
     atomic_write(OUTPUT, render(zones).encode("utf-8"))
