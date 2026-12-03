@@ -50,11 +50,11 @@ jobs:
           path: forever-core
           persist-credentials: false
       # Every version lives in tools/toolchain.json; the action installs and verifies each pin from it.
-      - uses: cjber/forever-core/.github/actions/toolchain@ec8beb20795fc968a2f5cb2a6ecb6645a10b23e4 # main
+      - uses: cjber/forever-core/.github/actions/toolchain@1e8bf0634a2fc2b0eaae811688090b45372175d4 # main
         id: toolchain
         with:
           tools: lua stylua
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
       - run: luacheck .
       - run: python3 -m tools.forever_tools.assets
       # The Python tools are tools/pyproject.toml's dev group, resolved in tools/uv.lock.
@@ -95,7 +95,7 @@ jobs:
           persist-credentials: false
       # tools/check_locales.py parses each translation with LuaJIT, and tools/typecheck.sh needs LuaLS.
       # Every version lives in tools/toolchain.json; the action installs and verifies each pin from it.
-      - uses: cjber/forever-core/.github/actions/toolchain@ec8beb20795fc968a2f5cb2a6ecb6645a10b23e4 # main
+      - uses: cjber/forever-core/.github/actions/toolchain@1e8bf0634a2fc2b0eaae811688090b45372175d4 # main
         with:
           tools: lua luals
       - name: Install terrain-mask test dependencies
@@ -166,7 +166,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
       - run: uv run --project tools --frozen --group dev actionlint
       - run: uv run --project tools --frozen --group dev zizmor --offline .github
 
@@ -179,7 +179,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: cjber/forever-core/.github/actions/toolchain@ec8beb20795fc968a2f5cb2a6ecb6645a10b23e4 # main
+      - uses: cjber/forever-core/.github/actions/toolchain@1e8bf0634a2fc2b0eaae811688090b45372175d4 # main
         with:
           tools: gitleaks
       - run: gitleaks git --redact --no-banner .
@@ -214,7 +214,7 @@ jobs:
       # Every version lives in tools/toolchain.json; the action installs and verifies each pin from it.
       # `lua` installs luajit, lua5.1 and luac5.1: check_package.py parses the packaged files with luac5.1 and
       # runs the specs under luajit.
-      - uses: cjber/forever-core/.github/actions/toolchain@ec8beb20795fc968a2f5cb2a6ecb6645a10b23e4 # main
+      - uses: cjber/forever-core/.github/actions/toolchain@1e8bf0634a2fc2b0eaae811688090b45372175d4 # main
         with:
           tools: lua
       # .pkgmeta's manual changelog, which the release fills with the version's entry.
