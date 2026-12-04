@@ -391,24 +391,20 @@ for _, event in ipairs({ "ACHIEVEMENT_EARNED", "RECEIVED_ACHIEVEMENT_LIST" }) do
 	)
 	check(reread.progress == true, event .. ": an achievement change is progress")
 end
--- A later loading screen is a zone change; only the first entering reads everything again.
-local entering = Burst("PLAYER_ENTERING_WORLD", false, false)
+-- The first entering this session reads everything whatever its arguments, since ForeverCore may replay a missed
+-- one with false, false. Every later loading screen is a zone change.
+local firstEntering = Burst("PLAYER_ENTERING_WORLD", false, false)
 check(
-	not (entering.visible or entering.criteria or entering.snapshot or entering.questLog),
-	"PLAYER_ENTERING_WORLD(false, false): a later loading screen rereads nothing"
+	firstEntering.visible and firstEntering.criteria and firstEntering.snapshot and firstEntering.questLog,
+	"the first PLAYER_ENTERING_WORLD(false, false): everything is read from the game again"
 )
-check(entering.progress == false, "PLAYER_ENTERING_WORLD(false, false): a later loading screen is not progress")
-for _, args in ipairs({ { true, false }, { false, true } }) do
-	local reread = Burst("PLAYER_ENTERING_WORLD", args[1], args[2])
-	check(
-		reread.visible and reread.criteria and reread.snapshot and reread.questLog,
-		("PLAYER_ENTERING_WORLD(%s, %s): everything is read from the game again"):format(
-			tostring(args[1]),
-			tostring(args[2])
-		)
-	)
-	check(reread.progress == true, "the first entering or a reload is progress")
-end
+check(firstEntering.progress == true, "the first entering is progress")
+local laterEntering = Burst("PLAYER_ENTERING_WORLD", false, false)
+check(
+	not (laterEntering.visible or laterEntering.criteria or laterEntering.snapshot or laterEntering.questLog),
+	"a later PLAYER_ENTERING_WORLD(false, false): a loading screen rereads nothing"
+)
+check(laterEntering.progress == false, "a later loading screen is not progress")
 -- Progress moves without changing which challenges the game lists, so the list is kept.
 for _, event in ipairs({ "CRITERIA_UPDATE", "MAP_EXPLORATION_UPDATED" }) do
 	local reread = Burst(event)

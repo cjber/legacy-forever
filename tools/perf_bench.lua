@@ -318,6 +318,12 @@ once("Live.Criteria() all rewards", { "GetAchievementNumCriteria", "GetAchieveme
 	end
 end)
 
+-- The first entering happens before the measured bursts, so the zone cycle below is a later loading screen.
+env.onEvent(nil, "PLAYER_ENTERING_WORLD", false, false)
+for _, callback in ipairs(env.drainTimers()) do
+	callback()
+end
+
 print("bench: event bursts and redraws")
 local function burst(label)
 	reset()

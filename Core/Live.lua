@@ -452,8 +452,8 @@ function Live.CurrentZone()
 	return uiMapID
 end
 
--- Only these can add or drop a challenge from the game's list. The first PLAYER_ENTERING_WORLD rereads it too;
--- every later loading screen is a zone change.
+-- Only these can add or drop a challenge from the game's list. The first PLAYER_ENTERING_WORLD this session
+-- rereads it too; every later loading screen is a zone change.
 local LIST_CHANGES = { "ACHIEVEMENT_EARNED", "RECEIVED_ACHIEVEMENT_LIST", "PLAYER_ENTERING_WORLD" }
 local PROGRESS_CHANGES = { "CRITERIA_UPDATE", "MAP_EXPLORATION_UPDATED" }
 -- Flight paths and reputation feed only the zone snapshots.
@@ -462,6 +462,10 @@ local SNAPSHOT_CHANGES = { "TAXI_NODE_STATUS_CHANGED", "TAXIMAP_OPENED", "UPDATE
 local FLIGHT_MASTER = { TAXIMAP_OPENED = true }
 -- Moving between zones changes which zone is shown, not anyone's progress.
 local ZONE_CHANGES = { "ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_NEW_AREA" }
+
+-- The first PLAYER_ENTERING_WORLD this session reads everything, whatever flags it carries: ForeverCore can replay
+-- one a late-loaded addon missed with false, false. A /reload reruns this file, so it starts false again.
+local enteredWorld = false
 
 local events = CreateFrame("Frame")
 for _, event in ipairs(LIST_CHANGES) do
@@ -481,11 +485,11 @@ events:SetScript("OnEvent", function(_, event, ...)
 	if tContains(ZONE_CHANGES, event) then
 		Changed(false)
 	elseif event == "PLAYER_ENTERING_WORLD" then
-		-- Only the first entering starts with nothing read; a later loading screen is a zone change, and every
-		-- kind of progress it could carry (achievements, criteria, exploration, quests, taxis, factions) has its
-		-- own event that already invalidates.
-		local isInitialLogin, isReloadingUi = ...
-		if isInitialLogin or isReloadingUi then
+		-- Only the first entering this session starts with nothing read; a later loading screen is a zone change,
+		-- and every kind of progress it could carry (achievements, criteria, exploration, quests, taxis, factions)
+		-- has its own event that already invalidates.
+		if not enteredWorld then
+			enteredWorld = true
 			Live.Invalidate()
 		else
 			Changed(false)
