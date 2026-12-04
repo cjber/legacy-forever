@@ -40,6 +40,16 @@ local LABELS = {
 	reputations = L["Reputations (Friendly)"],
 	quests = QUESTS_LABEL,
 }
+-- The box's places on the world map, Automatic first: the Legacy menu's radios and the Settings page's dropdown.
+---@type { value: LegacyMapPosition, text: string }[]
+local MAP_POSITIONS = {
+	{ value = "auto", text = L["Automatic"] },
+	{ value = "topleft", text = L["Top left"] },
+	{ value = "topcenter", text = L["Top center"] },
+	{ value = "topright", text = L["Top right"] },
+	{ value = "bottomleft", text = L["Bottom left"] },
+	{ value = "bottomright", text = L["Bottom right"] },
+}
 -- Names listed per category in a tooltip before "and N more".
 local MAX_LEFT = 6
 -- Remaining names listed under the tracker's counts before "...", matching the challenge section.
@@ -69,6 +79,12 @@ end
 ---@return string
 function Completion.Label(category)
 	return LABELS[category]
+end
+
+-- Every place the box can sit, in the order the menu and the Settings page offer them.
+---@return { value: LegacyMapPosition, text: string }[]
+function Completion.Positions()
+	return MAP_POSITIONS
 end
 
 -- What the player does to resolve a category's pending items.
@@ -616,6 +632,23 @@ local function AddSurface(menu, text, surface)
 	end)
 end
 
+-- Where the box sits on every map: a fixed spot, or Automatic's least-covered corner in each zone.
+---@param root ForeverMenuDescription
+local function AddPosition(root)
+	local position = root:CreateButton(L["Position on the map"])
+	position:SetTooltip(function(tooltip)
+		GameTooltip_SetTitle(tooltip, L["Position on the map"])
+		GameTooltip_AddNormalLine(tooltip, L["Automatic picks the corner that covers least of each map."])
+	end)
+	for _, choice in ipairs(Completion.Positions()) do -- menu-scroll-ok: six fixed positions only
+		position:CreateRadio(choice.text, function()
+			return ns.Saved.MapPosition() == choice.value
+		end, function()
+			ns.Saved.SetMapPosition(choice.value)
+		end)
+	end
+end
+
 ---@param root ForeverMenuDescription
 function Completion.AddMenu(root)
 	root:CreateTitle(L["Zone completion"])
@@ -628,6 +661,7 @@ function Completion.AddMenu(root)
 			L["The zone you're viewing in the map's corner, and a badge on each zone of a continent map."]
 		)
 	end)
+	AddPosition(root)
 	local counts = root:CreateButton(L["What counts"])
 	for _, key in ipairs(ns.Model.COMPLETION_CATEGORIES) do -- menu-scroll-ok: COMPLETION_CATEGORIES is seven fixed kinds
 		local box = counts:CreateCheckbox(("%s %s"):format(Completion.Icon(key, 14), LABELS[key]), function()

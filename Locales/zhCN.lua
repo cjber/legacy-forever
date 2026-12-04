@@ -127,3 +127,13 @@ L["Turn it back on in Settings > AddOns > Legacy Forever > Objective tracker."] 
 L["open the Legacy panel"] = "打开Legacy面板" -- mt
 L["open the map"] = "打开地图" -- mt
 L["The current zone is not known yet."] = "当前区域尚不明确。" -- mt
+
+L["Position on the map"] = "地图位置" -- mt
+L["Automatic"] = "自动" -- mt
+L["Top left"] = "左上" -- mt
+L["Top center"] = "顶部居中" -- mt
+L["Top right"] = "右上" -- mt
+L["Bottom left"] = "左下" -- mt
+L["Bottom right"] = "右下" -- mt
+L["Automatic picks the corner that covers least of each map."] =
+	"自动会选择每张地图上遮挡最少的角落。" -- mt

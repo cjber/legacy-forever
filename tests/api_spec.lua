@@ -533,6 +533,8 @@ function root.CreateTitle() end
 function root.CreateButton()
 	return root
 end
+function root.SetTooltip() end
+function root.CreateRadio() end
 function root.CreateCheckbox(_, label, _, toggle)
 	toggles[label] = toggle
 	return { SetEnabled = function() end, SetTooltip = function() end }

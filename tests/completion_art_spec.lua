@@ -508,6 +508,7 @@ local function Description(text, selected, toggle)
 	function row:CreateButton(label)
 		return Description(label)
 	end
+	function row:CreateRadio() end
 	function row:CreateTitle() end
 	return row
 end

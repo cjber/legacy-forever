@@ -130,3 +130,13 @@ L["Turn it back on in Settings > AddOns > Legacy Forever > Objective tracker."] 
 L["open the Legacy panel"] = "abrir el panel de Legacy" -- mt
 L["open the map"] = "abrir el mapa" -- mt
 L["The current zone is not known yet."] = "Aún no se conoce la zona actual." -- mt
+
+L["Position on the map"] = "Posición en el mapa" -- mt
+L["Automatic"] = "Automático" -- mt
+L["Top left"] = "Arriba a la izquierda" -- mt
+L["Top center"] = "Arriba al centro" -- mt
+L["Top right"] = "Arriba a la derecha" -- mt
+L["Bottom left"] = "Abajo a la izquierda" -- mt
+L["Bottom right"] = "Abajo a la derecha" -- mt
+L["Automatic picks the corner that covers least of each map."] =
+	"El modo automático elige la esquina que cubre menos de cada mapa." -- mt

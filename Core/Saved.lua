@@ -37,6 +37,9 @@ ns.Saved = Saved
 ---| 'count_quests'
 ---| 'accountQuests'
 
+-- A key a listener hears about: every switch, and the map position, which is a saved string rather than a switch.
+---@alias LegacySavedKey LegacySwitchKey|'position'
+
 -- Every switch's default. A saved switch stays nil until the player changes it, and nil reads as the
 -- default here, so an old save file and a new option always agree.
 ---@type LegacyDefaults
@@ -68,6 +71,8 @@ local DEFAULTS = {
 		count_reputations = false,
 		count_quests = false,
 		accountQuests = false,
+		-- The corner that covers least of each zone, as the map has always placed it.
+		position = "auto",
 	},
 }
 
@@ -149,12 +154,12 @@ function Saved.Get(key)
 	return value
 end
 
----@type (fun(key: LegacySwitchKey, value: boolean))[]
+---@type (fun(key: LegacySavedKey, value: boolean|string))[]
 local listeners = {}
 
 -- Called after every Set with the key and its new value, in the order registered. A listener picks the keys
 -- it draws from.
----@param callback fun(key: LegacySwitchKey, value: boolean)
+---@param callback fun(key: LegacySavedKey, value: boolean|string)
 function Saved.OnChange(callback)
 	listeners[#listeners + 1] = callback
 end
@@ -166,6 +171,46 @@ function Saved.Set(key, value)
 	Home(key)[key] = value
 	for _, callback in ipairs(listeners) do
 		ns.core.SafeCall("settings listener", callback, key, value)
+	end
+end
+
+-- Every position the box can be fixed at, plus automatic; a save value outside these reads as automatic.
+---@type table<string, true>
+local POSITIONS = {
+	auto = true,
+	topleft = true,
+	topcenter = true,
+	topright = true,
+	bottomleft = true,
+	bottomright = true,
+}
+
+-- The position a fresh save file has.
+---@return LegacyMapPosition
+function Saved.DefaultMapPosition()
+	return DEFAULTS.zoneCompletion.position
+end
+
+-- Where the world map's zone completion sits: what the player picked, its default while unset, or automatic for
+-- a saved value no version of the addon wrote. Reading never writes the position.
+---@return LegacyMapPosition
+function Saved.MapPosition()
+	local root = Root()
+	local value = root.zoneCompletion and root.zoneCompletion.position
+	if type(value) == "string" and POSITIONS[value] then
+		return value
+	end
+	return Saved.DefaultMapPosition()
+end
+
+-- Save a position and tell the listeners, so an open world map places the box again.
+---@param value LegacyMapPosition
+function Saved.SetMapPosition(value)
+	local root = Root()
+	root.zoneCompletion = root.zoneCompletion or {}
+	root.zoneCompletion.position = value
+	for _, callback in ipairs(listeners) do
+		ns.core.SafeCall("settings listener", callback, "position", value)
 	end
 end
 
