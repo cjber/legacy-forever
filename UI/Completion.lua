@@ -328,8 +328,8 @@ if trackerModule then
 	end)
 end
 
---[[ World map: the zone you're viewing, in the corner that covers least of it; on a continent, in each zone
-     badge's tooltip ]]
+--[[ World map: the zone you're viewing, at the chosen position (by default the corner that covers least of it);
+     on a continent, in each zone badge's tooltip ]]
 
 -- The client's stat-bar art for the percent, gold until the zone is done and then green.
 local OVERLAY_BAR_HEIGHT = 4
@@ -374,12 +374,12 @@ local function Pins(uiMapID)
 	return pins
 end
 
--- The corner this zone's box sits in, from the map's own geometry (Core/ZoneCompletion.lua judges it).
+-- Where this zone's box sits: the chosen spot, or the corner Core/ZoneCompletion.lua judges from the map's geometry.
 ---@param uiMapID number
 ---@param map WorldMapFrame
 ---@param width number
 ---@param height number
----@return { point: string, x: number, y: number }
+---@return LegacyMapAnchor
 local function Corner(uiMapID, map, width, height)
 	local canvas = map:GetCanvas()
 	local container = map:GetCanvasContainer()
