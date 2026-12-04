@@ -10,6 +10,12 @@ Each version's entry is also its release notes on GitHub, CurseForge and Wago. O
 verbatim rather than rewritten as the addon moves. API changes other addons' authors need go under an
 optional `### For addon authors` subsection after a version's player bullets.
 
+## [2.5.25] - 2026-12-04
+
+### Added
+
+- **Choose where zone completion sits on the world map.** Pick Automatic, or fix it at a top or bottom spot on every map. Thanks KiraAkashiya for the suggestion.
+
 ## [2.5.24] - 2026-12-03
 
 ### Fixed
