@@ -10,6 +10,12 @@ Each version's entry is also its release notes on GitHub, CurseForge and Wago. O
 verbatim rather than rewritten as the addon moves. API changes other addons' authors need go under an
 optional `### For addon authors` subsection after a version's player bullets.
 
+## [2.5.27] - 2026-12-04
+
+### Fixed
+
+- **Changing zones no longer rebuilds every zone's completion.** A loading screen or a walk into a new zone now only redraws what shows the current zone. Your progress is still read whenever it can change, so the map and tracker stay current.
+
 ## [2.5.26] - 2026-12-04
 
 <!-- forever-core-sync -->
