@@ -53,8 +53,7 @@ L["Every quest this character can take in the zone, from Questie."] =
 L["Flight paths"] = "Flugrouten"
 L["Shades each undiscovered area's real ground, with a pin at its edge. Areas without terrain data keep the shading."] =
 	"Schattiert den echten Boden jedes unentdeckten Gebiets, mit einer Markierung am Rand. Gebiete ohne Geländedaten behalten die Schattierung."
-L["The Legacy map menu opens with a controller."] =
-	"Das Vermächtnis-Kartenmenü öffnet sich jetzt mit einem Controller." -- mt
+L["Choose where zone completion sits on the world map."] = "Wähle, wo der Zonenfortschritt auf der Weltkarte steht." -- mt
 L["In the objective tracker"] = "In der Questzielverfolgung"
 L["Install AtlasLoot for recommended levels."] = "Installiert AtlasLoot für empfohlene Stufen."
 L["Keeps the shared Forever tracker where you put it. The grip at its top no longer drags it."] =
@@ -131,3 +130,13 @@ L["Turn it back on in Settings > AddOns > Legacy Forever > Objective tracker."] 
 L["open the Legacy panel"] = "das Legacy-Fenster öffnen" -- mt
 L["open the map"] = "die Karte öffnen" -- mt
 L["The current zone is not known yet."] = "Die aktuelle Zone ist noch nicht bekannt." -- mt
+
+L["Position on the map"] = "Position auf der Karte" -- mt
+L["Automatic"] = "Automatisch" -- mt
+L["Top left"] = "Oben links" -- mt
+L["Top center"] = "Oben mittig" -- mt
+L["Top right"] = "Oben rechts" -- mt
+L["Bottom left"] = "Unten links" -- mt
+L["Bottom right"] = "Unten rechts" -- mt
+L["Automatic picks the corner that covers least of each map."] =
+	"Automatisch wählt die Ecke, die auf jeder Karte am wenigsten verdeckt." -- mt

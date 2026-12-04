@@ -20,6 +20,7 @@ ns.Credits = {
 		{ name = "cotijelucie", what = "Map markers drawn above the area shading" },
 		{ name = "Lûca", what = "Undiscovered areas shaded above Leatrix Maps' unexplored tint" },
 		{ name = "BryBry Online", what = "Zone complete toast shown once, not at every login" },
+		{ name = "KiraAkashiya", what = "Zone completion can stay in one spot on the world map" },
 	},
 	inspired = {
 		{

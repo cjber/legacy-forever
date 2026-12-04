@@ -4,8 +4,8 @@ if GetLocale() ~= "koKR" then
 	return
 end
 local L = ns.L
-L["The Legacy map menu opens with a controller."] =
-	"이제 게임패드로 지도의 유산 메뉴를 열 수 있습니다." -- mt
+L["Choose where zone completion sits on the world map."] =
+	"세계 지도에서 지역 완료 표시 위치를 선택할 수 있습니다." -- mt
 
 L["%d Legacy objective left"] = "남은 유산 목표 %d개"
 L["%d Legacy objectives left"] = "남은 유산 목표 %d개"
@@ -138,3 +138,13 @@ L["Turn it back on in Settings > AddOns > Legacy Forever > Objective tracker."] 
 L["open the Legacy panel"] = "Legacy 창 열기" -- mt
 L["open the map"] = "지도 열기" -- mt
 L["The current zone is not known yet."] = "현재 지역을 아직 알 수 없습니다." -- mt
+
+L["Position on the map"] = "지도에서의 위치" -- mt
+L["Automatic"] = "자동" -- mt
+L["Top left"] = "왼쪽 위" -- mt
+L["Top center"] = "가운데 위" -- mt
+L["Top right"] = "오른쪽 위" -- mt
+L["Bottom left"] = "왼쪽 아래" -- mt
+L["Bottom right"] = "오른쪽 아래" -- mt
+L["Automatic picks the corner that covers least of each map."] =
+	"자동은 각 지도에서 가장 적게 가리는 모서리를 선택합니다." -- mt

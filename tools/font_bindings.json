@@ -15,7 +15,7 @@
     },
     {
       "source": "UI/Completion.lua",
-      "sha256": "099874934c877038fbb0a91c1e5e522ecc6ac30e260be1d0fc6444b42f17a028",
+      "sha256": "703aae0614f9f3db3cc85bb1b6948041ea97691e190b32688b9e351d0732e8a8",
       "review": "Read tracker LayoutContents, overlay creation and Refresh, LABELS and their Settings.lua callers, tooltip and menu builders, ContinentText and SetUpToast. Pinned client Blizzard_FrameXML/Mainline/AlertFrameSystems.xml CriteriaAlertFrameTemplate declares Unlocked with GameFontBlackTiny; its AlertFrameTemplate inheritance and queued alert setup introduce no Unlocked font override. SetUpToast sets Zone complete on Unlocked without a later font change. Name is a game zone name. Overlay Title and Counts use Completion.xml fonts but contain game names, percentages and numeric counts, not localized labels. Tracker text is also dynamic. LABELS flow to tooltips, menus and settings helper arguments and are excluded, as are status tooltips and chat output.",
       "bindings": [
         {
@@ -45,7 +45,7 @@
     },
     {
       "source": "UI/Settings.lua",
-      "sha256": "17b23a970189322d861989746232764b7422ae734e7bcbf354dcf49a210a51c1",
+      "sha256": "67e160097986c166dd98c1d4fede28b19577331967c4d38d03e0c3721f3880dc",
       "review": "Read AddCheckbox, IndexButton, Section, every registration and Completion.Label/status callers. Labels and Open are arguments to Blizzard settings initializers; this file creates no FontString and establishes no exact widget FontObject. These helper arguments and tooltip descriptions are excluded rather than assigned an assumed settings font.",
       "bindings": []
     },

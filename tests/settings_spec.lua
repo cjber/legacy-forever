@@ -61,6 +61,9 @@ check(Saved.Get("showEntrances") == true, "entrances are pinned out of the box")
 check(Saved.Get("whatsNew") == true, "update line on out of the box")
 check(Saved.Get("map") == true and Saved.Get("tracker") == false, "on the map, not in the tracker")
 check(not Saved.Get("mapCollapsed") and not Saved.Get("trackerCollapsed"), "expanded out of the box")
+check(Saved.DefaultMapPosition() == "auto", "the box's default is automatic")
+check(Saved.MapPosition() == "auto", "the box sits automatically out of the box")
+check(LegacyForeverDB.zoneCompletion.position == nil, "reading the position saves nothing")
 for _, category in ipairs({ "areas", "dungeons", "raids", "legacy" }) do
 	check(Saved.Get("count_" .. category) == true, category .. " count out of the box")
 end
@@ -85,6 +88,10 @@ check(Saved.Get("mapCollapsed") == true and Saved.Get("trackerCollapsed") == fal
 check(Saved.Get("count_areas") == false and Saved.Get("count_quests") == true, "saved categories win")
 check(Saved.Get("count_raids") == true, "a key the old file lacks is its default")
 check(Saved.Default("showAreas") == true and Saved.Default("map") == true, "a saved value leaves the default alone")
+LegacyForeverDB.zoneCompletion.position = "topright"
+check(Saved.MapPosition() == "topright", "a saved position wins")
+LegacyForeverDB.zoneCompletion.position = "sideways"
+check(Saved.MapPosition() == "auto", "an unknown saved position reads as automatic")
 
 -- Saved true for a default-on switch is still on.
 LegacyForeverDB = { showAreas = true }
@@ -156,6 +163,15 @@ Saved.Set("showAreas", false)
 check(#heard == 6 and heard[5] == "first showAreas=false saved=false", "a repeated write is told again")
 Saved.Get("showAreas")
 check(#heard == 6, "a read tells nobody")
+Saved.SetMapPosition("topcenter")
+check(
+	LegacyForeverDB.zoneCompletion.position == "topcenter" and Saved.MapPosition() == "topcenter",
+	"a position saves under zoneCompletion"
+)
+check(
+	heard[#heard - 1] == "first position=topcenter saved=topcenter" and heard[#heard] == "second position",
+	"and tells the map's listeners once"
+)
 LegacyForeverDB = nil
 
 -- A bare /lf opens the map's Legacy menu, where the options live, as the compartment entry does.
@@ -265,7 +281,7 @@ Settings = {
 	NotifyUpdate = function(variable)
 		notified[#notified + 1] = variable
 	end,
-	VarType = { Boolean = "boolean" },
+	VarType = { Boolean = "boolean", String = "string" },
 	RegisterVerticalLayoutCategory = function(name)
 		check(name == "Legacy Forever", "the category is named after the addon")
 		return Category(name)
@@ -296,6 +312,20 @@ Settings = {
 			self.shown[#self.shown + 1] = predicate
 		end
 		return initializer
+	end,
+	CreateDropdownInitializer = function(setting, options, tooltip)
+		check(setting.varType == "string" and options, "string choices only")
+		return { setting = setting, options = options, tooltip = tooltip }
+	end,
+	CreateControlTextContainer = function()
+		local container = { data = {} }
+		function container:Add(value, label)
+			self.data[#self.data + 1] = { value = value, label = label }
+		end
+		function container:GetData()
+			return self.data
+		end
+		return container
 	end,
 	RegisterInitializer = function(category, initializer)
 		registered[#registered + 1] = { category = category, initializer = initializer }
@@ -334,6 +364,16 @@ ns.Completion = {
 	end,
 	Label = function(key)
 		return key
+	end,
+	Positions = function()
+		return {
+			{ value = "auto", text = "Automatic" },
+			{ value = "topleft", text = "Top left" },
+			{ value = "topcenter", text = "Top center" },
+			{ value = "topright", text = "Top right" },
+			{ value = "bottomleft", text = "Bottom left" },
+			{ value = "bottomright", text = "Bottom right" },
+		}
 	end,
 	QuestsUsable = function()
 		return questsUsable
@@ -386,6 +426,7 @@ local kinds, expectedKinds =
 		"checkbox@World map",
 		"checkbox@World map",
 		"checkbox@World map",
+		"dropdown@World map",
 		"button@Legacy Forever",
 		"checkbox@Objective tracker",
 		"checkbox@Objective tracker",
@@ -399,7 +440,9 @@ end
 -- The update switch sits on the index page itself, under the buttons.
 expectedKinds[#expectedKinds + 1] = "checkbox@Legacy Forever"
 for index, entry in ipairs(registered) do
-	kinds[index] = (entry.initializer.button and "button" or "checkbox") .. "@" .. entry.category.name
+	local initializer = entry.initializer
+	local kind = initializer.button and "button" or initializer.setting.varType == "string" and "dropdown" or "checkbox"
+	kinds[index] = kind .. "@" .. entry.category.name
 end
 check(table.concat(kinds, " ") == table.concat(expectedKinds, " "), table.concat(kinds, " "))
 
@@ -427,6 +470,7 @@ local expected = {
 	showOutlines = false,
 	showEntrances = true,
 	map = true,
+	position = "auto",
 	tracker = false,
 	count_areas = true,
 	count_taxis = false,
@@ -459,7 +503,7 @@ check(table.concat(opened, " ") == "World map Objective tracker What counts", "e
 -- Quests grey out without Questie, as the map menu's box does, and the name and tooltip are translated.
 local quests = byKey.count_quests
 check(quests.name == "quests", "a category row is named by its label")
-check(#registered[12].initializer.modify == 0, "a row with nothing to gate carries no predicate")
+check(#registered[13].initializer.modify == 0, "a row with nothing to gate carries no predicate")
 local questsRow
 for _, entry in ipairs(registered) do
 	if entry.initializer.setting == quests then
@@ -495,6 +539,34 @@ check(heard[#heard] == "second count_areas" and not Saved.Get("count_areas"), "a
 Saved.Set("showAreas", false)
 check(byKey.showAreas:GetValue() == false, "a toggle elsewhere shows on the row")
 check(notified[#notified] == "LegacyForever_showAreas", "a toggle elsewhere has the row read again")
+
+-- The position row under the map switch is a dropdown: Automatic and the five fixed spots, read and saved
+-- through ns.Saved like every other row.
+local positionRow
+for _, entry in ipairs(registered) do
+	if entry.initializer.setting == byKey.position then
+		positionRow = entry.initializer
+	end
+end
+check(positionRow ~= nil and positionRow.setting.default == "auto", "the position row starts automatic")
+local choices = positionRow.options()
+check(
+	#choices == 6
+		and choices[1].value == "auto"
+		and choices[3].value == "topcenter"
+		and choices[6].value == "bottomright",
+	"the row offers automatic and the five fixed spots in order"
+)
+byKey.position:SetValue("topcenter")
+check(
+	LegacyForeverDB.zoneCompletion.position == "topcenter" and Saved.MapPosition() == "topcenter",
+	"the position row saves where the map menu does"
+)
+check(
+	heard[#heard - 1] == "first position=topcenter saved=topcenter" and heard[#heard] == "second position",
+	"and tells the map's listeners once"
+)
+check(notified[#notified] == "LegacyForever_position", "its own row reads the value again")
 
 -- The entrances row, under the shading on the World map page, says what the menu keeps.
 check(registered[4].initializer.setting == byKey.showEntrances, "entrances follow the shading on the map page")

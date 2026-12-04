@@ -4,6 +4,7 @@
 ---@alias LegacySet table<number, boolean>
 ---@alias LegacyCategoryKey 'areas'|'taxis'|'dungeons'|'raids'|'legacy'|'reputations'|'quests'
 ---@alias LegacySurface 'map'|'tracker'
+---@alias LegacyMapPosition 'auto'|'topleft'|'topcenter'|'topright'|'bottomleft'|'bottomright'
 ---@alias LegacyRefs number[][]
 ---@alias LegacyCriteria table<number, LegacyProgress>
 ---@alias LegacyCriteriaReader fun(achievementID: number): LegacyCriteria?
@@ -176,21 +177,24 @@
 ---@field observedAt? integer last opened flight-master map timestamp
 ---@field seen? table<integer, integer> distinct observed nodes, with first observed server timestamps
 
----@alias LegacySettings table<string, boolean>
+-- The switches under zoneCompletion, and the map position kept beside them.
+---@class LegacyZoneCompletionSettings
+---@field [string] boolean
+---@field position LegacyMapPosition
 
 ---@class LegacyDefaults
 ---@field showTracker boolean
 ---@field showAreas boolean
 ---@field showEntrances boolean
 ---@field whatsNew boolean
----@field zoneCompletion LegacySettings
+---@field zoneCompletion LegacyZoneCompletionSettings
 
 ---@class LegacySavedVariables
 ---@field errors? ForeverCaughtError[] the shared error journal, kept by ForeverCore
 ---@field log? ForeverDebugLogStore the shared debug log ring, kept by ForeverCore
 ---@field trackerHost? ForeverTrackerLegacySettings the old tracker table, offered once to ForeverCore
 ---@field tracked? LegacyTrackingKey[]
----@field zoneCompletion? LegacySettings
+---@field zoneCompletion? LegacyZoneCompletionSettings
 ---@field flightPaths? table<string, LegacyFlightRecord>
 ---@field announced? table<string, LegacySet> completed zone map IDs by player GUID
 ---@field showTracker? boolean

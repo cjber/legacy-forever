@@ -63,6 +63,7 @@ Credit for the reports, translations and requests behind the addon.
 | cotijelucie | Map markers drawn above the area shading | Discord; #464 |
 | Lûca | Undiscovered areas shaded above Leatrix Maps' unexplored tint | Discord; #470 |
 | BryBry Online | Zone complete toast shown once, not at every login | CurseForge; #689 |
+| KiraAkashiya | Zone completion can stay in one spot on the world map | CurseForge; #715 |
 
 ## Inspired by
 

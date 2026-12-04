@@ -279,9 +279,28 @@ check(
 	Zones.Corner(14, 140, 23, geometry, NoPins).point == "BOTTOMLEFT",
 	"the bottom candidates are lifted clear of the map's coordinates bar"
 )
+-- A fixed position wins over the coverage that makes zone 14 automatic at the bottom left, on every map.
+check(Saved.MapPosition() == "auto", "a new save file places the box automatically")
+Saved.SetMapPosition("topleft")
+local anchored = Zones.Corner(14, 140, 23, geometry, NoPins)
+check(anchored.point == "TOPLEFT" and anchored.x == 44 and anchored.y == -18, "a fixed top left")
+Saved.SetMapPosition("topcenter")
+anchored = Zones.Corner(14, 140, 23, geometry, NoPins)
+check(anchored.point == "TOP" and anchored.x == 0 and anchored.y == -18, "top centre is a fixed spot of its own")
+Saved.SetMapPosition("bottomright")
+check(Zones.Corner(14, 140, 23, geometry, NoPins).point == "BOTTOMRIGHT", "and so is the bottom right")
+Saved.SetMapPosition("auto")
+check(Zones.Corner(14, 140, 23, geometry, NoPins).point == "BOTTOMLEFT", "Automatic keeps today's answer")
+-- A save file from somewhere else, or one hand-edited: an unknown position reads as automatic.
+LegacyForeverDB.zoneCompletion.position = "sideways"
+check(Saved.MapPosition() == "auto", "an unknown saved position reads as automatic")
+check(Zones.Corner(14, 140, 23, geometry, NoPins).point == "BOTTOMLEFT", "and places the box automatically")
+LegacyForeverDB.zoneCompletion.position = nil
 for id = 10, 14 do
 	data.completion[id] = nil
 end
+-- Each position change was a change to the map; the news counters start clean below.
+changes = 0
 
 --[[ When a completion is news ]]
 

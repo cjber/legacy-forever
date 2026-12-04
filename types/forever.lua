@@ -52,3 +52,14 @@ SoftCursor = nil
 -- A client surface Core/Live.lua reads that the pinned annotations omit.
 ---@type fun(): integer
 GetServerTime = nil
+
+-- Settings dropdown controls: the client has them, and the pinned ForeverCore declarations only list checkboxes.
+---@class LegacyControlTextContainer
+---@field Add fun(self: LegacyControlTextContainer, value: string, text: string)
+---@field GetData fun(self: LegacyControlTextContainer): table[]
+
+---@class LegacySettingsDropdowns
+---@field CreateDropdownInitializer fun(setting: table, options: (fun(): table[])|table[], tooltip?: string): table
+---@field CreateControlTextContainer fun(): LegacyControlTextContainer
+
+---@class ForeverSettings : LegacySettingsDropdowns

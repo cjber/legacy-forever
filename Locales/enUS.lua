@@ -24,7 +24,7 @@ ns.L["Count quests completed by any character. The quests counted still match th
 
 ns.L["Account quest completion is unavailable on this client. Only this character's quests count."] =
 	"Account quest completion is unavailable on this client. Only this character's quests count."
-ns.L["The Legacy map menu opens with a controller."] = "The Legacy map menu opens with a controller."
+ns.L["Choose where zone completion sits on the world map."] = "Choose where zone completion sits on the world map."
 
 ns.L["Tracked Legacy challenges"] = "Tracked Legacy challenges"
 ns.L["Turn it back on in Settings > AddOns > Legacy Forever > Objective tracker."] =
@@ -32,3 +32,13 @@ ns.L["Turn it back on in Settings > AddOns > Legacy Forever > Objective tracker.
 ns.L["open the Legacy panel"] = "open the Legacy panel"
 ns.L["open the map"] = "open the map"
 ns.L["The current zone is not known yet."] = "The current zone is not known yet."
+
+ns.L["Position on the map"] = "Position on the map"
+ns.L["Automatic"] = "Automatic"
+ns.L["Top left"] = "Top left"
+ns.L["Top center"] = "Top center"
+ns.L["Top right"] = "Top right"
+ns.L["Bottom left"] = "Bottom left"
+ns.L["Bottom right"] = "Bottom right"
+ns.L["Automatic picks the corner that covers least of each map."] =
+	"Automatic picks the corner that covers least of each map."

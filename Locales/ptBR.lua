@@ -4,7 +4,7 @@ if GetLocale() ~= "ptBR" then
 	return
 end
 local L = ns.L
-L["The Legacy map menu opens with a controller."] = "O menu de Legado do mapa abre com um controle." -- mt
+L["Choose where zone completion sits on the world map."] = "Escolha onde o progresso da zona fica no mapa-múndi." -- mt
 
 L["%d Legacy objective left"] = "Falta %d objetivo de Legado"
 L["%d Legacy objectives left"] = "Faltam %d objetivos de Legado"
@@ -129,3 +129,13 @@ L["Turn it back on in Settings > AddOns > Legacy Forever > Objective tracker."] 
 L["open the Legacy panel"] = "abrir o painel de Legacy" -- mt
 L["open the map"] = "abrir o mapa" -- mt
 L["The current zone is not known yet."] = "A zona atual ainda não é conhecida." -- mt
+
+L["Position on the map"] = "Posição no mapa" -- mt
+L["Automatic"] = "Automático" -- mt
+L["Top left"] = "Superior esquerdo" -- mt
+L["Top center"] = "Superior central" -- mt
+L["Top right"] = "Superior direito" -- mt
+L["Bottom left"] = "Inferior esquerdo" -- mt
+L["Bottom right"] = "Inferior direito" -- mt
+L["Automatic picks the corner that covers least of each map."] =
+	"O modo automático escolhe o canto que cobre menos de cada mapa." -- mt

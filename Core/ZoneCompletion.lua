@@ -154,17 +154,28 @@ function ZoneCompletion.Covered(box, areas, pins, mapWidth, mapHeight)
 	return covered
 end
 
--- The candidates, in tie order, as the box's own point and its offset from the canvas container's matching
--- point: top left and bottom left clear the floor dropdown, top right the Legacy map button and bottom right the
--- quest-log toggle. The bottom pair sits at 48 rather than 18 because Tweaks Forever draws the map's coordinates in
--- a 320 by 16 bar at y 6, whose top edge is 22, and the Shade reaches 22 below the box: 48 leaves 4 clear above it.
----@type { point: string, x: number, y: number }[]
-local CORNERS = {
-	{ point = "TOPLEFT", x = 44, y = -18 },
-	{ point = "TOPRIGHT", x = -48, y = -18 },
-	{ point = "BOTTOMLEFT", x = 44, y = 48 },
-	{ point = "BOTTOMRIGHT", x = -88, y = 48 },
+-- A place for the box, as its own point and its offset from the canvas container's matching point.
+---@class LegacyMapAnchor
+---@field point string
+---@field x number
+---@field y number
+
+-- The fixed spots, by saved position, and the four corners Automatic judges. Top left and bottom left clear the floor
+-- dropdown, top right the Legacy map button and bottom right the quest-log toggle. The bottom pair sits at 48 rather
+-- than 18 because Tweaks Forever draws the map's coordinates in a 320 by 16 bar at y 6, whose top edge is 22, and the
+-- Shade reaches 22 below the box: 48 leaves 4 clear above it.
+---@type table<string, LegacyMapAnchor>
+local POSITIONS = {
+	topleft = { point = "TOPLEFT", x = 44, y = -18 },
+	topcenter = { point = "TOP", x = 0, y = -18 },
+	topright = { point = "TOPRIGHT", x = -48, y = -18 },
+	bottomleft = { point = "BOTTOMLEFT", x = 44, y = 48 },
+	bottomright = { point = "BOTTOMRIGHT", x = -88, y = 48 },
 }
+
+-- Automatic's candidates, in tie order: top centre is never one, so today's answer stays the same.
+---@type string[]
+local CORNERS = { "topleft", "topright", "bottomleft", "bottomright" }
 
 -- One corner per zone and box size: every draw of the same zone asks for the same answer.
 ---@class LegacyCornerPlacement
@@ -179,7 +190,7 @@ local CORNERS = {
 local placements = {}
 
 -- A candidate box's top-left in the canvas container's UI units, y down.
----@param corner { point: string, x: number, y: number }
+---@param corner LegacyMapAnchor
 ---@param width number
 ---@param height number
 ---@param containerWidth number
@@ -208,8 +219,13 @@ end
 ---@param height number
 ---@param geometry LegacyCornerGeometry
 ---@param pins fun(): LegacyCornerPin[]
----@return { point: string, x: number, y: number }
+---@return LegacyMapAnchor
 function ZoneCompletion.Corner(uiMapID, width, height, geometry, pins)
+	-- A fixed spot is the same on every map, so it is never judged or kept.
+	local fixed = POSITIONS[ns.Saved.MapPosition()]
+	if fixed then
+		return fixed
+	end
 	local containerWidth, containerHeight = geometry.containerWidth, geometry.containerHeight
 	local mapWidth, mapHeight = geometry.mapWidth, geometry.mapHeight
 	local cached = placements[uiMapID]
@@ -222,7 +238,7 @@ function ZoneCompletion.Corner(uiMapID, width, height, geometry, pins)
 		and cached.mapWidth == mapWidth
 		and cached.mapHeight == mapHeight
 	then
-		return CORNERS[cached.corner]
+		return POSITIONS[CORNERS[cached.corner]]
 	end
 	local best = 1
 	if containerWidth > 0 and containerHeight > 0 and mapWidth > 0 and mapHeight > 0 then
@@ -235,7 +251,7 @@ function ZoneCompletion.Corner(uiMapID, width, height, geometry, pins)
 		local placed = pins()
 		local bestScore
 		for index, corner in ipairs(CORNERS) do
-			local left, top = CornerOrigin(corner, width, height, containerWidth, containerHeight)
+			local left, top = CornerOrigin(POSITIONS[corner], width, height, containerWidth, containerHeight)
 			---@type LegacyCornerBox
 			local box = {
 				x = (left - offsetX) / scale,
@@ -258,7 +274,7 @@ function ZoneCompletion.Corner(uiMapID, width, height, geometry, pins)
 		mapHeight = mapHeight,
 		corner = best,
 	}
-	return CORNERS[best]
+	return POSITIONS[CORNERS[best]]
 end
 
 --[[ The one notice ]]
@@ -267,7 +283,8 @@ end
 local listeners = {}
 
 -- Called whenever a result or where it is drawn may have changed: progress, a quest source, the zone the
--- player is in, "What counts", or the map and tracker switches. Listeners run in the order registered.
+-- player is in, "What counts", or the map and tracker switches and the box's position. Listeners run in the
+-- order registered.
 ---@param callback fun()
 function ZoneCompletion.OnChange(callback)
 	listeners[#listeners + 1] = callback
@@ -354,7 +371,7 @@ end)
 -- re-checks completions silently before the notice. The collapse states redraw themselves where they are
 -- clicked.
 ns.Saved.OnChange(function(key)
-	if key == "map" or key == "tracker" then
+	if key == "map" or key == "tracker" or key == "position" then
 		Changed()
 	elseif key == "accountQuests" or key:find("^count_") then
 		CheckNews(true)

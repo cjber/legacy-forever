@@ -99,6 +99,31 @@ AddCheckbox(
 	L["The zone you're viewing in the map's corner, and a badge on each zone of a continent map."]
 )
 
+-- Where that box sits: a saved string with one row of choices, in the stock dropdown style.
+local position = Settings.RegisterProxySetting(
+	map,
+	PREFIX .. "position",
+	"string",
+	L["Position on the map"],
+	ns.Saved.DefaultMapPosition(),
+	function()
+		return ns.Saved.MapPosition()
+	end,
+	function(value)
+		ns.Saved.SetMapPosition(value)
+	end
+)
+Settings.RegisterInitializer(
+	map,
+	Settings.CreateDropdownInitializer(position, function()
+		local options = Settings.CreateControlTextContainer()
+		for _, choice in ipairs(ns.Completion.Positions()) do
+			options:Add(choice.value, choice.text)
+		end
+		return options:GetData()
+	end, L["Automatic picks the corner that covers least of each map."])
+)
+
 local tracker = Section(category, L["Objective tracker"])
 AddCheckbox(tracker, "showTracker", L["Tracked Legacy challenges"])
 local host = ForeverCore.TrackerHost
