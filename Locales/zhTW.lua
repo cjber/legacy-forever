@@ -4,7 +4,7 @@ if GetLocale() ~= "zhTW" then
 	return
 end
 local L = ns.L
-L["The Legacy map menu opens with a controller."] = "傳承地圖選單可以用控制器開啟了。" -- mt
+L["Choose where zone completion sits on the world map."] = "可以選擇區域完成度在世界地圖上的位置。" -- mt
 
 L["%d Legacy objective left"] = "剩餘%d個傳承目標"
 L["%d Legacy objectives left"] = "剩餘%d個傳承目標"

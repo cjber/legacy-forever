@@ -4,7 +4,8 @@ if GetLocale() ~= "frFR" then
 	return
 end
 local L = ns.L
-L["The Legacy map menu opens with a controller."] = "Le menu Héritage de la carte s'ouvre avec une manette." -- mt
+L["Choose where zone completion sits on the world map."] =
+	"Choisissez où s'affiche la progression de la zone sur la carte du monde." -- mt
 
 L["%d Legacy objective left"] = "%d objectif Héritage restant"
 L["%d Legacy objectives left"] = "%d objectifs Héritage restants"

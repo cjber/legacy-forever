@@ -4,8 +4,8 @@ if GetLocale() ~= "ruRU" then
 	return
 end
 local L = ns.L
-L["The Legacy map menu opens with a controller."] =
-	"Меню старинных систем на карте открывается с геймпада." -- mt
+L["Choose where zone completion sits on the world map."] =
+	"Выберите, где на карте мира показывается прогресс зоны." -- mt
 
 L["%d Legacy objective left"] = "Осталось целей старинных испытаний: %d"
 L["%d Legacy objectives left"] = "Осталось целей старинных испытаний: %d"

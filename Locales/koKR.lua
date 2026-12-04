@@ -4,8 +4,8 @@ if GetLocale() ~= "koKR" then
 	return
 end
 local L = ns.L
-L["The Legacy map menu opens with a controller."] =
-	"이제 게임패드로 지도의 유산 메뉴를 열 수 있습니다." -- mt
+L["Choose where zone completion sits on the world map."] =
+	"세계 지도에서 지역 완료 표시 위치를 선택할 수 있습니다." -- mt
 
 L["%d Legacy objective left"] = "남은 유산 목표 %d개"
 L["%d Legacy objectives left"] = "남은 유산 목표 %d개"

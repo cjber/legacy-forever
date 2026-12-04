@@ -24,7 +24,7 @@ ns.L["Count quests completed by any character. The quests counted still match th
 
 ns.L["Account quest completion is unavailable on this client. Only this character's quests count."] =
 	"Account quest completion is unavailable on this client. Only this character's quests count."
-ns.L["The Legacy map menu opens with a controller."] = "The Legacy map menu opens with a controller."
+ns.L["Choose where zone completion sits on the world map."] = "Choose where zone completion sits on the world map."
 
 ns.L["Tracked Legacy challenges"] = "Tracked Legacy challenges"
 ns.L["Turn it back on in Settings > AddOns > Legacy Forever > Objective tracker."] =
