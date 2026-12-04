@@ -185,7 +185,8 @@ function Live.ShowInLegacyPanel(achievementID)
 	return true
 end
 
----@param callback fun()
+-- `progress` is false only when the burst was just the zone shown moving; true when any read was invalidated.
+---@param callback fun(progress: boolean)
 function Live.OnChange(callback)
 	listeners[#listeners + 1] = callback
 end
@@ -193,10 +194,13 @@ end
 -- CRITERIA_UPDATE fires in bursts (every kill, every discovered area), so
 -- invalidation is immediate but listeners run once per burst.
 local pending = false
+local progress = false
 local function Notify()
 	pending = false
+	local heard = progress
+	progress = false
 	for _, callback in ipairs(listeners) do
-		ns.core.SafeCall("progress listener", callback)
+		ns.core.SafeCall("progress listener", callback, heard)
 	end
 end
 
@@ -207,7 +211,13 @@ local snapshots = {}
 ---@type LegacySet?
 local completedQuests
 
-local function Changed()
+-- A burst that only moved the shown zone passes false; anything that invalidated a read passes true, and a burst
+-- holding both is progress.
+---@param progressChange boolean
+local function Changed(progressChange)
+	if progressChange then
+		progress = true
+	end
 	if not pending then
 		pending = true
 		C_Timer.After(0.5, Notify)
@@ -219,7 +229,7 @@ function Live.Invalidate()
 	criteriaCache = {}
 	snapshots = {}
 	completedQuests = nil
-	Changed()
+	Changed(true)
 end
 
 -- A criterion moved without changing which challenges the game lists: an achievement that
@@ -227,14 +237,14 @@ end
 -- (whose explored and known-flight-path parts did not move) are kept and only progress is read.
 local function InvalidateProgress()
 	criteriaCache = {}
-	Changed()
+	Changed(true)
 end
 
 -- A discovered area is both progress and the overlay the snapshot holds, so both are rebuilt.
 local function InvalidateExploration()
 	criteriaCache = {}
 	snapshots = {}
-	Changed()
+	Changed(true)
 end
 
 -- A faction the player hasn't met yet has no data, which is simply not Friendly yet.
@@ -381,7 +391,7 @@ end
 ns.Saved.OnChange(function(key)
 	if key == "accountQuests" then
 		snapshots = {}
-		Changed()
+		Changed(true)
 	end
 end)
 
@@ -442,7 +452,8 @@ function Live.CurrentZone()
 	return uiMapID
 end
 
--- Only these can add or drop a challenge from the game's list, so only these reread it.
+-- Only these can add or drop a challenge from the game's list. The first PLAYER_ENTERING_WORLD rereads it too;
+-- every later loading screen is a zone change.
 local LIST_CHANGES = { "ACHIEVEMENT_EARNED", "RECEIVED_ACHIEVEMENT_LIST", "PLAYER_ENTERING_WORLD" }
 local PROGRESS_CHANGES = { "CRITERIA_UPDATE", "MAP_EXPLORATION_UPDATED" }
 -- Flight paths and reputation feed only the zone snapshots.
@@ -466,16 +477,27 @@ for _, event in ipairs(SNAPSHOT_CHANGES) do
 	events:RegisterEvent(event)
 end
 events:RegisterEvent("QUEST_TURNED_IN")
-events:SetScript("OnEvent", function(_, event, questID)
+events:SetScript("OnEvent", function(_, event, ...)
 	if tContains(ZONE_CHANGES, event) then
-		Changed()
+		Changed(false)
+	elseif event == "PLAYER_ENTERING_WORLD" then
+		-- Only the first entering starts with nothing read; a later loading screen is a zone change, and every
+		-- kind of progress it could carry (achievements, criteria, exploration, quests, taxis, factions) has its
+		-- own event that already invalidates.
+		local isInitialLogin, isReloadingUi = ...
+		if isInitialLogin or isReloadingUi then
+			Live.Invalidate()
+		else
+			Changed(false)
+		end
 	elseif event == "QUEST_TURNED_IN" then
+		local questID = ...
 		-- The game's own list may not have the quest yet when this fires.
 		if completedQuests and questID then
 			completedQuests[questID] = true
 		end
 		snapshots = {}
-		Changed()
+		Changed(true)
 	elseif event == "CRITERIA_UPDATE" then
 		InvalidateProgress()
 	elseif event == "MAP_EXPLORATION_UPDATED" then
@@ -485,7 +507,7 @@ events:SetScript("OnEvent", function(_, event, questID)
 			RecordFlightMaster()
 		end
 		snapshots = {}
-		Changed()
+		Changed(true)
 	else
 		Live.Invalidate()
 	end

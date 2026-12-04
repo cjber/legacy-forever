@@ -146,8 +146,12 @@ end
 
 -- Discovery is progress: when the area an outlined journey was started for is discovered, and Shortest Path
 -- still has a stop of ours, cancel it. A journey another pin started cleared `pending`, and another addon's
--- journey is never ours to stop.
-local function Discovered()
+-- journey is never ours to stop. A zone change moves no exploration, so it is not checked.
+---@param progress boolean
+local function Discovered(progress)
+	if not progress then
+		return
+	end
 	local wanted = pending
 	if not wanted then
 		return

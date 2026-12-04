@@ -237,9 +237,11 @@ equal(completion.total, 9, "quests count in the zone total")
 equal(completion.done, 3, "and in what's done")
 equal(completion.percent, 33, "and in the percent")
 equal(completion.complete, false, "so the zone isn't complete while quests are left")
-local off = ns.Model.ZoneCompletion(zone, snapshot, function(key)
-	return key ~= "quests"
-end)
+local withoutQuests = {}
+for _, key in ipairs(ns.Model.COMPLETION_CATEGORIES) do
+	withoutQuests[key] = key ~= "quests"
+end
+local off = ns.Model.ZoneCompletion(zone, snapshot, withoutQuests)
 equal(off.quests, nil, "an uncounted Quests category is left out")
 equal(off.percent, 100, "and the rest of the zone completes without it")
 equal(

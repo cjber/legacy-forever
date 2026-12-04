@@ -712,10 +712,10 @@ end
 -- completed = set of turned-in quest IDs or nil }.
 -- Areas, flight paths and reputations are per character; dungeon wings, raids and Legacy
 -- objectives are account-wide Legacy steps, done when any of their refs is (a raid: every boss).
--- `counted(key)`, when given, says which categories the player counts; the rest are left out entirely.
+-- `counted`, when given, is the set of categories the player counts; the rest are left out entirely.
 ---@param zone LegacyZone
 ---@param snapshot LegacySnapshot
----@param counted? fun(key: LegacyCategoryKey): boolean
+---@param counted? table<LegacyCategoryKey, boolean>
 ---@return LegacyZoneResult
 function Model.ZoneCompletion(zone, snapshot, counted)
 	---@type LegacyZoneResult
@@ -731,14 +731,14 @@ function Model.ZoneCompletion(zone, snapshot, counted)
 			snapshot
 		),
 		-- Built from QuestieDB only when counted: the first zone reads its whole database.
-		quests = (not counted or counted("quests")) and QuestCategory(snapshot) or nil,
+		quests = (not counted or counted.quests) and QuestCategory(snapshot) or nil,
 		done = 0,
 		total = 0,
 		pending = 0,
 		complete = false,
 	}
 	for _, key in ipairs(Model.COMPLETION_CATEGORIES) do
-		if counted and not counted(key) then
+		if counted and not counted[key] then
 			result[key] = nil
 		end
 		local category = result[key]

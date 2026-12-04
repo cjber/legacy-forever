@@ -28,6 +28,17 @@ function ZoneCompletion.IsCounted(category)
 	return ns.Saved.Get("count_" .. category)
 end
 
+-- Every "What counts" switch, read once for a pass over many zones. Its readers keep the table and look a
+-- category up, so a continent or a news check costs seven reads rather than seven per zone.
+---@return table<LegacyCategoryKey, boolean>
+function ZoneCompletion.Counted()
+	local counted = {}
+	for _, category in ipairs(ns.Model.COMPLETION_CATEGORIES) do
+		counted[category] = ZoneCompletion.IsCounted(category)
+	end
+	return counted
+end
+
 -- Only the zone's quests differ from Live's cached snapshot: they are read deferred, so a draw never builds
 -- QuestieDB's index (see Quests.Zone). One view per zone, made again when Live replaces the snapshot.
 ---@type table<number, LegacySnapshot>
@@ -59,17 +70,19 @@ local function DeferredSnapshot(uiMapID)
 	return view
 end
 
--- A zone's completion, even when nothing counts; nil for a map without completion data.
+-- A zone's completion, even when nothing counts; nil for a map without completion data. `counted` is a pass's
+-- switches from ZoneCompletion.Counted(); when omitted the switches are read fresh for this one zone.
 -- Every reader (the map, the tracker, news, the API) draws or checks it, so its quests never build QuestieDB's
 -- index: a cold index reads as pending until the build on the next frame announces a change.
 ---@param uiMapID number?
+---@param counted? table<LegacyCategoryKey, boolean>
 ---@return LegacyZoneResult?
-function ZoneCompletion.Result(uiMapID)
+function ZoneCompletion.Result(uiMapID, counted)
 	local zone = uiMapID and ns.Data.completion[uiMapID]
 	if not uiMapID or not zone then
 		return nil
 	end
-	return ns.Model.ZoneCompletion(zone, DeferredSnapshot(uiMapID), ZoneCompletion.IsCounted)
+	return ns.Model.ZoneCompletion(zone, DeferredSnapshot(uiMapID), counted or ZoneCompletion.Counted())
 end
 
 -- What the map and tracker draw: the zone's completion, or nil when it has nothing to count. A zone whose only
@@ -82,14 +95,15 @@ function ZoneCompletion.Of(uiMapID)
 end
 
 -- How many of a continent's zones are complete, counting what the player counts; nil when none counts anything.
--- Every zone on the continent is computed on each call.
+-- Every zone on the continent is computed on each call, under one read of the "What counts" switches.
 ---@param continentID number
 ---@return LegacyContinentResult?
 function ZoneCompletion.Continent(continentID)
+	local counted = ZoneCompletion.Counted()
 	local results = {}
 	for uiMapID in pairs(ns.Data.completion) do
 		if ns.Live.ContinentOf(uiMapID) == continentID then
-			results[#results + 1] = ZoneCompletion.Result(uiMapID)
+			results[#results + 1] = ZoneCompletion.Result(uiMapID, counted)
 		end
 	end
 	return ns.Model.ContinentCompletion(results)
@@ -320,9 +334,10 @@ local quietUntil
 -- reads as pending (see Result), so the zone is not complete and not noted; the build on the next frame
 -- announces a change, and the zone is checked again with its quests.
 ---@param uiMapID number
+---@param counted table<LegacyCategoryKey, boolean>
 ---@return boolean
-local function IsComplete(uiMapID)
-	local result = ZoneCompletion.Result(uiMapID)
+local function IsComplete(uiMapID, counted)
+	local result = ZoneCompletion.Result(uiMapID, counted)
 	---@cast result -nil
 	return ns.Model.CompletionCounts(result) and result.complete
 end
@@ -334,7 +349,8 @@ local silentWhenRead = false
 -- Ticking Quests on a cold index reads them as pending; the build's notice a frame later is still that tick.
 ---@param silent? boolean
 local function CheckNews(silent)
-	local loading = ZoneCompletion.IsCounted("quests") and (ns.Quests.Cold() or ns.Quests.Status() == "loading")
+	local counted = ZoneCompletion.Counted()
+	local loading = counted.quests and (ns.Quests.Cold() or ns.Quests.Status() == "loading")
 	if silent and loading then
 		silentWhenRead = true
 	elseif silentWhenRead and not loading then
@@ -350,7 +366,7 @@ local function CheckNews(silent)
 	announced[guid] = announced[guid] or {}
 	local completed = announced[guid]
 	for uiMapID in pairs(ns.Data.completion) do
-		if not completed[uiMapID] and IsComplete(uiMapID) then
+		if not completed[uiMapID] and IsComplete(uiMapID, counted) then
 			completed[uiMapID] = true
 			-- Someone who has switched zone completion off entirely doesn't want its toasts.
 			if not quiet and (ZoneCompletion.IsShown("map") or ZoneCompletion.IsShown("tracker")) then
@@ -362,9 +378,13 @@ local function CheckNews(silent)
 	end
 end
 
-ns.Live.OnChange(function()
+-- A zone change moves the zone the tracker and map show, so it is a change, but it cannot complete a zone: the
+-- news pass over every zone is only for progress.
+ns.Live.OnChange(function(progress)
 	Changed()
-	CheckNews()
+	if progress then
+		CheckNews()
+	end
 end)
 
 -- A switch was saved, from the Legacy map menu, the Settings page or anywhere else. A counted category
