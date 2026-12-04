@@ -4,8 +4,8 @@ if GetLocale() ~= "ruRU" then
 	return
 end
 local L = ns.L
-L["Choose where zone completion sits on the world map."] =
-	"Выберите, где на карте мира показывается прогресс зоны." -- mt
+L["Changing zones no longer rebuilds every zone's completion."] =
+	"Смена зоны больше не пересчитывает прохождение всех зон." -- mt
 
 L["%d Legacy objective left"] = "Осталось целей старинных испытаний: %d"
 L["%d Legacy objectives left"] = "Осталось целей старинных испытаний: %d"

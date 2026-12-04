@@ -4,7 +4,8 @@ if GetLocale() ~= "zhTW" then
 	return
 end
 local L = ns.L
-L["Choose where zone completion sits on the world map."] = "可以選擇區域完成度在世界地圖上的位置。" -- mt
+L["Changing zones no longer rebuilds every zone's completion."] =
+	"切換區域不再重新計算所有區域的完成度。" -- mt
 
 L["%d Legacy objective left"] = "剩餘%d個傳承目標"
 L["%d Legacy objectives left"] = "剩餘%d個傳承目標"

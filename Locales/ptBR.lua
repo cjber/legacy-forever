@@ -4,7 +4,8 @@ if GetLocale() ~= "ptBR" then
 	return
 end
 local L = ns.L
-L["Choose where zone completion sits on the world map."] = "Escolha onde o progresso da zona fica no mapa-múndi." -- mt
+L["Changing zones no longer rebuilds every zone's completion."] =
+	"Mudar de zona não recalcula mais o progresso de todas as zonas." -- mt
 
 L["%d Legacy objective left"] = "Falta %d objetivo de Legado"
 L["%d Legacy objectives left"] = "Faltam %d objetivos de Legado"

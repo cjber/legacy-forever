@@ -4,8 +4,8 @@ if GetLocale() ~= "koKR" then
 	return
 end
 local L = ns.L
-L["Choose where zone completion sits on the world map."] =
-	"세계 지도에서 지역 완료 표시 위치를 선택할 수 있습니다." -- mt
+L["Changing zones no longer rebuilds every zone's completion."] =
+	"지역을 이동해도 더 이상 모든 지역의 완료도를 다시 계산하지 않습니다." -- mt
 
 L["%d Legacy objective left"] = "남은 유산 목표 %d개"
 L["%d Legacy objectives left"] = "남은 유산 목표 %d개"

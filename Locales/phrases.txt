@@ -46,7 +46,8 @@ L["Automatic picks the corner that covers least of each map."] =
 	"Automatic picks the corner that covers least of each map."
 L["Bottom left"] = "Bottom left"
 L["Bottom right"] = "Bottom right"
-L["Choose where zone completion sits on the world map."] = "Choose where zone completion sits on the world map."
+L["Changing zones no longer rebuilds every zone's completion."] =
+	"Changing zones no longer rebuilds every zone's completion."
 L["Click the zone to see where."] = "Click the zone to see where."
 L["Click to collapse."] = "Click to collapse."
 L["Click to expand."] = "Click to expand."
