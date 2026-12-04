@@ -45,18 +45,24 @@ C_Map = {
 }
 
 -- Live progress and the discovery notice the outline journey listens to.
-local explored, liveListeners = {}, {}
+local explored, liveListeners, snapshotReads = {}, {}, 0
 ns.Live = {
 	OnChange = function(callback)
 		liveListeners[#liveListeners + 1] = callback
 	end,
 	ZoneSnapshot = function()
+		snapshotReads = snapshotReads + 1
 		return { explored = explored }
 	end,
 }
 local function Discover()
 	for _, callback in ipairs(liveListeners) do
-		callback()
+		callback(true)
+	end
+end
+local function ZoneChanged()
+	for _, callback in ipairs(liveListeners) do
+		callback(false)
 	end
 end
 C_SuperTrack = {
@@ -228,9 +234,16 @@ ns.NavigateOutline(1439, area, 0.2, 0.3)
 check(journeys[#journeys].x == 0.2 and #estimateCalls == before, "no player position keeps the pin's vertex")
 playerPosition = { 0.1, 0.2 }
 
--- When the area is discovered, our own journey ends.
+-- A zone change moves no exploration, so it never checks the outlined area.
 stop = true
 estimates = {}
+ns.NavigateOutline(1439, area, 0.2, 0.3)
+explored = {}
+snapshotReads = 0
+ZoneChanged()
+check(snapshotReads == 0 and #cancelled == 0, "a zone change does not check exploration")
+
+-- When the area is discovered, our own journey ends.
 ns.NavigateOutline(1439, area, 0.2, 0.3)
 explored = { [area.key] = true }
 Discover()

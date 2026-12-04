@@ -204,9 +204,11 @@ equal(completion.reputations.left[1], "Wintersaber Trainers", "reputation still 
 equal(completion.total, 8, "items across categories")
 equal(completion.percent, 50, "percent of items done")
 equal(Model.ZoneCompletion({}, snapshot).percent, nil, "empty zone has no percent")
-local noAreas = Model.ZoneCompletion(zone, snapshot, function(key)
-	return key ~= "areas"
-end)
+local withoutAreas = {}
+for _, key in ipairs(Model.COMPLETION_CATEGORIES) do
+	withoutAreas[key] = key ~= "areas"
+end
+local noAreas = Model.ZoneCompletion(zone, snapshot, withoutAreas)
 equal(noAreas.areas, nil, "an uncounted category is left out")
 equal(noAreas.total, completion.total - completion.areas.total, "and drops out of the total")
 

@@ -11,11 +11,13 @@ local ACHIEVEMENTS = 434 -- Forever 1.60.1.70205's Achievement table size
 local CATEGORIES = 53
 
 local api = {}
+local savedGetCount = 0
 local function bump(name)
 	api[name] = (api[name] or 0) + 1
 end
 local function reset()
 	api = {}
+	savedGetCount = 0
 end
 
 ---@param data LegacyData
@@ -218,12 +220,18 @@ local function load(env, path, ns)
 	chunk("LegacyForever", ns)
 end
 
-local function counts(calls)
+---@param calls string[]
+---@param showSaved? boolean show a zero count too, for a cycle that must not read a switch
+---@return string
+local function counts(calls, showSaved)
 	local parts = {}
 	for _, name in ipairs(calls) do
 		if api[name] and api[name] > 0 then
 			parts[#parts + 1] = ("%s=%d"):format(name, api[name])
 		end
+	end
+	if savedGetCount > 0 or showSaved then
+		parts[#parts + 1] = ("Saved.Get(count_)=%d"):format(savedGetCount)
 	end
 	return table.concat(parts, " ")
 end
@@ -286,6 +294,15 @@ for _, path in ipairs({
 	report("load " .. path, os.clock() - start, {})
 end
 
+-- Counts the "What counts" reads a pass makes through the real Saved module.
+local savedGet = ns.Saved.Get
+ns.Saved.Get = function(key)
+	if key:find("^count_") then
+		savedGetCount = savedGetCount + 1
+	end
+	return savedGet(key)
+end
+
 local Live = ns.Live
 local Model = ns.Model
 local ZoneCompletion = ns.ZoneCompletion
@@ -300,6 +317,12 @@ once("Live.Criteria() all rewards", { "GetAchievementNumCriteria", "GetAchieveme
 		Live.Criteria(achievementID)
 	end
 end)
+
+-- The first entering happens before the measured bursts, so the zone cycle below is a later loading screen.
+env.onEvent(nil, "PLAYER_ENTERING_WORLD", false, false)
+for _, callback in ipairs(env.drainTimers()) do
+	callback()
+end
 
 print("bench: event bursts and redraws")
 local function burst(label)
@@ -378,6 +401,36 @@ local function cycle(label, mapShown)
 end
 cycle("CRITERIA_UPDATE cycle (tracker redraw)", false)
 cycle("CRITERIA_UPDATE cycle (map open)", true)
+
+-- A zone change as the client sends it: the new area, then a later loading screen, then the redraw the
+-- notice asks for. It cannot complete a zone, so no news pass belongs here.
+local function zoneCycle(label, mapShown)
+	reset()
+	local before = os.clock()
+	env.onEvent(nil, "ZONE_CHANGED_NEW_AREA")
+	env.onEvent(nil, "PLAYER_ENTERING_WORLD", false, false)
+	local heard = env.drainTimers()
+	for _, callback in ipairs(heard) do
+		callback()
+	end
+	if mapShown then
+		MapContents.Drawn(1)
+	end
+	Live.Visible()
+	Model.TrackedBlocks(data, tracked, Live.Visible(), Live.Criteria, Live.Name)
+	local names = {
+		"GetCategoryList",
+		"GetCategoryNumAchievements",
+		"GetAchievementInfo",
+		"GetAchievementNumCriteria",
+		"GetExploredMapTextures",
+		"GetMapInfo",
+		"GetAllCompletedQuestIDs",
+	}
+	print(("  %-46s %9.4f ms  %s"):format(label, (os.clock() - before) * 1000, counts(names, true)))
+end
+zoneCycle("ZONE_CHANGED cycle (tracker redraw)", false)
+zoneCycle("ZONE_CHANGED cycle (map open)", true)
 
 print("bench: repeated, to separate the addon's Lua from the client's calls")
 repeated("Live.Visible() (list kept)", 1000, { "GetCategoryList", "GetAchievementInfo" }, function()

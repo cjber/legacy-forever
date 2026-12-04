@@ -331,10 +331,11 @@ check(afterWalk > readsBefore, "the first walk reads the map")
 Live.ContinentOf(3)
 check(mapInfoReads == afterWalk, "a map's continent is kept after the first walk")
 
--- Listeners run once per burst of events, half a second after the first.
-local notified = 0
-Live.OnChange(function()
+-- Listeners run once per burst of events, half a second after the first, and hear whether the burst held progress.
+local notified, heardProgress = 0, nil
+Live.OnChange(function(progress)
 	notified = notified + 1
+	heardProgress = progress
 end)
 check(#timers == 1 and notified == 0, "the events so far asked for one deferred notice")
 timers[1]()
@@ -343,10 +344,10 @@ check(notified == 1, "which runs the listeners once")
 -- Fires a registered event twice, as a burst, and reports what Live then reads again.
 ---@param event string
 ---@param ... any
----@return { visible: boolean, criteria: boolean, snapshot: boolean, questLog: boolean } reread
+---@return { visible: boolean, criteria: boolean, snapshot: boolean, questLog: boolean, progress: boolean } reread
 local function Burst(event, ...)
 	assert(registered[event], event .. " is not registered")
-	timers, notified = {}, 0
+	timers, notified, heardProgress = {}, 0, nil
 	onEvent(nil, event, ...)
 	onEvent(nil, event, ...)
 	check(#timers == 1 and notified == 0, event .. ": one deferred notice for the burst")
@@ -354,7 +355,11 @@ local function Burst(event, ...)
 	check(notified == 1, event .. ": listeners run once")
 	local criteriaBefore, questLogBefore = criteriaReads, questLogReads
 	Live.Criteria(100)
-	local reread = { visible = Live.Visible() ~= visible, snapshot = Live.ZoneSnapshot(2) ~= snapshot }
+	local reread = {
+		visible = Live.Visible() ~= visible,
+		snapshot = Live.ZoneSnapshot(2) ~= snapshot,
+		progress = heardProgress,
+	}
 	reread.criteria, reread.questLog = criteriaReads ~= criteriaBefore, questLogReads ~= questLogBefore
 	visible, snapshot = Live.Visible(), Live.ZoneSnapshot(2)
 	return reread
@@ -366,28 +371,54 @@ for _, event in ipairs({ "ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_N
 		not (reread.visible or reread.criteria or reread.snapshot or reread.questLog),
 		event .. ": moving between zones changes nobody's progress"
 	)
+	check(reread.progress == false, event .. ": a zone change is not progress")
 end
 for _, event in ipairs({ "TAXI_NODE_STATUS_CHANGED", "TAXIMAP_OPENED", "UPDATE_FACTION" }) do
 	local reread = Burst(event)
 	check(reread.snapshot, event .. ": zone snapshots are rebuilt")
 	check(not (reread.visible or reread.criteria or reread.questLog), event .. ": achievements and quests are kept")
+	check(reread.progress == true, event .. ": a snapshot change is progress")
 end
 local turnedIn = Burst("QUEST_TURNED_IN", 4)
 check(turnedIn.snapshot and snapshot.completed[4], "QUEST_TURNED_IN: zone snapshots are rebuilt with the quest")
 check(not (turnedIn.visible or turnedIn.criteria or turnedIn.questLog), "QUEST_TURNED_IN: nothing else is reread")
-for _, event in ipairs({ "ACHIEVEMENT_EARNED", "RECEIVED_ACHIEVEMENT_LIST", "PLAYER_ENTERING_WORLD" }) do
+check(turnedIn.progress == true, "QUEST_TURNED_IN: a turned-in quest is progress")
+for _, event in ipairs({ "ACHIEVEMENT_EARNED", "RECEIVED_ACHIEVEMENT_LIST" }) do
 	local reread = Burst(event)
 	check(
 		reread.visible and reread.criteria and reread.snapshot and reread.questLog,
 		event .. ": everything is read from the game again"
 	)
+	check(reread.progress == true, event .. ": an achievement change is progress")
 end
+-- The first entering this session reads everything whatever its arguments, since ForeverCore may replay a missed
+-- one with false, false. Every later loading screen is a zone change.
+local firstEntering = Burst("PLAYER_ENTERING_WORLD", false, false)
+check(
+	firstEntering.visible and firstEntering.criteria and firstEntering.snapshot and firstEntering.questLog,
+	"the first PLAYER_ENTERING_WORLD(false, false): everything is read from the game again"
+)
+check(firstEntering.progress == true, "the first entering is progress")
+local laterEntering = Burst("PLAYER_ENTERING_WORLD", false, false)
+check(
+	not (laterEntering.visible or laterEntering.criteria or laterEntering.snapshot or laterEntering.questLog),
+	"a later PLAYER_ENTERING_WORLD(false, false): a loading screen rereads nothing"
+)
+check(laterEntering.progress == false, "a later loading screen is not progress")
 -- Progress moves without changing which challenges the game lists, so the list is kept.
 for _, event in ipairs({ "CRITERIA_UPDATE", "MAP_EXPLORATION_UPDATED" }) do
 	local reread = Burst(event)
 	check(reread.criteria, event .. ": criteria are read again")
 	check(not reread.visible and not reread.questLog, event .. ": the list and the quest log are kept")
+	check(reread.progress == true, event .. ": progress events are progress")
 end
+-- A burst holding a zone change and progress is progress.
+timers, notified, heardProgress = {}, 0, nil
+onEvent(nil, "ZONE_CHANGED_NEW_AREA")
+onEvent(nil, "CRITERIA_UPDATE")
+check(#timers == 1 and notified == 0, "a mixed burst still asks for one deferred notice")
+timers[1]()
+check(notified == 1 and heardProgress == true, "a mixed burst reports progress")
 -- A discovered area also moves the explored overlays a snapshot holds.
 check(Burst("MAP_EXPLORATION_UPDATED").snapshot, "MAP_EXPLORATION_UPDATED: zone snapshots are rebuilt")
 check(not Burst("CRITERIA_UPDATE").snapshot, "CRITERIA_UPDATE: zone snapshots are kept")

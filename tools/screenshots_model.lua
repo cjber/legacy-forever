@@ -55,9 +55,6 @@ for _, uiMapID in ipairs(character.zones) do
 	objectives[#objectives + 1] = { uiMapID = uiMapID, groups = groups, count = Model.CountObjectives(groups) }
 end
 
-local counted = function(key)
-	return character.counted[key] == true
-end
 local completion = {}
 for _, uiMapID in ipairs(character.completion) do
 	local snapshot = {
@@ -70,7 +67,7 @@ for _, uiMapID in ipairs(character.completion) do
 		end,
 	}
 	completion[#completion + 1] =
-		{ uiMapID = uiMapID, result = Model.ZoneCompletion(data.completion[uiMapID], snapshot, counted) }
+		{ uiMapID = uiMapID, result = Model.ZoneCompletion(data.completion[uiMapID], snapshot, character.counted) }
 end
 
 print(Encode({

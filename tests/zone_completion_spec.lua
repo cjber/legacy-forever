@@ -95,7 +95,13 @@ ns.Live = {
 -- Progress changed: what Live tells its listeners after a burst of game events.
 local function Progress()
 	for _, callback in ipairs(live) do
-		callback()
+		callback(true)
+	end
+end
+-- Only the shown zone moved: nothing was invalidated.
+local function ZoneChange()
+	for _, callback in ipairs(live) do
+		callback(false)
 	end
 end
 ns.Quests = {
@@ -169,6 +175,16 @@ end
 local Zones, Saved = ns.ZoneCompletion, ns.Saved
 check(#live == 1, "one listener on the game's progress")
 
+-- Counts "What counts" reads, so a pass is shown to read each switch once rather than once per zone.
+local countReads = 0
+local savedGet = Saved.Get
+Saved.Get = function(key)
+	if key:find("^count_") then
+		countReads = countReads + 1
+	end
+	return savedGet(key)
+end
+
 local changes, news = 0, {}
 Zones.OnChange(function()
 	changes = changes + 1
@@ -229,8 +245,10 @@ taxis[7] = nil
 
 -- A continent: its zones that count something, and how many are complete.
 explored.b = true
+countReads = 0
 local continent = assert(Zones.Continent(10))
 check(continent.zones == 2 and continent.complete == 1 and continent.percent == 50, "one of two zones complete")
+check(countReads == 7, "a continent pass reads each count switch once, not once per zone")
 check(Zones.Continent(20).zones == 1, "a zone with nothing to count is not one of the continent's zones")
 check(Zones.Continent(40) == nil, "a continent with no zones has no result")
 explored.b = nil
@@ -369,9 +387,16 @@ check(#news == 2 and news[2] == 8, "with the tracker alone switched on, a comple
 
 --[[ The one notice ]]
 
-changes = 0
+-- A zone change redraws what shows the current zone but cannot complete one, so it checks no result.
+changes, countReads = 0, 0
+ZoneChange()
+check(changes == 1, "a zone change tells the listeners")
+check(countReads == 0, "a zone change computes no zone result")
+
+changes, countReads = 0, 0
 Progress()
 check(changes == 1, "progress is a change")
+check(countReads == 7, "a progress notice reads each count switch once, not once per zone")
 Saved.Set("map", true)
 Saved.Set("tracker", false)
 check(Zones.IsShown("map") and not Zones.IsShown("tracker"), "the surfaces read the saved switches")
