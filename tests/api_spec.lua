@@ -198,11 +198,32 @@ C_Timer = {
 debugprofilestop = function()
 	return 0
 end
+-- GetTime is cached per rendered frame, so each frame the specs step advances it; every shown frame then runs its
+-- OnUpdate, as the client does (ForeverCore's APIKit delivers a burst from one such frame per subscriber).
+local frameTime = 0
+local frames = {}
+-- The frames a Queue has shown, waiting for a later frame to deliver (one per subscriber).
+local function PendingDispatches()
+	local count = 0
+	for _, frame in ipairs(frames) do
+		if frame:IsShown() and frame:GetScript("OnUpdate") then
+			count = count + 1
+		end
+	end
+	return count
+end
 local function RunTimers()
+	frameTime = frameTime + 1
 	local due = timers
 	timers = {}
 	for _, callback in ipairs(due) do
 		callback()
+	end
+	for _, frame in ipairs(frames) do
+		local update = frame:GetScript("OnUpdate")
+		if frame:IsShown() and update then
+			update(frame, 1)
+		end
 	end
 end
 local faction = "Alliance"
@@ -231,7 +252,7 @@ geterrorhandler = function()
 	end
 end
 GetTime = function()
-	return 0
+	return frameTime
 end
 -- The escape stores height first (Blizzard's CreateAtlasMarkup); sizes from UiTextureAtlasMember, 1.60.1.70009.
 CreateAtlasMarkup = function(atlas, width, height)
@@ -254,7 +275,12 @@ C_Texture = {
 local Kit = dofile("tests/legacy_map_kit.lua")
 Kit.mapID = 100
 Enum = Enum or {}
-WorldMapFrame, CreateFrame, Mixin, CreateFromMixins = Kit.map, Kit.CreateFrame, nil, nil
+WorldMapFrame, Mixin, CreateFromMixins = Kit.map, nil, nil
+CreateFrame = function(...)
+	local frame = Kit.CreateFrame(...)
+	frames[#frames + 1] = frame
+	return frame
+end
 do
 	local env = {}
 	Kit.Install(env)
@@ -579,9 +605,13 @@ end)
 RunTimers()
 check(#bursts == 0, "the first subscriber starts from what the API answers now, so it hears nothing yet")
 criteria[10][1].completed = true
+local idle = PendingDispatches()
 ns.Live.Invalidate()
 ns.Live.Invalidate()
-check(#timers == 1 and #bursts == 0, "two changes in one frame arm one timer and send nothing yet")
+check(
+	PendingDispatches() == idle + 1 and #bursts == 0,
+	"two changes in one frame queue one dispatch and send nothing yet"
+)
 RunTimers()
 check(#bursts == 1 and bursts[1].targets == true, "the frame after the burst sends one call, naming the targets")
 check(bursts[1].progress == true, "every notice names progress")
