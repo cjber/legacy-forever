@@ -61,6 +61,16 @@ A change's player-facing notes go in `changes/<issue>.md`; only the release comm
 
 - Before cleanup, dead-code or refactoring work, read the live roots and settled shapes in `.sloppatrol/instructions.md`.
 
+## Core flows
+
+The flows players rely on, each walked by a scenario that must stay green (WFA-41). A change to
+how one behaves ships as a CurseForge beta first.
+
+- The Legacy button on the world map opens its menu, and a press on a row toggles the switch: `tests/sim/map_menu_scenario.lua`
+- A switch set in the Legacy menu is still as the player left it after a reload: `tests/sim/legacy_map_scenario.lua`
+- Ticking "In the objective tracker" shows the zone's completion section in the tracker: `tests/sim/legacy_map_scenario.lua`
+- The zone completion section stays in a full tracker column: `tests/sim/tracker_section_scenario.lua`
+
 ## Standards
 
 - The world map corner's thin, full-width zone completion bar is an owner-approved exception to
