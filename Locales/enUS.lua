@@ -24,8 +24,8 @@ ns.L["Count quests completed by any character. The quests counted still match th
 
 ns.L["Account quest completion is unavailable on this client. Only this character's quests count."] =
 	"Account quest completion is unavailable on this client. Only this character's quests count."
-ns.L["Changing zones no longer rebuilds every zone's completion."] =
-	"Changing zones no longer rebuilds every zone's completion."
+ns.L["Hide the zone completion section once the zone is at 100%."] =
+	"Hide the zone completion section once the zone is at 100%."
 
 ns.L["Tracked Legacy challenges"] = "Tracked Legacy challenges"
 ns.L["Turn it back on in Settings > AddOns > Legacy Forever > Objective tracker."] =

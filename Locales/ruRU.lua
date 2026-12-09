@@ -4,8 +4,8 @@ if GetLocale() ~= "ruRU" then
 	return
 end
 local L = ns.L
-L["Changing zones no longer rebuilds every zone's completion."] =
-	"Смена зоны больше не пересчитывает прохождение всех зон." -- mt
+L["Hide the zone completion section once the zone is at 100%."] =
+	"Скрывать раздел прохождения зоны, когда зона пройдена на 100 процентов." -- mt
 
 L["%d Legacy objective left"] = "Осталось целей старинных испытаний: %d"
 L["%d Legacy objectives left"] = "Осталось целей старинных испытаний: %d"
