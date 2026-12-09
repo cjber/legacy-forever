@@ -1,6 +1,6 @@
 ---@meta
 
--- The parts of QuestieDB 1.0.3 (contract 2, github.com/Questie/QuestieDB) and Questie 12.0
+-- The parts of QuestieDB 1.0.3 (contract 6, github.com/Questie/QuestieDB) and Questie 12.0
 -- (github.com/Questie/Questie) that Quests.lua reads. Both are optional dependencies, so each is
 -- checked at runtime before use.
 
@@ -17,10 +17,12 @@
 ---@class LibQuestieDB
 ---@field Quest LibQuestieDBEntity
 ---@field Support LibQuestieDBSupport
----@field RequireContract fun(required: integer): boolean, string?
 
----@type LibQuestieDB?
-LibQuestieDB = nil
+---@class _G
+---@field LibQuestieDB? LibQuestieDB the global of a QuestieDB from before contract 6
+
+---@type fun(contract: integer, addonName: string): LibQuestieDB?
+GetLibQuestieDB = nil
 
 ---@class QuestieAPI
 ---@field isReady boolean

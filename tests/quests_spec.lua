@@ -62,6 +62,8 @@ end
 
 -- QuestieDB's public surface; tests swap parts to break the shape.
 local zoneData
+-- What QuestieDB hands out; GetLibQuestieDB asks for contract 6 by name and is refused any other.
+local fakeLib, askedAs
 local function FakeQuestieDB()
 	local ids = {}
 	for questID in pairs(quests) do
@@ -77,10 +79,7 @@ local function FakeQuestieDB()
 			dungeons = { [1581] = { "The Deadmines", { 10029 }, 40 } },
 		},
 	}
-	LibQuestieDB = {
-		RequireContract = function(required)
-			return required >= 1 and required <= 2
-		end,
+	fakeLib = {
 		Quest = {
 			Get = function(questID, key)
 				local quest = quests[questID]
@@ -96,6 +95,11 @@ local function FakeQuestieDB()
 			end,
 		},
 	}
+	LibQuestieDB = nil
+	GetLibQuestieDB = function(contract, name)
+		askedAs = name
+		return contract == 6 and fakeLib or nil
+	end
 end
 
 -- Questie itself: its blacklist and holidays, and whether it has finished starting.
@@ -170,7 +174,7 @@ local function Names(items)
 end
 
 -- Missing: no QuestieDB at all, nothing breaks and nothing is counted.
-LibQuestieDB, Questie, QuestieLoader = nil, nil, nil
+LibQuestieDB, GetLibQuestieDB, Questie, QuestieLoader = nil, nil, nil, nil
 local ns = Load()
 equal(ns.Quests.Status(), "missing", "no QuestieDB")
 equal(ns.Quests.Zone(1429), nil, "no QuestieDB, no quests")
@@ -334,16 +338,32 @@ QuestieLoader = { ImportModule = function() end }
 ns = Load()
 equal(Names(ns.Quests.Zone(1429)):find("Removed", 1, true) ~= nil, true, "an unreadable Questie is ignored")
 
+-- A Questie whose module loader raises: its policy is skipped with no error.
+QuestieLoader = {
+	ImportModule = function()
+		error("private")
+	end,
+}
+ns = Load()
+equal(Names(ns.Quests.Zone(1429)):find("Removed", 1, true) ~= nil, true, "a raising Questie loader is ignored")
+
 -- Unsupported: a QuestieDB contract or shape this wasn't written for.
 FakeQuestie(true)
-LibQuestieDB.RequireContract = function(required)
-	return required >= 3, "too old"
+FakeQuestieDB()
+GetLibQuestieDB = function()
+	return nil
 end
 ns = Load()
-equal(ns.Quests.Status(), "unsupported", "another QuestieDB contract")
-equal(ns.Quests.Zone(1429), nil, "no quests from an unsupported QuestieDB")
+equal(ns.Quests.Status(), "missing", "a refused contract leaves no QuestieDB, with no error")
+equal(ns.Quests.Zone(1429), nil, "no quests from a refused QuestieDB")
 FakeQuestieDB()
-LibQuestieDB.Quest.GetAllIds = nil
+equal(Load().Quests.Status(), "ready", "the contract is asked for by name")
+equal(askedAs, "LegacyForever", "as this addon")
+-- A QuestieDB from before contract 6 has only the global.
+GetLibQuestieDB, LibQuestieDB = nil, fakeLib
+equal(Load().Quests.Status(), "ready", "the global is read when there is no GetLibQuestieDB")
+FakeQuestieDB()
+fakeLib.Quest.GetAllIds = nil
 equal(Load().Quests.Status(), "unsupported", "a missing QuestieDB function")
 
 -- Data that fails partway: the category turns off and says why.
@@ -354,7 +374,7 @@ equal(ns.Quests.Zone(1429), nil, "unreadable zone data leaves no quests")
 equal(ns.Quests.Status(), "unsupported", "and marks QuestieDB unsupported")
 equal(ns.Quests.Failure() ~= nil, true, "the error is kept for the audit")
 FakeQuestieDB()
-LibQuestieDB.Quest.Get = function()
+fakeLib.Quest.Get = function()
 	error("bad data")
 end
 ns = Load()

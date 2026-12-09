@@ -22,7 +22,7 @@ read_globals = { "ForeverCore", "GetCVarBool", "GetQuestDifficultyColor", "RGBTa
 	"GameTooltip_AddNormalLine", "GameTooltip_SetTitle", "GetAchievementCategory", "GetAchievementCriteriaInfo", "GetAchievementInfo",
 	"GetAchievementNumCriteria", "GetBuildInfo", "GetLocale", "geterrorhandler", "InCombatLockdown", "InputUtil", "GetTime", "PlaySound", "SOUNDKIT", "GetCategoryInfo", "GetCategoryList", "GetCategoryNumAchievements", "hooksecurefunc",
 	"DUNGEONS", "LegacySystemFrame", "OTHER", "QUESTS_LABEL", "RAIDS", "REPUTATION", "Mixin", "OBJECTIVE_DASH_STYLE_HIDE", "ObjectiveTrackerFrame",
-	"ObjectiveTrackerManager", "ShortestPathForever", "LeaMapsDB", "C_InputInterfaceStyle", "Lerp", "Saturate", "SoftCursor", "LibQuestieDB", "Questie", "QuestieLoader", "strtrim",
+	"ObjectiveTrackerManager", "ShortestPathForever", "LeaMapsDB", "C_InputInterfaceStyle", "Lerp", "Saturate", "SoftCursor", "GetLibQuestieDB", "LibQuestieDB", "Questie", "QuestieLoader", "strtrim",
 	"C_MajorFactions", "Constants", "GameTooltip_AddErrorLine", "LEGACY_MICRO_BUTTON_LOCKED_TOOLTIP",
 	"tContains", "time", "ToggleLegacySystemUI", "UnitClass", "UnitLevel", "debugstack", "debugprofilestop", "date", "UISpecialFrames", "UnitFactionGroup", "UnitGUID", "UnitRace", "UIParent", "UiMapPoint", "WHITE_FONT_COLOR", "WorldMapFrame",
 	"UPPER_LEFT_VERTEX", "LOWER_LEFT_VERTEX", "UPPER_RIGHT_VERTEX", "LOWER_RIGHT_VERTEX",
@@ -43,6 +43,7 @@ files["tests/live_spec.lua"] = {
 files["tests/quests_spec.lua"] = {
 	globals = {
 		"LibQuestieDB",
+		"GetLibQuestieDB",
 		"Questie",
 		"QuestieLoader",
 		"UnitClass",
@@ -71,7 +72,7 @@ files["tests/legacy_map_spec.lua"] = {
 files["tests/api_spec.lua"] = {
 	globals = {
 		"AlertFrame", "C_Map", "C_SuperTrack", "C_Texture", "C_Timer", "CreateAtlasMarkup", "DUNGEONS", "EventRegistry", "EventUtil", "ForeverCore", "GetTime", "geterrorhandler",
-		"InCombatLockdown", "LibQuestieDB", "QUESTS_LABEL", "RAIDS", "ShortestPathForever", "UiMapPoint", "UnitClass", "UnitFactionGroup", "UnitRace",
+		"InCombatLockdown", "GetLibQuestieDB", "QUESTS_LABEL", "RAIDS", "ShortestPathForever", "UiMapPoint", "UnitClass", "UnitFactionGroup", "UnitRace",
 		"GameTooltip_AddBlankLineToTooltip", "GameTooltip_AddHighlightLine", "GameTooltip_AddNormalLine", "GRAY_FONT_COLOR", "GREEN_FONT_COLOR",
 		"HIGHLIGHT_FONT_COLOR", "NORMAL_FONT_COLOR", "C_AddOns", "WHITE_FONT_COLOR", "GameTooltip", "GameTooltip_SetTitle",
 		"GameTooltip_AddColoredLine", "GameTooltip_AddInstructionLine", "GameTooltip_AddDisabledLine",

@@ -1,5 +1,5 @@
 ---@type string, LegacyForeverNamespace
-local _, ns = ...
+local addonName, ns = ...
 
 if ns.broken then
 	return
@@ -15,8 +15,16 @@ end
 local Quests = {}
 ns.Quests = Quests
 
--- The QuestieDB contract this was written for (QuestieDB 1.0.3, the first with Forever data).
-local CONTRACT = 2
+-- The QuestieDB contract this was written for, asked for by name: nil when QuestieDB refuses it (and tells
+-- the player), or is missing. A QuestieDB from before contract 6 has no GetLibQuestieDB and only the global.
+local CONTRACT = 6
+---@type LibQuestieDB?
+local questieDB
+if GetLibQuestieDB then
+	questieDB = GetLibQuestieDB(CONTRACT, addonName)
+else
+	questieDB = _G.LibQuestieDB
+end
 
 -- Questie's blacklist value for a quest it only keeps off the map; the quest is still offered.
 local HIDE_ON_MAP = "HIDE_ON_MAP"
@@ -49,18 +57,15 @@ local sliceStart = 0
 -- Whether Questie has kept the category waiting past READY_WAIT.
 local waited = false
 
--- QuestieDB, when its contract and shape are the ones this was written for.
+-- QuestieDB, when its shape is the one this was written for.
 ---@return LibQuestieDB?
 local function Library()
-	local lib = LibQuestieDB
-	if type(lib) ~= "table" or type(lib.RequireContract) ~= "function" then
+	local lib = questieDB
+	if type(lib) ~= "table" then
 		return nil
 	end
-	local ok, compatible = pcall(lib.RequireContract, CONTRACT)
 	local quest, support = lib.Quest, lib.Support
-	local expected = ok
-		and compatible
-		and type(quest) == "table"
+	local expected = type(quest) == "table"
 		and type(quest.Get) == "function"
 		and type(quest.GetAllIds) == "function"
 		and type(support) == "table"
@@ -76,8 +81,10 @@ local function Policy()
 			return false
 		end
 	end
-	local corrections = QuestieLoader:ImportModule("QuestieCorrections")
-	local events = QuestieLoader:ImportModule("QuestieEvent")
+	-- Questie's internals aren't a public contract: a Questie that refuses or fails the import leaves its
+	-- policy out rather than raising.
+	local _, corrections = pcall(QuestieLoader.ImportModule, QuestieLoader, "QuestieCorrections")
+	local _, events = pcall(QuestieLoader.ImportModule, QuestieLoader, "QuestieEvent")
 	local hidden = type(corrections) == "table" and corrections.hiddenQuests
 	local isEvent = type(events) == "table" and events.IsEventQuest
 	return function(questID)
@@ -90,7 +97,7 @@ end
 -- "ready", "loading" (Questie is still starting), "missing" (no QuestieDB) or "unsupported".
 ---@return 'ready'|'loading'|'missing'|'unsupported'
 function Quests.Status()
-	if type(LibQuestieDB) ~= "table" then
+	if type(questieDB) ~= "table" then
 		return "missing"
 	end
 	if index == false or not Library() then
