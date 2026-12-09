@@ -420,6 +420,13 @@ check(
 	"listeners hear once each, in the order registered"
 )
 
+-- Hiding a finished zone's section redraws the tracker at once.
+changes = 0
+Saved.Set("trackerHideComplete", true)
+check(changes == 1, "hiding a complete zone's section is a change")
+Saved.Set("trackerHideComplete", false)
+check(changes == 2, "and turning it back off is a change too")
+
 --[[ News without building QuestieDB's index ]]
 
 -- Checking for news reads every zone's quests deferred, so entering the world never builds the index.

@@ -49,7 +49,7 @@ assert(loadfile("Core/Core.lua"))("LegacyForever", ns)
 assert(loadfile("Core/Saved.lua"))("LegacyForever", ns)
 assert(loadfile("Core/Model.lua"))("LegacyForever", ns)
 local Saved = ns.Saved
-local ZONE_KEYS = { "map", "tracker", "mapCollapsed", "trackerCollapsed" }
+local ZONE_KEYS = { "map", "tracker", "trackerHideComplete", "mapCollapsed", "trackerCollapsed" }
 for _, category in ipairs(ns.Model.COMPLETION_CATEGORIES) do
 	ZONE_KEYS[#ZONE_KEYS + 1] = "count_" .. category
 end
@@ -60,6 +60,7 @@ check(Saved.Get("showAreas") == true, "areas are shaded out of the box")
 check(Saved.Get("showEntrances") == true, "entrances are pinned out of the box")
 check(Saved.Get("whatsNew") == true, "update line on out of the box")
 check(Saved.Get("map") == true and Saved.Get("tracker") == false, "on the map, not in the tracker")
+check(Saved.Get("trackerHideComplete") == false, "hiding a complete zone waits to be asked")
 check(not Saved.Get("mapCollapsed") and not Saved.Get("trackerCollapsed"), "expanded out of the box")
 check(Saved.DefaultMapPosition() == "auto", "the box's default is automatic")
 check(Saved.MapPosition() == "auto", "the box sits automatically out of the box")
@@ -432,6 +433,7 @@ local kinds, expectedKinds =
 		"checkbox@Objective tracker",
 		"checkbox@Objective tracker",
 		"checkbox@Objective tracker",
+		"checkbox@Objective tracker",
 		"button@Legacy Forever",
 	}
 for _ = 1, 8 do
@@ -472,6 +474,7 @@ local expected = {
 	map = true,
 	position = "auto",
 	tracker = false,
+	trackerHideComplete = false,
 	count_areas = true,
 	count_taxis = false,
 	count_dungeons = true,
@@ -503,7 +506,13 @@ check(table.concat(opened, " ") == "World map Objective tracker What counts", "e
 -- Quests grey out without Questie, as the map menu's box does, and the name and tooltip are translated.
 local quests = byKey.count_quests
 check(quests.name == "quests", "a category row is named by its label")
-check(#registered[13].initializer.modify == 0, "a row with nothing to gate carries no predicate")
+local areasRow
+for _, entry in ipairs(registered) do
+	if entry.initializer.setting == byKey.count_areas then
+		areasRow = entry.initializer
+	end
+end
+check(#areasRow.modify == 0, "a row with nothing to gate carries no predicate")
 local questsRow
 for _, entry in ipairs(registered) do
 	if entry.initializer.setting == quests then
@@ -525,6 +534,16 @@ for _, entry in ipairs(registered) do
 end
 check(byKey.tracker.name == "Zone completion in the tracker", "the tracker row names zone completion")
 check(trackerRow.tooltip:find("Legacy section", 1, true), "and says tracked challenges stay")
+local trackerIndex
+for index, entry in ipairs(registered) do
+	if entry.initializer.setting == byKey.tracker then
+		trackerIndex = index
+	end
+end
+check(
+	registered[trackerIndex + 1].initializer.setting == byKey.trackerHideComplete,
+	"the hide-at-100% switch sits right under the tracker switch"
+)
 
 -- A row saves through ns.Saved, so whoever listens for the switch hears a tick on the page exactly as it hears
 -- the map menu; a write from elsewhere has the row read its value again.

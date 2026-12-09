@@ -138,3 +138,7 @@ L["Bottom left"] = "左下" -- mt
 L["Bottom right"] = "右下" -- mt
 L["Automatic picks the corner that covers least of each map."] =
 	"自動會選擇每張地圖上遮擋最少的角落。" -- mt
+
+L["Hide the zone at 100%"] = "百分之百時隱藏區域" -- mt
+L["Hides the zone completion section while the zone you're in is at 100%. It returns once there is more to do."] =
+	"當你所在區域進度達到百分之百時，隱藏區域完成度區段。一旦有更多事項可做，它就會重新顯示。" -- mt

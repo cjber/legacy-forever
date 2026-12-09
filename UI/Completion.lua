@@ -227,6 +227,9 @@ function TrackerMixin:LayoutContents()
 	if not uiMapID or not result then
 		return
 	end
+	if result.complete and ns.Saved.Get("trackerHideComplete") then
+		return
+	end
 	self:SetHeader(C_Map.GetMapInfo(uiMapID).name)
 	SetProgress(self.Header.Progress, result)
 	local block = self:GetBlock(uiMapID)

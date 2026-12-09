@@ -374,6 +374,36 @@ zones.result.percent = nil
 trackerModule:LayoutContents()
 check(progress.Bar.value == 0 and progress.Bar.Label.text:find("?", 1, true), "no percent yet reads as a question mark")
 
+-- The hide-at-100% switch drops the finished zone's section; a zone with work left keeps it either way.
+local layouts = 0
+trackerModule.GetBlock = function()
+	return {
+		SetHeader = function() end,
+		AddObjective = function() end,
+	}
+end
+trackerModule.LayoutBlock = function()
+	layouts = layouts + 1
+	return true
+end
+local beforeHide = zones.result
+zones.result = {
+	percent = 100,
+	complete = true,
+	total = 1,
+	areas = { done = 1, total = 1, complete = true, pending = 0, left = {} },
+}
+saved.trackerHideComplete = false
+trackerModule:LayoutContents()
+check(layouts == 1, "a complete zone still lays out its section with the switch off")
+saved.trackerHideComplete = true
+trackerModule:LayoutContents()
+check(layouts == 1, "a complete zone lays out no section with the switch on")
+zones.result.complete = false
+trackerModule:LayoutContents()
+check(layouts == 2, "a zone with something left lays out its section with the switch on")
+zones.result = beforeHide
+
 --[[ One family of world map icons, at native aspect ]]
 
 local function Atlas(key, size)

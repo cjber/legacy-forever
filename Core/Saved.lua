@@ -28,6 +28,7 @@ ns.Saved = Saved
 ---| 'tracker'
 ---| 'mapCollapsed'
 ---| 'trackerCollapsed'
+---| 'trackerHideComplete'
 ---| 'count_areas'
 ---| 'count_taxis'
 ---| 'count_dungeons'
@@ -58,6 +59,8 @@ local DEFAULTS = {
 		-- The map is on so the feature is visible; the tracker takes screen space, so it waits to be asked.
 		map = true,
 		tracker = false,
+		-- Hiding a finished zone's section surprises a player who just finished it, so it waits to be asked.
+		trackerHideComplete = false,
 		mapCollapsed = false,
 		trackerCollapsed = false,
 		-- Only Legacy objectives count: areas (each an "Explore <zone>" step toward Explorer), Spelunker

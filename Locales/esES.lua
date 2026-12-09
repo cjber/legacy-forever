@@ -141,3 +141,7 @@ L["Bottom left"] = "Abajo a la izquierda" -- mt
 L["Bottom right"] = "Abajo a la derecha" -- mt
 L["Automatic picks the corner that covers least of each map."] =
 	"El modo automático elige la esquina que cubre menos de cada mapa." -- mt
+
+L["Hide the zone at 100%"] = "Ocultar la zona al 100 por ciento" -- mt
+L["Hides the zone completion section while the zone you're in is at 100%. It returns once there is more to do."] =
+	"Oculta la sección de progreso de la zona mientras la zona en la que estás está al 100 por ciento. Vuelve a aparecer en cuanto hay algo más que hacer." -- mt

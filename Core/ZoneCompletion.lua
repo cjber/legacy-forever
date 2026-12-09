@@ -391,7 +391,7 @@ end)
 -- re-checks completions silently before the notice. The collapse states redraw themselves where they are
 -- clicked.
 ns.Saved.OnChange(function(key)
-	if key == "map" or key == "tracker" or key == "position" then
+	if key == "map" or key == "tracker" or key == "trackerHideComplete" or key == "position" then
 		Changed()
 	elseif key == "accountQuests" or key:find("^count_") then
 		CheckNews(true)
