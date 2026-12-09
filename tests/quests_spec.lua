@@ -338,6 +338,15 @@ QuestieLoader = { ImportModule = function() end }
 ns = Load()
 equal(Names(ns.Quests.Zone(1429)):find("Removed", 1, true) ~= nil, true, "an unreadable Questie is ignored")
 
+-- A Questie whose module loader raises: its policy is skipped with no error.
+QuestieLoader = {
+	ImportModule = function()
+		error("private")
+	end,
+}
+ns = Load()
+equal(Names(ns.Quests.Zone(1429)):find("Removed", 1, true) ~= nil, true, "a raising Questie loader is ignored")
+
 -- Unsupported: a QuestieDB contract or shape this wasn't written for.
 FakeQuestie(true)
 FakeQuestieDB()

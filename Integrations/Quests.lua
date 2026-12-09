@@ -81,8 +81,10 @@ local function Policy()
 			return false
 		end
 	end
-	local corrections = QuestieLoader:ImportModule("QuestieCorrections")
-	local events = QuestieLoader:ImportModule("QuestieEvent")
+	-- Questie's internals aren't a public contract: a Questie that refuses or fails the import leaves its
+	-- policy out rather than raising.
+	local _, corrections = pcall(QuestieLoader.ImportModule, QuestieLoader, "QuestieCorrections")
+	local _, events = pcall(QuestieLoader.ImportModule, QuestieLoader, "QuestieEvent")
 	local hidden = type(corrections) == "table" and corrections.hiddenQuests
 	local isEvent = type(events) == "table" and events.IsEventQuest
 	return function(questID)
