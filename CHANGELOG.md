@@ -10,6 +10,16 @@ Each version's entry is also its release notes on GitHub, CurseForge and Wago. O
 verbatim rather than rewritten as the addon moves. API changes other addons' authors need go under an
 optional `### For addon authors` subsection after a version's player bullets.
 
+## [2.5.31] - 2026-12-09
+
+### Added
+
+- **Hide the zone completion section once the zone is at 100%.** A new *Hide the zone at 100%* switch on *Settings > AddOns > Legacy Forever > Objective tracker* hides the zone's section while the zone you're in is complete, and the section returns once the zone has something left to do. It starts off. Thanks Dochunk for the suggestion.
+
+### Changed
+
+- Ships with the same shared code as your other Forever addons, so they keep working together.
+
 ## [2.5.30] - 2026-12-09
 
 ### Changed
