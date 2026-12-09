@@ -10,6 +10,13 @@ Each version's entry is also its release notes on GitHub, CurseForge and Wago. O
 verbatim rather than rewritten as the addon moves. API changes other addons' authors need go under an
 optional `### For addon authors` subsection after a version's player bullets.
 
+## [2.5.30] - 2026-12-09
+
+### Changed
+
+- Quests are read through QuestieDB's current API: Legacy Forever asks QuestieDB for its quest data by name, so a QuestieDB update that removes the old global keeps the Quests category working.
+- Ships with the same shared code as your other Forever addons, so they keep working together.
+
 ## [2.5.29] - 2026-12-05
 
 <!-- forever-core-sync -->
