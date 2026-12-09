@@ -153,3 +153,7 @@ L["Bottom left"] = "Снизу слева" -- mt
 L["Bottom right"] = "Снизу справа" -- mt
 L["Automatic picks the corner that covers least of each map."] =
 	"Автоматически выбирается угол, который закрывает меньше всего на каждой карте." -- mt
+
+L["Hide the zone at 100%"] = "Скрывать завершённую зону" -- mt
+L["Hides the zone completion section while the zone you're in is at 100%. It returns once there is more to do."] =
+	"Скрывает раздел завершения зоны, пока зона, в которой вы находитесь, завершена полностью. Он возвращается, как только появится что-то ещё." -- mt

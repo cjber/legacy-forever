@@ -43,3 +43,7 @@ ns.L["Bottom left"] = "Bottom left"
 ns.L["Bottom right"] = "Bottom right"
 ns.L["Automatic picks the corner that covers least of each map."] =
 	"Automatic picks the corner that covers least of each map."
+
+ns.L["Hide the zone at 100%"] = "Hide the zone at 100%"
+ns.L["Hides the zone completion section while the zone you're in is at 100%. It returns once there is more to do."] =
+	"Hides the zone completion section while the zone you're in is at 100%. It returns once there is more to do."

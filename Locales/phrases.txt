@@ -64,6 +64,9 @@ L["Dungeons, raids and Legacy objectives count your progress on any character."]
 L["Every quest this character can take in the zone, from Questie."] =
 	"Every quest this character can take in the zone, from Questie."
 L["Flight paths"] = "Flight paths"
+L["Hide the zone at 100%"] = "Hide the zone at 100%"
+L["Hides the zone completion section while the zone you're in is at 100%. It returns once there is more to do."] =
+	"Hides the zone completion section while the zone you're in is at 100%. It returns once there is more to do."
 L["In the objective tracker"] = "In the objective tracker"
 L["Install AtlasLoot for recommended levels."] = "Install AtlasLoot for recommended levels."
 L["Keeps the shared Forever tracker where you put it. The grip at its top no longer drags it."] =

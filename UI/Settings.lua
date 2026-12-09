@@ -168,6 +168,12 @@ AddCheckbox(
 	L["Zone completion in the tracker"],
 	L["The zone you're in and what is left to do there. Challenges you track keep their own Legacy section."]
 )
+AddCheckbox(
+	tracker,
+	"trackerHideComplete",
+	L["Hide the zone at 100%"],
+	L["Hides the zone completion section while the zone you're in is at 100%. It returns once there is more to do."]
+)
 
 local counts = Section(category, L["What counts"])
 for _, key in ipairs(ns.Model.COMPLETION_CATEGORIES) do

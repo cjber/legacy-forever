@@ -148,3 +148,7 @@ L["Bottom left"] = "왼쪽 아래" -- mt
 L["Bottom right"] = "오른쪽 아래" -- mt
 L["Automatic picks the corner that covers least of each map."] =
 	"자동은 각 지도에서 가장 적게 가리는 모서리를 선택합니다." -- mt
+
+L["Hide the zone at 100%"] = "100퍼센트에서 지역 숨기기" -- mt
+L["Hides the zone completion section while the zone you're in is at 100%. It returns once there is more to do."] =
+	"현재 지역이 100퍼센트일 때 지역 완료 섹션을 숨깁니다. 다시 할 일이 생기면 표시됩니다." -- mt
