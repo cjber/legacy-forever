@@ -343,10 +343,7 @@ local function InstallQuestieDB()
 		[501] = { name = "Wolves", zoneOrSort = 12, startedBy = { { 5 } } },
 		[502] = { name = "Bears", zoneOrSort = 12, startedBy = { { 5 } } },
 	}
-	LibQuestieDB = {
-		RequireContract = function()
-			return true
-		end,
+	local lib = {
 		Quest = {
 			Get = function(questID, key)
 				return quests[questID] and quests[questID][key]
@@ -368,6 +365,11 @@ local function InstallQuestieDB()
 			end,
 		},
 	}
+	GetLibQuestieDB = function(contract)
+		return contract == 6 and lib or nil
+	end
+	-- QuestieDB is read once, as the file loads.
+	assert(loadfile("Integrations/Quests.lua"))("LegacyForever", ns)
 end
 
 for _, file in ipairs({
@@ -515,13 +517,15 @@ check(
 	ns.Completion.QuestsStatusText():find("QuestieDB", 1, true) ~= nil,
 	"the missing line names QuestieDB, where the quests come from"
 )
-LibQuestieDB = { RequireContract = function() end }
+GetLibQuestieDB = function()
+	return {}
+end
+assert(loadfile("Integrations/Quests.lua"))("LegacyForever", ns)
 check(assert(API.ZoneSummary(100)).questsStatus == "unsupported", "an unfit QuestieDB is unsupported")
 check(
 	ns.Completion.QuestsStatusText():find("QuestieDB", 1, true) ~= nil,
 	"and the unsupported line names QuestieDB too"
 )
-LibQuestieDB = nil
 InstallQuestieDB()
 local fired = 0
 local unsubscribe = API.Subscribe(function()
