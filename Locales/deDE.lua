@@ -53,8 +53,8 @@ L["Every quest this character can take in the zone, from Questie."] =
 L["Flight paths"] = "Flugrouten"
 L["Shades each undiscovered area's real ground, with a pin at its edge. Areas without terrain data keep the shading."] =
 	"Schattiert den echten Boden jedes unentdeckten Gebiets, mit einer Markierung am Rand. Gebiete ohne Geländedaten behalten die Schattierung."
-L["Changing zones no longer rebuilds every zone's completion."] =
-	"Ein Zonenwechsel berechnet den Zonenfortschritt nicht mehr für jede Zone neu." -- mt
+L["Hide the zone completion section once the zone is at 100%."] =
+	"Den Abschnitt zum Zonenfortschritt ausblenden, sobald die Zone bei 100 Prozent ist." -- mt
 L["In the objective tracker"] = "In der Questzielverfolgung"
 L["Install AtlasLoot for recommended levels."] = "Installiert AtlasLoot für empfohlene Stufen."
 L["Keeps the shared Forever tracker where you put it. The grip at its top no longer drags it."] =

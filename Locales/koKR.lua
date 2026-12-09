@@ -4,8 +4,8 @@ if GetLocale() ~= "koKR" then
 	return
 end
 local L = ns.L
-L["Changing zones no longer rebuilds every zone's completion."] =
-	"지역을 이동해도 더 이상 모든 지역의 완료도를 다시 계산하지 않습니다." -- mt
+L["Hide the zone completion section once the zone is at 100%."] =
+	"지역이 100퍼센트가 되면 지역 완료도 항목을 숨깁니다." -- mt
 
 L["%d Legacy objective left"] = "남은 유산 목표 %d개"
 L["%d Legacy objectives left"] = "남은 유산 목표 %d개"

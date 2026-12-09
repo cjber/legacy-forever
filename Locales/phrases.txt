@@ -46,8 +46,6 @@ L["Automatic picks the corner that covers least of each map."] =
 	"Automatic picks the corner that covers least of each map."
 L["Bottom left"] = "Bottom left"
 L["Bottom right"] = "Bottom right"
-L["Changing zones no longer rebuilds every zone's completion."] =
-	"Changing zones no longer rebuilds every zone's completion."
 L["Click the zone to see where."] = "Click the zone to see where."
 L["Click to collapse."] = "Click to collapse."
 L["Click to expand."] = "Click to expand."
@@ -65,6 +63,8 @@ L["Every quest this character can take in the zone, from Questie."] =
 	"Every quest this character can take in the zone, from Questie."
 L["Flight paths"] = "Flight paths"
 L["Hide the zone at 100%"] = "Hide the zone at 100%"
+L["Hide the zone completion section once the zone is at 100%."] =
+	"Hide the zone completion section once the zone is at 100%."
 L["Hides the zone completion section while the zone you're in is at 100%. It returns once there is more to do."] =
 	"Hides the zone completion section while the zone you're in is at 100%. It returns once there is more to do."
 L["In the objective tracker"] = "In the objective tracker"
