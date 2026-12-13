@@ -7,6 +7,7 @@ manual-changelog:
 # The packager already drops every dot-prefixed path (release.sh), so only the rest is listed.
 ignore:
   - AGENTS.md
+  - CLAUDE.md
   - forever-core
   - tools
   - types
