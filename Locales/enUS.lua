@@ -24,8 +24,8 @@ ns.L["Count quests completed by any character. The quests counted still match th
 
 ns.L["Account quest completion is unavailable on this client. Only this character's quests count."] =
 	"Account quest completion is unavailable on this client. Only this character's quests count."
-ns.L["Hide the zone completion section once the zone is at 100%."] =
-	"Hide the zone completion section once the zone is at 100%."
+ns.L["Zephras Isle now shows its zone completion and undiscovered areas."] =
+	"Zephras Isle now shows its zone completion and undiscovered areas."
 
 ns.L["Tracked Legacy challenges"] = "Tracked Legacy challenges"
 ns.L["Turn it back on in Settings > AddOns > Legacy Forever > Objective tracker."] =

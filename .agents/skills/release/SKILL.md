@@ -30,6 +30,8 @@ authorization. A preparation-only request ends before tags or uploads.
    `python3 tools/changelog.py --check`; inspect the extracted version notes.
    Public API changes go under an optional `### For addon authors` subsection after the
    player bullets; the release notes carry it as written.
+   When the entry has a bold headline, set `ns.WHATS_NEW_VERSION` and `ns.WHATS_NEW` in `Core/Core.lua` to it
+   (`tests/whatsnew_spec.lua` checks both) and replace the old headline in every `Locales/` file.
    Before the version entry, translate every phrase added or reworded since the last
    tag into each shipped `Locales/<locale>.lua` (WFA-34):
    `python3 tools/check_locales.py` lists each locale's gaps. Mark machine lines as

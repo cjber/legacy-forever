@@ -4,8 +4,8 @@ if GetLocale() ~= "ruRU" then
 	return
 end
 local L = ns.L
-L["Hide the zone completion section once the zone is at 100%."] =
-	"Скрывать раздел прохождения зоны, когда зона пройдена на 100 процентов." -- mt
+L["Zephras Isle now shows its zone completion and undiscovered areas."] =
+	"Для зоны «Остров Зефрис» теперь показываются прохождение и неоткрытые области." -- mt
 
 L["%d Legacy objective left"] = "Осталось целей старинных испытаний: %d"
 L["%d Legacy objectives left"] = "Осталось целей старинных испытаний: %d"
