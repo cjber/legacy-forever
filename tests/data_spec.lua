@@ -2,6 +2,7 @@
 local ns = {}
 assert(loadfile("Data/Legacy.lua"))("LegacyForever", ns)
 assert(loadfile("Core/Model.lua"))("LegacyForever", ns)
+assert(loadfile("Data/Explore.lua"))("LegacyForever", ns)
 local data = ns.Data
 assert(type(data) == "table", "generated data table")
 assert(type(data.build) == "string" and data.build:match("^%d+%.%d+%.%d+%.%d+$"), "build format")
@@ -176,7 +177,7 @@ local mirrors = { [62031] = 64016, [62032] = 64017, [62033] = 64018 }
 assert(type(data.completion) == "table", "completion data")
 for zone, entry in pairs(data.completion) do
 	assert(positiveInteger(zone), "completion zone ID")
-	assert(zone ~= 2521 and zone ~= 1459 and zone ~= 1460 and zone ~= 1461, "excluded completion maps")
+	assert(zone ~= 1459 and zone ~= 1460 and zone ~= 1461, "excluded completion maps")
 	for _, category in ipairs(ns.Model.COMPLETION_CATEGORIES) do
 		-- Quests are read from Questie in game, never bundled.
 		assert(
@@ -373,7 +374,15 @@ for zone, entries in pairs(data.zones) do
 	end
 end
 assert(matched == 547 and withoutOverlay == 2 and unmatched == 0, "every exploration criterion has an area")
-assert(totals.zones == 43 and totals.areas == 557, "criteria and overlay completion coverage")
+assert(totals.zones == 44 and totals.areas == 572, "criteria and overlay completion coverage")
+local zephras = assert(data.completion[2521], "Zephras Isle completion")
+assert(#zephras.areas == 15, "Zephras Isle counts all 15 exploration areas")
+local zephrasTerrain = assert(ns.Explore.zones[2521], "Zephras Isle terrain outlines")
+for _, area in ipairs(zephras.areas) do
+	assert(area.key and area.tiles and area.name:find("%S"), "every Zephras Isle area is drawn and named")
+	assert(zephrasTerrain.areas[area.key], "Zephras Isle terrain traces every area key")
+end
+assert(completionAreas["2521:East Pylon Watchtower"] == "600:357:209:191", "East Pylon Watchtower's key")
 local tirisfal = assert(data.completion[1420], "Tirisfal Glades completion")
 assert(#tirisfal.areas == 18, "Tirisfal Glades counts all 18 exploration areas")
 local undercity
@@ -387,7 +396,7 @@ assert(undercity.achievement == 768 and undercity.criteria == 1045, "Undercity i
 assert(undercity.key == nil and undercity.hit == nil and undercity.tiles == nil, "Undercity has no map overlay")
 assert(#data.completion[1447].areas == 20, "Azshara counts its criterion without a current-art overlay")
 assert(totals.Alliance == 31 and totals.Horde == 30 and totals.Neutral == 4, "65 learnable player taxis")
-assert(totals.tiles == 937, "verified layer-zero overlay file IDs")
+assert(totals.tiles == 964, "verified layer-zero overlay file IDs")
 assert(totals.tileless == 1, "exactly one countable area has no shading tiles")
 local zulgurub = assert(samples["1434:781:1222"], "Zul'Gurub exploration objective retained")
 assert(zulgurub.key == "483:8:256:256" and zulgurub.x and zulgurub.y, "tile-less area retains its key and pin")

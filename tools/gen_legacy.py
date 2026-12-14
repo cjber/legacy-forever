@@ -457,7 +457,7 @@ def completion_areas(tables, geography, zones, completion, counts):
         if not (overlay["TextureWidth"] and overlay["TextureHeight"]):
             continue
         key = overlay_key(overlay)
-        for zone in geography.by_art[overlay["UiMapArtID"]] - BATTLEGROUNDS - {2521}:
+        for zone in geography.by_art[overlay["UiMapArtID"]] - BATTLEGROUNDS:
             if (zone, key) in by_zone_key:
                 raise ValueError(f"WorldMapOverlay {overlay['ID']}: duplicate completion key {key} in UiMap {zone}")
             by_zone_key[zone, key] = overlay
@@ -511,7 +511,7 @@ def completion_areas(tables, geography, zones, completion, counts):
     # A current-art overlay without an exploration criterion still draws and counts, so the map
     # keeps every area the game reveals there.
     for overlay in sorted(tables["WorldMapOverlay"].values(), key=lambda r: r["ID"]):
-        for zone in sorted(geography.by_art[overlay["UiMapArtID"]] - BATTLEGROUNDS - {2521}):
+        for zone in sorted(geography.by_art[overlay["UiMapArtID"]] - BATTLEGROUNDS):
             if overlay["ID"] in claimed[zone]:
                 continue
             if not (overlay["TextureWidth"] and overlay["TextureHeight"]):

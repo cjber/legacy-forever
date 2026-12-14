@@ -22,6 +22,7 @@ ns.Credits = {
 		{ name = "BryBry Online", what = "Zone complete toast shown once, not at every login" },
 		{ name = "KiraAkashiya", what = "Zone completion can stay in one spot on the world map" },
 		{ name = "Dochunk", what = "Hide the zone completion tracker section at 100%" },
+		{ name = "t0mj4nk1ns", what = "Zephras Isle shows its zone completion" },
 	},
 	inspired = {
 		{

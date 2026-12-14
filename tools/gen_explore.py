@@ -32,7 +32,7 @@ from forever_tools.fsio import atomic_write
 
 # The client build the terrain and the DB2 rows that name its areas are read at. Bump it by hand when
 # tools/check_explore.py names keys Data/Legacy.lua no longer has, then rerun this generator.
-TERRAIN_BUILD = "1.60.1.70888"
+TERRAIN_BUILD = "1.60.1.71346"
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "tools" / ".cache" / "adt"
 OUTPUT = ROOT / "Data" / "Explore.lua"
@@ -410,7 +410,7 @@ def zone_areas(tables, geography, completion):
         if not (overlay["TextureWidth"] and overlay["TextureHeight"]):
             continue
         key = legacy.overlay_key(overlay)
-        for zone in geography.by_art[overlay["UiMapArtID"]] - legacy.BATTLEGROUNDS - {2521}:
+        for zone in geography.by_art[overlay["UiMapArtID"]] - legacy.BATTLEGROUNDS:
             if (zone, key) in by_zone_key:
                 raise ValueError(f"WorldMapOverlay {overlay['ID']}: duplicate completion key {key} in UiMap {zone}")
             by_zone_key[zone, key] = overlay

@@ -9,7 +9,7 @@ refresh that moves the pin never leaves this file behind. The addon itself is GP
 | Input | Used for | Pin | Licence |
 |---|---|---|---|
 | WoW: Forever client tables, via [wago.tools](https://wago.tools) | Achievements, criteria, zones and instances in `Data/Legacy.lua` | `BUILD` in `tools/gen_legacy.py` | Blizzard Entertainment's game data |
-| WoW: Forever client terrain files (root ADT files), via [wago.tools](https://wago.tools) | Exploration area outlines in `Data/Explore.lua` | `BUILD` in `tools/gen_explore.py` | Blizzard Entertainment's game data |
+| WoW: Forever client terrain files (root ADT files), via [wago.tools](https://wago.tools) | Exploration area outlines in `Data/Explore.lua` | `TERRAIN_BUILD` in `tools/gen_explore.py` | Blizzard Entertainment's game data |
 | `tools/locations.json` | Reviewed facts the client data cannot give (where a criterion happens), each with its evidence | Committed; `tools/locations.py` checks it against the pinned rows | This addon's own |
 
 No embedded libraries ship. `media/` is this addon's own: the icon is drawn in `media/icon.svg`. `Locales/frFR.lua`
@@ -65,6 +65,7 @@ Credit for the reports, translations and requests behind the addon.
 | BryBry Online | Zone complete toast shown once, not at every login | CurseForge; #689 |
 | KiraAkashiya | Zone completion can stay in one spot on the world map | CurseForge; #715 |
 | Dochunk | Hide the zone completion tracker section at 100% | CurseForge; #742 |
+| t0mj4nk1ns | Zephras Isle shows its zone completion | Discord; #760 |
 
 ## Inspired by
 
