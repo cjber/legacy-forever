@@ -10,6 +10,12 @@ Each version's entry is also its release notes on GitHub, CurseForge and Wago. O
 verbatim rather than rewritten as the addon moves. API changes other addons' authors need go under an
 optional `### For addon authors` subsection after a version's player bullets.
 
+## [2.5.35] - 2026-12-14
+
+### Fixed
+
+- **Zephras Isle now shows its zone completion and undiscovered areas.** The zone's map has its progress box and the shading over the areas you have not explored yet, like every other zone. Thanks to t0mj4nk1ns on Discord for the report.
+
 ## [2.5.34] - 2026-12-13
 
 <!-- forever-core-sync -->
