@@ -194,6 +194,9 @@ part of the daily data refresh.
   area key in `Data/Explore.lua` that `Data/Legacy.lua`'s completion data no longer has. When it fails, bump
   `TERRAIN_BUILD`, run `python3 tools/gen_explore.py`, check the terrain fill still lines up, and commit both the script and
   the data. Areas whose key is missing at runtime keep the map-art shading.
+- **Masks follow it.** After any change to `Data/Explore.lua`, run `python3 tools/generate_masks_all.py` (needs numpy
+  and Pillow), then `python3 tools/screenshots.py` and `python3 tools/check_screenshots.py --record` (`--force` when the images
+  come out the same). Masks are numbered in zone order, so a new zone renames later ones.
 
 - The areas are the zone's exploration criteria joined exactly as the completion areas are: `zone_areas` reuses
   `gen_legacy.overlay_areas` and `Geography.by_art`. A terrain chunk counts when its `AreaTable` area is one of
@@ -235,8 +238,8 @@ runtime supplies progress and applies eligibility filters.
   A criterion with no such overlay stays countable and carries `achievement`/`criteria` but no
   `key`, `hit` or `tiles`, so runtime can read its live progress without drawing it. Current-art
   overlays without an exploration criterion are still listed and drawn, so every area the game
-  reveals there remains. Exclude Zephras Isle (2521, colliding zero keys) and battleground maps
-  1459-1461. Duplicate keys within a zone or duplicate phase-0 art fail generation.
+  reveals there remains. Battleground maps 1459-1461 are excluded. Duplicate keys within a zone or
+  duplicate phase-0 art fail generation.
   A drawn area's key is exactly
   `OffsetX:OffsetY:TextureWidth:TextureHeight`, formatted as four decimal integers.
   Empty hit rectangles still count; zero-size textures do not, since they never draw on the map.
