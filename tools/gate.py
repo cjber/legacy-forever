@@ -55,7 +55,7 @@ STEPS = (
         ),
         changed_args=("--no-luals",),
     ),
-    Step("specs", ("python3", "-m", "tools.forever_tools.specs"), LUA),
+    Step("specs", ("python3", "-m", "tools.forever_tools.specs"), LUA + ("CHANGELOG.md",)),
     Step("deadcode", ("python3", "tools/deadcode.py", "--check"), LUA),
     Step("ruff check", (*UV, "ruff", "check", "."), ("*.py", "ruff.toml", "tools/pyproject.toml")),
     Step("ruff format", (*UV, "ruff", "format", "--check", "."), ("*.py", "ruff.toml", "tools/pyproject.toml")),

@@ -4,8 +4,8 @@ if GetLocale() ~= "koKR" then
 	return
 end
 local L = ns.L
-L["Hide the zone completion section once the zone is at 100%."] =
-	"지역이 100퍼센트가 되면 지역 완료도 항목을 숨깁니다." -- mt
+L["Zephras Isle now shows its zone completion and undiscovered areas."] =
+	"이제 제프라스 섬의 지역 완료도와 발견하지 않은 구역이 표시됩니다." -- mt
 
 L["%d Legacy objective left"] = "남은 유산 목표 %d개"
 L["%d Legacy objectives left"] = "남은 유산 목표 %d개"

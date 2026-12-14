@@ -4,8 +4,8 @@ if GetLocale() ~= "zhTW" then
 	return
 end
 local L = ns.L
-L["Hide the zone completion section once the zone is at 100%."] =
-	"區域達到百分之百後隱藏該區域的完成度部分。" -- mt
+L["Zephras Isle now shows its zone completion and undiscovered areas."] =
+	"微風島現在會顯示區域完成度和未發現的區域。" -- mt
 
 L["%d Legacy objective left"] = "剩餘%d個傳承目標"
 L["%d Legacy objectives left"] = "剩餘%d個傳承目標"

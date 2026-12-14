@@ -4,8 +4,8 @@ if GetLocale() ~= "frFR" then
 	return
 end
 local L = ns.L
-L["Hide the zone completion section once the zone is at 100%."] =
-	"Masquer la section de complétion de la zone une fois la zone à 100 pour cent." -- mt
+L["Zephras Isle now shows its zone completion and undiscovered areas."] =
+	"L'Île de Zéphras affiche désormais sa complétion de zone et ses zones non découvertes." -- mt
 
 L["%d Legacy objective left"] = "%d objectif Héritage restant"
 L["%d Legacy objectives left"] = "%d objectifs Héritage restants"

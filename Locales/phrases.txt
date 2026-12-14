@@ -63,8 +63,6 @@ L["Every quest this character can take in the zone, from Questie."] =
 	"Every quest this character can take in the zone, from Questie."
 L["Flight paths"] = "Flight paths"
 L["Hide the zone at 100%"] = "Hide the zone at 100%"
-L["Hide the zone completion section once the zone is at 100%."] =
-	"Hide the zone completion section once the zone is at 100%."
 L["Hides the zone completion section while the zone you're in is at 100%. It returns once there is more to do."] =
 	"Hides the zone completion section while the zone you're in is at 100%. It returns once there is more to do."
 L["In the objective tracker"] = "In the objective tracker"
@@ -126,6 +124,8 @@ L["What's new after an update"] = "What's new after an update"
 L["With the gamepad interface on, open the panel from the game's own Legacy button."] =
 	"With the gamepad interface on, open the panel from the game's own Legacy button."
 L["World map"] = "World map"
+L["Zephras Isle now shows its zone completion and undiscovered areas."] =
+	"Zephras Isle now shows its zone completion and undiscovered areas."
 L["Zone complete"] = "Zone complete"
 L["Zone completion"] = "Zone completion"
 L["Zone completion in the tracker"] = "Zone completion in the tracker"
