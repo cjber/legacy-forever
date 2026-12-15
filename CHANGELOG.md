@@ -12,8 +12,7 @@ optional `### For addon authors` subsection after a version's player bullets.
 
 ## [2.5.36] - 2026-12-15
 
-<!-- forever-core-sync -->
-
+- The Legacy data now names Forever build 1.60.1.71427. `Data/Legacy.lua` is regenerated from the newer client build. Master of Alterac Valley's Frostwolf Clan and Stormpike Guard steps are still read as reputation goals after the build moved them to different criteria, and 17 more areas the client places inside instances no longer count their quests toward the outdoor zone around them.
 - Ships with the same shared code as your other Forever addons, so they keep working together.
 
 ## [2.5.35] - 2026-12-14
