@@ -17,6 +17,7 @@ CRITERIA_COMPLETE_QUEST = 27
 CRITERIA_KINDS = {
     CRITERIA_KILL_CREATURE: "kill",
     5: "level",
+    46: "reputation",
     7: "skill",
     8: "meta",
     CRITERIA_COMPLETE_QUEST: "quest",

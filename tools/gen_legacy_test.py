@@ -3,7 +3,9 @@
 import contextlib
 import io
 import unittest
+from collections import defaultdict
 
+from db2 import CRITERIA_KINDS
 from gen_legacy import Achievements, reward_achievements
 
 
@@ -72,6 +74,37 @@ class QuestAlternativeTests(unittest.TestCase):
         root["Amount"] = 2
         with self.assertRaisesRegex(ValueError, "empty objective name"):
             graph.objective_details(10, 4)
+
+
+class ReputationCriteriaTests(unittest.TestCase):
+    def test_type_46_leaves_expand_as_reputation(self):
+        # Master of Alterac Valley: one-of tree over the two faction reputations, which the client repointed
+        # from type-243 criteria to the classic type-46 ones (same Asset = faction ID).
+        root = {
+            "ID": 221565,
+            "Parent": 0,
+            "CriteriaID": 0,
+            "Operator": 8,
+            "Amount": 1,
+            "Description_lang": "Master of Alterac Valley",
+        }
+        leaf = {"Parent": 221565, "Operator": 0, "Amount": 1, "Description_lang": "Exalted with the faction"}
+        data = {
+            "Achievement": {
+                62046: {
+                    "Criteria_tree": 221565,
+                    "Shares_criteria": 0,
+                    "Description_lang": "Reach exalted reputation with the Frostwolf Clan or Stormpike Guard.",
+                    "Title_lang": "Master of Alterac Valley",
+                },
+            },
+            "Criteria": {5320: {"Type": 46, "Asset": 729}, 5335: {"Type": 46, "Asset": 730}},
+            "CriteriaTree": {221565: root, 1: dict(leaf, ID=1, CriteriaID=5320), 2: dict(leaf, ID=2, CriteriaID=5335)},
+        }
+        graph = Achievements(data)
+        graph.expand(62046, 62046, defaultdict(set), set())
+        kinds = {cid: CRITERIA_KINDS[data["Criteria"][cid]["Type"]] for cid in graph.leaves(62046)}
+        self.assertEqual(kinds, {5320: "reputation", 5335: "reputation"})
 
 
 if __name__ == "__main__":
