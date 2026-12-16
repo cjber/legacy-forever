@@ -135,7 +135,7 @@ for _, key in ipairs({ "1454:62031:19213", "1454:64016:117733" }) do
 end
 assert(data.completion[1454] == nil, "compound placement does not create Orgrimmar completion")
 for _, key in ipairs({
-	"62034:116084", -- DungeonEncounter 3339 is absent from this build.
+	"62034:116084", -- DungeonEncounter 3339 is on Map 2981 (Hyjal Summit), which has no exterior entrance.
 	"64019:117764",
 	"62032:116053", -- The Drowned City has no verified instance/entrance.
 	"64017:117736",
