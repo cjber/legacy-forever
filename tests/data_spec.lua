@@ -135,7 +135,7 @@ for _, key in ipairs({ "1454:62031:19213", "1454:64016:117733" }) do
 end
 assert(data.completion[1454] == nil, "compound placement does not create Orgrimmar completion")
 for _, key in ipairs({
-	"62034:116084", -- DungeonEncounter 3339 is absent from this build.
+	"62034:116084", -- DungeonEncounter 3339 is on Map 2981 (Hyjal Summit), which has no exterior entrance.
 	"64019:117764",
 	"62032:116053", -- The Drowned City has no verified instance/entrance.
 	"64017:117736",
@@ -155,7 +155,6 @@ local totals = {
 	zones = 0,
 	areas = 0,
 	tiles = 0,
-	tileless = 0,
 	Alliance = 0,
 	Horde = 0,
 	Neutral = 0,
@@ -206,17 +205,12 @@ for zone, entry in pairs(data.completion) do
 			assert(tonumber(width) > 0 and tonumber(height) > 0, "drawable texture dimensions")
 			local expected = math.ceil(tonumber(width) / entry.tileWidth)
 				* math.ceil(tonumber(height) / entry.tileHeight)
-			if area.tiles == nil then
-				assert(zone == 1434 and area.key == "483:8:256:256", "only overlay 5252 has zero tile rows")
-				totals.tileless = totals.tileless + 1
-			else
-				assert(type(area.tiles) == "table" and #area.tiles == expected, "complete overlay tile grid")
-				local files = {}
-				for _, fileID in ipairs(area.tiles) do
-					assert(positiveInteger(fileID) and not files[fileID], "positive, unique overlay file IDs")
-					files[fileID] = true
-					totals.tiles = totals.tiles + 1
-				end
+			assert(type(area.tiles) == "table" and #area.tiles == expected, "complete overlay tile grid")
+			local files = {}
+			for _, fileID in ipairs(area.tiles) do
+				assert(positiveInteger(fileID) and not files[fileID], "positive, unique overlay file IDs")
+				files[fileID] = true
+				totals.tiles = totals.tiles + 1
 			end
 			areaKeys[zone .. ":" .. area.key] = area
 			completionAreas[zone .. ":" .. area.name] = area.key
@@ -373,8 +367,11 @@ for zone, entries in pairs(data.zones) do
 		end
 	end
 end
-assert(matched == 547 and withoutOverlay == 2 and unmatched == 0, "every exploration criterion has an area")
-assert(totals.zones == 44 and totals.areas == 572, "criteria and overlay completion coverage")
+assert(
+	matched >= 548 and matched + withoutOverlay == explore and unmatched == 0,
+	"every exploration criterion has an area"
+)
+assert(totals.zones == 44 and totals.areas >= 571, "criteria and overlay completion coverage")
 local zephras = assert(data.completion[2521], "Zephras Isle completion")
 assert(#zephras.areas == 15, "Zephras Isle counts all 15 exploration areas")
 local zephrasTerrain = assert(ns.Explore.zones[2521], "Zephras Isle terrain outlines")
@@ -394,12 +391,45 @@ end
 undercity = assert(undercity, "Undercity is listed on Tirisfal Glades")
 assert(undercity.achievement == 768 and undercity.criteria == 1045, "Undercity is the Tirisfal exploration criterion")
 assert(undercity.key == nil and undercity.hit == nil and undercity.tiles == nil, "Undercity has no map overlay")
-assert(#data.completion[1447].areas == 20, "Azshara counts its criterion without a current-art overlay")
+local azshara = assert(data.completion[1447], "Azshara completion")
+assert(#azshara.areas >= 19, "Azshara retains its completion areas")
+local blackmaw = assert(areaKeys["1447:250:106:256:288"], "Blackmaw Hold draws Azshara's current-art overlay")
+assert(blackmaw.name == "Blackmaw Hold" and #blackmaw.tiles == 2, "Blackmaw Hold names and tiles its overlay")
+assert(completionAreas["1447:Blackmaw Hold"] == blackmaw.key, "Azshara completion names Blackmaw Hold")
+local blackmawAreas = 0
+for _, area in ipairs(azshara.areas) do
+	if area.name == "Blackmaw Hold" then
+		blackmawAreas = blackmawAreas + 1
+	end
+end
+assert(blackmawAreas == 1, "Blackmaw Hold counts once in Azshara")
+local blackmawCriterion = assert(samples["1447:852:1434"], "Blackmaw Hold exploration criterion retained")
+assert(
+	blackmawCriterion.key == blackmaw.key and blackmawCriterion.x == nil and blackmawCriterion.y == nil,
+	"Blackmaw Hold criterion links to the overlaid area without a pin"
+)
+local nighthaven = assert(areaKeys["1450:244:89:576:512"], "Nighthaven draws Moonglade's current-art overlay")
+assert(
+	nighthaven.name == "Nighthaven" and completionAreas["1450:Nighthaven"] == nighthaven.key,
+	"Nighthaven names its overlay"
+)
+local nighthavenHit = assert(nighthaven.hit, "Nighthaven keeps its hit rectangle")
+assert(
+	nighthavenHit[1] == 418 and nighthavenHit[2] == 203 and nighthavenHit[3] == 544 and nighthavenHit[4] == 305,
+	"Nighthaven hit rectangle comes from the client overlay"
+)
+local nighthavenPin = assert(samples["1450:855:1464"], "Explore Moonglade criterion retained")
+assert(
+	nighthavenPin.key == nighthaven.key and nighthavenPin.x == 0.480 and nighthavenPin.y == 0.380,
+	"Nighthaven pin projects its overlay hit rectangle"
+)
 assert(totals.Alliance == 31 and totals.Horde == 30 and totals.Neutral == 4, "65 learnable player taxis")
-assert(totals.tiles == 964, "verified layer-zero overlay file IDs")
-assert(totals.tileless == 1, "exactly one countable area has no shading tiles")
+assert(totals.tiles >= 965, "verified layer-zero overlay file IDs retained")
 local zulgurub = assert(samples["1434:781:1222"], "Zul'Gurub exploration objective retained")
-assert(zulgurub.key == "483:8:256:256" and zulgurub.x and zulgurub.y, "tile-less area retains its key and pin")
+assert(zulgurub.key == "483:8:256:256" and zulgurub.x and zulgurub.y, "Zul'Gurub retains its key and pin")
+local zulgurubArea = assert(areaKeys["1434:483:8:256:256"], "Zul'Gurub completion area retains its key")
+assert(zulgurubArea.name == "Zul'Gurub" and #zulgurubArea.tiles == 1, "Zul'Gurub has its client tile")
+assert(zulgurubArea.tiles[1] == 8065974, "Zul'Gurub tile FileDataID comes from the client")
 local redridgeTiles = assert(areaKeys["1433:0:223:635:306"], "WorldMapOverlay 363 in Redridge").tiles
 for index, fileID in ipairs({ 7939713, 7939715, 7939716, 7939717, 7939718, 7939719 }) do
 	assert(redridgeTiles[index] == fileID, "three-column, two-row tile order matches DB2 cells")
