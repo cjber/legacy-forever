@@ -1,9 +1,5 @@
 Legacy Forever shows unfinished Legacy challenges on the world map and tracks the ones you choose in the objective tracker.
 
-Free, with nothing locked behind it. If it saves you time, you can [sponsor me on GitHub](https://github.com/sponsors/cjber), which takes no fees, or [buy me a coffee on Ko-fi](https://ko-fi.com/cjber). For help and each day's release notes, [join me on Discord](https://discord.gg/FpHugGxRJY).
-
-[![Join me on Discord](https://raw.githubusercontent.com/cjber/legacy-forever/main/docs/discord-button.png)](https://discord.gg/FpHugGxRJY) [![Sponsor me on GitHub](https://raw.githubusercontent.com/cjber/legacy-forever/main/docs/github-sponsors-button.png)](https://github.com/sponsors/cjber) [![Support me on Ko-fi](https://raw.githubusercontent.com/cjber/legacy-forever/main/docs/kofi-button.png)](https://ko-fi.com/cjber)
-
 **Known limitations**
 
 The game does not give addons everything, so a few things are out of reach for now.
@@ -97,6 +93,10 @@ With Shortest Path Forever, clicking a dungeon or raid pin plans the trip there.
 Thanks to cotijelucie, overspark, Lûca, kowakowa93, Brainc3ll, Bigabyte, Mouchoir, DanielVafidis, TheCheat54, KeijinDE, BryBry Online, KiraAkashiya, Dochunk, t0mj4nk1ns and everyone who reported a bug or asked for a feature.
 
 <!-- forever-credits:end -->
+
+Free, with nothing locked behind it. If it saves you time, you can [sponsor me on GitHub](https://github.com/sponsors/cjber), which takes no fees, or [buy me a coffee on Ko-fi](https://ko-fi.com/cjber). For help and each day's release notes, [join me on Discord](https://discord.gg/FpHugGxRJY).
+
+[![Join me on Discord](https://raw.githubusercontent.com/cjber/legacy-forever/main/docs/discord-button.png)](https://discord.gg/FpHugGxRJY) [![Sponsor me on GitHub](https://raw.githubusercontent.com/cjber/legacy-forever/main/docs/github-sponsors-button.png)](https://github.com/sponsors/cjber) [![Support me on Ko-fi](https://raw.githubusercontent.com/cjber/legacy-forever/main/docs/kofi-button.png)](https://ko-fi.com/cjber)
 
 Source code and issues: [github.com/cjber/legacy-forever](https://github.com/cjber/legacy-forever). Licence: GPL-3.0-or-later.
 
