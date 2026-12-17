@@ -2,8 +2,6 @@ Legacy Forever shows unfinished Legacy challenges on the world map and tracks th
 
 **Known limitations**
 
-The game does not give addons everything, so a few things are out of reach for now.
-
 - Kills have no spot on the map, because the game gives addons no spawn data for them: track the challenge to follow its progress.
 - Some areas have no outline in the game's map art, so they count towards the zone's percent but are never shaded.
 - Of the raids, only Onyxia's Lair has an entrance in the game's data so far, so other raids get no map pin and do not count towards a zone's percent.
@@ -44,7 +42,7 @@ These images are generated previews of the Legacy UI.
 - **Tracker.** A Legacy section in the Forever column of the objective tracker lists what you track, with live progress, and a zone ticked in the map menu tracks just that zone, such as "0/12 Explore Felwood". Click a challenge to open it in the Legacy panel, or right-click for panel and tracking actions, plus a Tracker submenu with section visibility and column settings.
 - **Map pins.** Dungeon and raid entrances show the challenge each counts toward and its Legacy points, plus the recommended level range in tooltips with AtlasLoot installed. Click one to travel there with Shortest Path Forever, or the game's own waypoint.
 - **Undiscovered areas.** They are shaded in their real shape on the zone map, and hovering one shows which challenge counts it, its points and how many of the zone's areas are left. The map menu turns the shading off, or shades each area in its real shape with a pin at the nearest edge instead.
-- **Zone completion.** Guild Wars 2 style, it shows how much of a zone's areas, dungeons, raids and Legacy objectives you've done: in whichever corner of the zone's map covers least of it, as a badge on each zone of a continent map and, if you tick it, in the tracker, where the game's own progress bar fills with the percent inside it and the map's own icons count each kind. Flight paths, local reputations and, with Questie, quests can be added under "What counts", and a finished zone gets a toast and a sound.
+- **Zone completion.** It shows what percent of a zone's areas, dungeons, raids and Legacy objectives you have done. The percent sits in whichever corner of the zone's map covers least of it, and as a badge on each zone of a continent map. If you tick it, it also fills the game's own progress bar in the tracker, with icons counting each kind. Flight paths, local reputations and, with Questie, quests can be added under "What counts". A finished zone gets a toast and a sound.
 - **No fixed location.** Challenges whose remaining work isn't tied to a place, such as levels, skills and ranks, get a list of their own.
 
 Progress comes from the game each time, so it always matches the Legacy panel. It only shows what the game already tracks; it doesn't add challenges or change how they count. Locations are generated from the Forever client's own data and joined by ID (flight paths by the zone in their name); nothing is scraped from a database site.
@@ -54,7 +52,7 @@ Progress comes from the game each time, so it always matches the Legacy panel. I
 Open the world map, or click the addon's icon in the addon compartment: the Legacy button sits below the map's own tracking buttons. Tick a challenge in its menu to track it. Every option also lives under Options > AddOns > Legacy Forever.
 
 - `/lf` opens the world map with the Legacy menu showing; `/lf help` lists the commands.
-- `/forever debug` keeps detailed log lines for this session; `pin` keeps them for the character, `off` turns them off, and `show` opens the report with them.
+- `/fcore debug` keeps detailed log lines for this session; add `pin` to keep them for the character, `off` to turn them off, or `show` to open the report with them.
 - `/lf issue` opens a ready-made GitHub issue link to report a bug or request a feature.
 - `/lf audit` compares the bundled data with what the game reports.
 - `/lf criteria 684` lists what the game reports for one achievement.
@@ -86,7 +84,7 @@ For help, ideas and each day's release notes, join [cjber's Workshop on Discord]
 
 <!-- forever-family:end -->
 
-With Shortest Path Forever, clicking a dungeon or raid pin plans the trip there. Adventure Guide Forever shows your zone completion in its guide. Tweaks Forever's dungeon entrance icons and unexplored-area tint step aside where Legacy already marks the map. Tracked challenges share one tracker column with the other addons' tracker sections, beside the game's quest tracker.
+With Shortest Path Forever, clicking a dungeon or raid pin plans the trip there. Tweaks Forever's unexplored-area tint is held back while Legacy shades the map. Tracked challenges share one tracker column with the other addons' tracker sections, beside the game's quest tracker.
 
 <!-- forever-credits:start -->
 
