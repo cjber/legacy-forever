@@ -344,8 +344,7 @@ a formatter or excluding the generated file from CI.
 
 ## Screenshots
 
-`python3 tools/screenshots.py` redraws `docs/screenshots/{map,menu,tracker,continent,unvisited}.png`
-and `demo.gif` from the game's own art and `Data/Legacy.lua`; it never touches the client. It
+`python3 tools/screenshots.py` redraws the images in `docs/screenshots/` from the game's own art and `Data/Legacy.lua`; it never touches the client. It
 needs a checkout of the `cjber/skills` repository for the `wowmock` library,
 found in `../forever-core/tools/wowmock/` by default; set the
 `FOREVER_CORE` environment variable to the directory holding `wowmock.py` to use

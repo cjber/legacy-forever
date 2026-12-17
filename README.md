@@ -24,17 +24,13 @@ The game does not give addons everything, so a few things are out of reach for n
 - Zone completion counts quests only when Questie or QuestieDB is installed and you tick the quest category.
 - Quest counts are for the character you are playing, unless you turn on Count account quests. They skip quests behind a profession, reputation or spell, and quests after a choice that could shut them, because the addon cannot tell whether you can take them.
 
-<p align="center"><img src="https://raw.githubusercontent.com/cjber/legacy-forever/main/docs/screenshots/demo.gif" width="640" alt="Ashenvale on the world map as two areas are found, then the Legacy menu"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/cjber/legacy-forever/main/docs/screenshots/outlines.png" width="640" alt="Ashenvale on the world map with each undiscovered area shaded in its real shape and a tooltip over one"></p>
 
-Discover an area and its shading lifts. The Legacy menu tracks the challenges behind it.
+Off by default, "Show where to discover areas" shades each undiscovered area in its real shape, with a shield at its nearest edge. Click one to travel there with Shortest Path Forever.
 
 <p align="center"><img src="https://raw.githubusercontent.com/cjber/legacy-forever/main/docs/screenshots/map.png" width="640" alt="Ashenvale on the world map with undiscovered areas shaded and the Legacy menu open"></p>
 
 Half of Ashenvale explored: the shield's number is what's left on this map, and its menu lists it by challenge.
-
-<p align="center"><img src="https://raw.githubusercontent.com/cjber/legacy-forever/main/docs/screenshots/outlines.png" width="640" alt="Ashenvale on the world map with each undiscovered area shaded in its real shape and a tooltip over one"></p>
-
-Off by default, "Show where to discover areas" shades each undiscovered area in its real shape, with a shield at its nearest edge. Click one to travel there with Shortest Path Forever.
 
 <p align="center"><img src="https://raw.githubusercontent.com/cjber/legacy-forever/main/docs/screenshots/continent.png" width="640" alt="Kalimdor on the world map with a Legacy badge on each zone that still has dungeon objectives"></p>
 

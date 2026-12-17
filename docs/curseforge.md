@@ -10,17 +10,13 @@ Legacy Forever shows unfinished Legacy challenges on the world map and tracks th
 - Zone completion counts quests only when Questie or QuestieDB is installed and you tick the quest category.
 - Quest counts are for the character you are playing, unless you turn on Count account quests. They skip quests behind a profession, reputation or spell, and quests after a choice that could shut them, because the addon cannot tell whether you can take them.
 
-![Ashenvale on the world map as two areas are found, then the Legacy menu](https://raw.githubusercontent.com/cjber/legacy-forever/main/docs/screenshots/demo.gif)
+![Ashenvale on the world map with each undiscovered area shaded in its real shape and a tooltip over one](https://raw.githubusercontent.com/cjber/legacy-forever/main/docs/screenshots/outlines.png)
 
-Discover an area and its shading lifts. The Legacy menu tracks the challenges behind it.
+Off by default, "Show where to discover areas" shades each undiscovered area in its real shape, with a shield at its nearest edge. Click one to travel there with Shortest Path Forever.
 
 ![Ashenvale on the world map with undiscovered areas shaded and the Legacy menu open](https://raw.githubusercontent.com/cjber/legacy-forever/main/docs/screenshots/map.png)
 
 Half of Ashenvale explored: the shield's number is what's left on this map, and its menu lists it by challenge.
-
-![Ashenvale on the world map with each undiscovered area shaded in its real shape and a tooltip over one](https://raw.githubusercontent.com/cjber/legacy-forever/main/docs/screenshots/outlines.png)
-
-Off by default, "Show where to discover areas" shades each undiscovered area in its real shape, with a shield at its nearest edge. Click one to travel there with Shortest Path Forever.
 
 ![Kalimdor on the world map with a Legacy badge on each zone that still has dungeon objectives](https://raw.githubusercontent.com/cjber/legacy-forever/main/docs/screenshots/continent.png)
 

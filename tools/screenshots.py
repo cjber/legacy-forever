@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Regenerate the offline gallery mocks and demo with wowmock.
+"""Regenerate the offline gallery mocks with wowmock.
 
 The renderer reproduces the map, menus, and tracker from the client art and
 the addon model, using Data/Legacy.lua, Data/Explore.lua, and the client
 achievement tables for one plausible character.
 """
 
-import io
 import json
 import math
 import os
@@ -40,7 +39,6 @@ from wowmock import (
     Ui,
     Wago,
     atlas_markup,
-    backdrop,
     colored,
     context_menu,
     draw_overlay,
@@ -189,7 +187,7 @@ class Progress:
 class Live:
     """Core/Live.lua's reads, answered from the client's achievement tables for the character above."""
 
-    def __init__(self, ui, data, explored=EXPLORED):
+    def __init__(self, ui, data):
         self.data = data
         self.achievements = ui.table("Achievement")
         self.trees = ui.table("CriteriaTree")
@@ -199,8 +197,8 @@ class Live:
         for row in self.trees.values():
             self.children.setdefault(row["Parent"], []).append(row)
         zone = data["completion"][ASHENVALE]
-        self.explored = {area["key"] for area in zone["areas"] if area["name"] in explored}
-        assert len(self.explored) == len(explored), "an explored area name is not in the data"
+        self.explored = {area["key"] for area in zone["areas"] if area["name"] in EXPLORED}
+        assert len(self.explored) == len(EXPLORED), "an explored area name is not in the data"
         self.done_criteria = {
             entry["criteria"]
             for entry in data["zones"][ASHENVALE]
@@ -833,15 +831,18 @@ def zone_pin(ui, canvas, x, y, portal=None):
 
 def render_outlines(ui, data, live):
     """Ashenvale with both discover switches on: each undiscovered area keeps the dark fade and adds its real
-    ground shaded in its own shape, a shield at its nearest edge, and the hovered pin's tooltip over Mystral Lake."""
+    ground shaded in its own shape, a shield at its nearest edge, and the hovered pin's tooltip over Mystral Lake.
+    The store page's first image, so it is cropped to the map itself."""
     explore = load_explore()["zones"][ASHENVALE]
-    canvas, _ = world_map(
+    full, _ = world_map(
         ui,
         data,
         live,
         outlines={"zone": explore, "player_area": "Astranaar", "hover": "Mystral Lake"},
     )
-    return scene(ui, [(canvas, 0, 0)])
+    canvas = ui.canvas(697, 465)
+    canvas.paste(full, -18, -83)
+    return scene(ui, [(canvas, 0, 0)], margin=4)
 
 
 def render_unvisited(ui, data, live):
@@ -909,68 +910,6 @@ def render_tracker(ui, data, live):
     )
 
 
-# The demo's character explores two more areas east of Astranaar, then opens the menu.
-DEMO_DISCOVERED = ["Mystral Lake", "Raynewood Retreat"]
-# (explored beyond EXPLORED, menu open, seconds held): nine seconds in all.
-DEMO_STEPS = [
-    (0, False, 1.5),
-    (1, False, 1.5),
-    (2, False, 2.0),
-    (2, True, 3.0),
-]
-DEMO_FPS = 10
-DEMO_FADE = 3  # frames of cross-fade as an area's shading lifts; a click changes the map at once
-
-
-def render_demo(data):
-    """docs/screenshots/demo.gif: Ashenvale's shading lifting as areas are found, then the Legacy menu.
-    Rendered at 1x, the GIF's final size."""
-    ui = make_ui(scale=1)
-    steps = []
-    for found, menu, seconds in DEMO_STEPS:
-        live = Live(ui, data, EXPLORED | set(DEMO_DISCOVERED[:found]))
-        canvas, button = world_map(ui, data, live)
-        layers = [(canvas, 0, 0)]
-        if menu:
-            bx, by, bw, bh = button
-            layers.append(menu_at(ui, main_menu(ui, live), right=bx + bw, top=by + bh)[:3])
-        steps.append((layers, seconds))
-    # scene() frames each still to what it draws; the demo frames every step alike, to what any of them draws.
-    boxes = [
-        (x + left, y + top, x + right, y + bottom)
-        for layers, _ in steps
-        for canvas, x, y in layers
-        for left, top, right, bottom in [canvas.image.getbbox()]
-    ]
-    left, top = min(b[0] for b in boxes) - 24, min(b[1] for b in boxes) - 24
-    width, height = max(b[2] for b in boxes) + 24 - left, max(b[3] for b in boxes) + 24 - top
-    stills = []
-    for layers, seconds in steps:
-        still = backdrop(ui, width, height)
-        for canvas, x, y in layers:
-            still.paste(canvas, x - left, y - top)
-        stills.append((still.image.convert("RGB"), seconds))
-    frames = []
-    for index, (image, seconds) in enumerate(stills):
-        held = round(seconds * DEMO_FPS)
-        for step in range(held):
-            fade = index > 0 and step < DEMO_FADE and DEMO_STEPS[index][0] != DEMO_STEPS[index - 1][0]
-            frames.append(Image.blend(stills[index - 1][0], image, (step + 1) / (DEMO_FADE + 1)) if fade else image)
-    # One shared palette from the first and last steps (map and menu) keeps text colours steady and repeated
-    # encodes byte-identical.
-    palette_source = Image.new("RGB", (width, height * 2))
-    palette_source.paste(stills[0][0], (0, 0))
-    palette_source.paste(stills[-1][0], (0, height))
-    palette = palette_source.quantize(colors=255, method=Image.Quantize.MEDIANCUT)
-    indexed = [frame.quantize(palette=palette, dither=Image.Dither.NONE) for frame in frames]
-    buffer = io.BytesIO()
-    indexed[0].save(
-        buffer, format="GIF", save_all=True, append_images=indexed[1:], duration=1000 // DEMO_FPS, loop=0, optimize=True
-    )
-    assert len(buffer.getvalue()) <= 2_000_000, "demo.gif is over the stores' 2 MB limit"
-    return buffer.getvalue(), len(frames)
-
-
 def main():
     ui = make_ui(scale=2)
     data = load_data()
@@ -988,9 +927,6 @@ def main():
     ):
         render(ui, data, live).save(OUT / f"{name}.png")
         print(f"wrote {OUT / f'{name}.png'}")
-    demo, count = render_demo(data)
-    (OUT / "demo.gif").write_bytes(demo)
-    print(f"wrote {OUT / 'demo.gif'} ({count} frames, {len(demo) // 1024} KB)")
 
 
 if __name__ == "__main__":
