@@ -1,10 +1,10 @@
 {
-  "input_digest": "89329c00c11f650ab3a5a22a1b868e71c9cb4002e0ea7e91075bf11a03776ce3",
-  "runtime_sha256": "89329c00c11f650ab3a5a22a1b868e71c9cb4002e0ea7e91075bf11a03776ce3",
-  "candidate": "15f88e82b37eb5d5f9d5323835c518e3707e02004bc3d4e72b3737ba36d53844",
+  "input_digest": "d9587ec72d9bfb98f18e52d23b78bd27013e5b033557705685dd00915d62a3c1",
+  "runtime_sha256": "d9587ec72d9bfb98f18e52d23b78bd27013e5b033557705685dd00915d62a3c1",
+  "candidate": "f44db6de9a9c70dbb3e3794b226f9dbb7f01f37e3e752e6af5615c980b1262ac",
   "client_build": "1.60.1.71542 (Interface 16001)",
   "tested_artifact": "source-tree",
-  "source_commit": "17b77f7d2f23a6f6fffe32675826128c158d1fa8",
+  "source_commit": "f3d052d381b3fa2da5f9d2aedf23ce2c6b70fba1",
   "flows": [
     {
       "name": "window",
@@ -12,23 +12,12 @@
         "/lf"
       ],
       "result": "pass"
-    },
-    {
-      "name": "tracker",
-      "steps": [
-        "sha256:ae1d8364dd663b5d045a000b915dae2a75cdd703aa3b4ffea0588a7fed2847a4 lf-track2.lua"
-      ],
-      "result": "pass"
     }
   ],
   "images": [
     {
-      "url": "https://gist.githubusercontent.com/cjber/6a7f262b2d26ccba1b6249b1c142514f/raw/bde389eef933d3ee357ef28a2d548a0091d08639/1-window.png",
-      "sha256": "eae9fd0a0163b7236fee316c444f039106afc8ad3ba96e8cf2624aff59848fe6"
-    },
-    {
-      "url": "https://gist.githubusercontent.com/cjber/6a7f262b2d26ccba1b6249b1c142514f/raw/bde389eef933d3ee357ef28a2d548a0091d08639/2-tracker.png",
-      "sha256": "0deaf4c76451f6d092bf1d41d4057f3a6283493a2c5de68f1eb2af2a20ef6be3"
+      "url": "https://gist.githubusercontent.com/cjber/7228a89cf2bb8d7a5522c69c330a1b8b/raw/efd4fbf8ea53b3687b94f23b0a46caf0aa944468/1-window.png",
+      "sha256": "e3d38908a9a5cfb4dfd86ac013b62715283103fe97d2de4ce195ec752a4624ea"
     }
   ]
 }
