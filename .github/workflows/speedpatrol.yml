@@ -42,7 +42,7 @@ jobs:
       - uses: cjber/forever-core/.github/actions/toolchain@ec8beb20795fc968a2f5cb2a6ecb6645a10b23e4 # main
         with:
           tools: lua
-      - uses: agent-labs-dev/speedpatrol@1f1a0596ced3acf1b6c961ff876e0e7a5bbe001d # v0
+      - uses: agent-labs-dev/speedpatrol@798fbfbe9fe7abc95ea9d17dc6948ee4208b36fa # v0
         with:
           benchmarks: harness.perf
           fail-on-regression: true
