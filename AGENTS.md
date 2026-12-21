@@ -47,9 +47,8 @@ A change's player-facing notes go in `changes/<issue>.md`; only the release comm
   and then set on the canvas, never `AddDataProvider`, `AcquirePin`, `AddOverlayFrame` or a `MapCanvasPinMixin` (the
   gamepad interface walks them from secure code). `tests/legacy_map_spec.lua` enforces it.
 - Keep addon tracker sections and pools in the Legacy tracker section (`UI/Tracker.lua`), outside Blizzard's registry,
-  attached through `ForeverCore.TrackerHost`. Render only after `PLAYER_ENTERING_WORLD` and `VARIABLES_LOADED`,
-  deferred one frame; this supersedes WFA-5's native registration guidance, and the native manager is forbidden in
-  the integration harness. Test event ordering and reuse, not just method existence.
+  attached through `ForeverCore.TrackerHost` (WFA-5); the native manager is
+  forbidden in the integration harness. Test event ordering and reuse, not just method existence.
 - Never touch Blizzard's Lua state (WFA-38); restyle a Blizzard element by drawing on top of it.
 - Never stretch art: draw at native aspect through `Core/Art.lua` (`Art.Fit`, `Art.Markup`); `tools/lint_art.py`
   refuses a raw `SetAtlas`/`SetTexture` elsewhere unless its line says `-- art-ok: reason`.
@@ -63,8 +62,7 @@ A change's player-facing notes go in `changes/<issue>.md`; only the release comm
 
 ## Core flows
 
-The flows players rely on, each walked by a scenario that must stay green (WFA-41). A change to
-how one behaves ships as a CurseForge beta first.
+The flows players rely on; WFA-41 says how a change to one ships.
 
 - The Legacy button on the world map opens its menu, and a press on a row toggles the switch: `tests/sim/map_menu_scenario.lua`
 - A switch set in the Legacy menu is still as the player left it after a reload: `tests/sim/legacy_map_scenario.lua`
