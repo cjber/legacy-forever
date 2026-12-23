@@ -50,7 +50,7 @@ jobs:
           path: forever-core
           persist-credentials: false
       # Every version lives in tools/toolchain.json; the action installs and verifies each pin from it.
-      - uses: cjber/forever-core/.github/actions/toolchain@3edb92cccb027b6fc00bf3571dc105c3e26a9928 # main
+      - uses: cjber/forever-core/.github/actions/toolchain@9fae3091ce80a823c85aeba4379b9887e616f185 # main
         id: toolchain
         with:
           tools: lua stylua
@@ -95,7 +95,7 @@ jobs:
           persist-credentials: false
       # tools/check_locales.py parses each translation with LuaJIT, and tools/typecheck.sh needs LuaLS.
       # Every version lives in tools/toolchain.json; the action installs and verifies each pin from it.
-      - uses: cjber/forever-core/.github/actions/toolchain@3edb92cccb027b6fc00bf3571dc105c3e26a9928 # main
+      - uses: cjber/forever-core/.github/actions/toolchain@9fae3091ce80a823c85aeba4379b9887e616f185 # main
         with:
           tools: lua luals wowlua_ls
       - name: Install terrain-mask test dependencies
@@ -179,7 +179,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: cjber/forever-core/.github/actions/toolchain@3edb92cccb027b6fc00bf3571dc105c3e26a9928 # main
+      - uses: cjber/forever-core/.github/actions/toolchain@9fae3091ce80a823c85aeba4379b9887e616f185 # main
         with:
           tools: gitleaks
       - run: gitleaks git --redact --no-banner .
@@ -214,7 +214,7 @@ jobs:
       # Every version lives in tools/toolchain.json; the action installs and verifies each pin from it.
       # `lua` installs luajit, lua5.1 and luac5.1: check_package.py parses the packaged files with luac5.1 and
       # runs the specs under luajit.
-      - uses: cjber/forever-core/.github/actions/toolchain@3edb92cccb027b6fc00bf3571dc105c3e26a9928 # main
+      - uses: cjber/forever-core/.github/actions/toolchain@9fae3091ce80a823c85aeba4379b9887e616f185 # main
         with:
           tools: lua
       # .pkgmeta's manual changelog, which the release fills with the version's entry.
@@ -235,7 +235,7 @@ jobs:
         run: python3 -m tools.forever_tools.gazette prepare "$RUNNER_TEMP/gazette-changelog.md"
       - name: Generate the Addon Gazette provider
         if: steps.gazette.outputs.run == 'true'
-        uses: simonjacknine/addongazette@17ffbfcdfa647b8e4020a7a45257c8724d30198c # v1.5.1
+        uses: simonjacknine/addongazette@e92ba0f1aa6ab46d6a1b0e6fb61120034f6ccdd7 # v1.5.2
         with:
           mode: generate
           packager: bigwigs
@@ -250,7 +250,7 @@ jobs:
           args: -d
       - name: Check the Addon Gazette provider in the ZIP
         if: steps.gazette.outputs.run == 'true'
-        uses: simonjacknine/addongazette@17ffbfcdfa647b8e4020a7a45257c8724d30198c # v1.5.1
+        uses: simonjacknine/addongazette@e92ba0f1aa6ab46d6a1b0e6fb61120034f6ccdd7 # v1.5.2
         with:
           mode: verify-zip
           packager: bigwigs

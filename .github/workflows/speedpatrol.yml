@@ -39,7 +39,7 @@ jobs:
           path: forever-core
           persist-credentials: false
       # Every version lives in tools/toolchain.json; the action installs and verifies each pin from it.
-      - uses: cjber/forever-core/.github/actions/toolchain@3edb92cccb027b6fc00bf3571dc105c3e26a9928 # main
+      - uses: cjber/forever-core/.github/actions/toolchain@9fae3091ce80a823c85aeba4379b9887e616f185 # main
         with:
           tools: lua
       - uses: agent-labs-dev/speedpatrol@798fbfbe9fe7abc95ea9d17dc6948ee4208b36fa # v0
