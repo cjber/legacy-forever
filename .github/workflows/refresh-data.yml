@@ -58,7 +58,7 @@ jobs:
       # Every version lives in tools/toolchain.json; the action installs and verifies each pin from it. The
       # guard's dump runs under luajit, so the toolchain installs before the generator runs.
       - if: steps.build.outputs.new == 'true'
-        uses: cjber/forever-core/.github/actions/toolchain@4d0a2df27f09415287fae8a9c36a669a327e5a01 # main
+        uses: cjber/forever-core/.github/actions/toolchain@d0df15896f6d5630e2b96e2f4b164138e46b1bde # main
         with:
           tools: lua stylua
       - if: steps.build.outputs.new == 'true'
