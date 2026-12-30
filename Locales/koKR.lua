@@ -4,8 +4,7 @@ if GetLocale() ~= "koKR" then
 	return
 end
 local L = ns.L
-L["Patch notes in Addon Gazette."] =
-	"Addon Gazette에서 패치 노트를 볼 수 있습니다." -- mt
+L["Patch notes in Addon Gazette."] = "Addon Gazette에서 패치 노트를 볼 수 있습니다." -- mt
 
 L["%d Legacy objective left"] = "남은 유산 목표 %d개"
 L["%d Legacy objectives left"] = "남은 유산 목표 %d개"

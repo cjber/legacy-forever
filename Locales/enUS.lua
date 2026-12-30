@@ -24,8 +24,7 @@ ns.L["Count quests completed by any character. The quests counted still match th
 
 ns.L["Account quest completion is unavailable on this client. Only this character's quests count."] =
 	"Account quest completion is unavailable on this client. Only this character's quests count."
-ns.L["Patch notes in Addon Gazette."] =
-	"Patch notes in Addon Gazette."
+ns.L["Patch notes in Addon Gazette."] = "Patch notes in Addon Gazette."
 
 ns.L["Tracked Legacy challenges"] = "Tracked Legacy challenges"
 ns.L["Turn it back on in Settings > AddOns > Legacy Forever > Objective tracker."] =

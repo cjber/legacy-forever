@@ -4,8 +4,7 @@ if GetLocale() ~= "esMX" then
 	return
 end
 local L = ns.L
-L["Patch notes in Addon Gazette."] =
-	"Notas del parche en Addon Gazette." -- mt
+L["Patch notes in Addon Gazette."] = "Notas del parche en Addon Gazette." -- mt
 
 L["%d Legacy objective left"] = "Queda %d objetivo de legado"
 L["%d Legacy objectives left"] = "Quedan %d objetivos de legado"
