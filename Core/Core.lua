@@ -71,8 +71,8 @@ ns.POINTS_ICON = "UI-Legacy-Points-icon-c60"
 -- One sentence for the chat line after an update (WhatsNew.lua): the newest release's headline, and the version whose
 -- release carries it. A core sync's maintenance entry has no headline, so this stays on the release before it and
 -- WhatsNew stays quiet for that maintenance version while still remembering it.
-ns.WHATS_NEW_VERSION = "2.5.35"
-ns.WHATS_NEW = L["Zephras Isle now shows its zone completion and undiscovered areas."]
+ns.WHATS_NEW_VERSION = "2.5.38"
+ns.WHATS_NEW = L["Patch notes in Addon Gazette."]
 
 ---@param msg string
 function ns.Print(msg)
