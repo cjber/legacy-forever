@@ -11,13 +11,21 @@
       "steps": [
         "/lf"
       ],
+      "inputs": [
+        {
+          "hover": [
+            1600,
+            250
+          ]
+        }
+      ],
       "result": "pass"
     }
   ],
   "images": [
     {
-      "url": "https://gist.githubusercontent.com/cjber/68a51928ee410e91f8f195f40d654701/raw/0a30a0e721b8f782a64c213d1e61d3c34c83dac4/1-window.png",
-      "sha256": "a10250ff83da89dd10a437a34bb93bc50a38efd947c95d8d12a6b9337f9032cb"
+      "url": "https://gist.githubusercontent.com/cjber/129ecdd0b90848a2843984a4205b23a9/raw/8c69a27a9e733e2abe482d3e0185b684a68d6fab/1-window.png",
+      "sha256": "2ac5b5527f5d83d7e123b17848bc849f965da3bc86e19b0a0d5efeb8610e9960"
     }
   ]
 }
