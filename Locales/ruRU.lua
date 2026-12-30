@@ -4,8 +4,8 @@ if GetLocale() ~= "ruRU" then
 	return
 end
 local L = ns.L
-L["Zephras Isle now shows its zone completion and undiscovered areas."] =
-	"Для зоны «Остров Зефрис» теперь показываются прохождение и неоткрытые области." -- mt
+L["Patch notes in Addon Gazette."] =
+	"Список изменений в Addon Gazette." -- mt
 
 L["%d Legacy objective left"] = "Осталось целей старинных испытаний: %d"
 L["%d Legacy objectives left"] = "Осталось целей старинных испытаний: %d"

@@ -124,8 +124,8 @@ L["What's new after an update"] = "What's new after an update"
 L["With the gamepad interface on, open the panel from the game's own Legacy button."] =
 	"With the gamepad interface on, open the panel from the game's own Legacy button."
 L["World map"] = "World map"
-L["Zephras Isle now shows its zone completion and undiscovered areas."] =
-	"Zephras Isle now shows its zone completion and undiscovered areas."
+L["Patch notes in Addon Gazette."] =
+	"Patch notes in Addon Gazette."
 L["Zone complete"] = "Zone complete"
 L["Zone completion"] = "Zone completion"
 L["Zone completion in the tracker"] = "Zone completion in the tracker"

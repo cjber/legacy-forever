@@ -4,8 +4,8 @@ if GetLocale() ~= "zhTW" then
 	return
 end
 local L = ns.L
-L["Zephras Isle now shows its zone completion and undiscovered areas."] =
-	"微風島現在會顯示區域完成度和未發現的區域。" -- mt
+L["Patch notes in Addon Gazette."] =
+	"在 Addon Gazette 中查看更新說明。" -- mt
 
 L["%d Legacy objective left"] = "剩餘%d個傳承目標"
 L["%d Legacy objectives left"] = "剩餘%d個傳承目標"

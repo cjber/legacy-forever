@@ -10,6 +10,16 @@ Each version's entry is also its release notes on GitHub, CurseForge and Wago. O
 verbatim rather than rewritten as the addon moves. API changes other addons' authors need go under an
 optional `### For addon authors` subsection after a version's player bullets.
 
+## [2.5.38] - 2026-12-30
+
+### Added
+
+- **Patch notes in Addon Gazette.** With Addon Gazette installed, Legacy Forever's release notes show in game after each update. Without it nothing changes.
+
+### Changed
+
+- Ships with the same shared code as your other Forever addons, so they keep working together.
+
 ## [2.5.37] - 2026-12-16
 
 <!-- forever-core-sync -->

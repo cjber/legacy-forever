@@ -4,8 +4,8 @@ if GetLocale() ~= "frFR" then
 	return
 end
 local L = ns.L
-L["Zephras Isle now shows its zone completion and undiscovered areas."] =
-	"L'Île de Zéphras affiche désormais sa complétion de zone et ses zones non découvertes." -- mt
+L["Patch notes in Addon Gazette."] =
+	"Notes de mise à jour dans Addon Gazette." -- mt
 
 L["%d Legacy objective left"] = "%d objectif Héritage restant"
 L["%d Legacy objectives left"] = "%d objectifs Héritage restants"
